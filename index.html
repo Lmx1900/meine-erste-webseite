@@ -1,48 +1,94 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Eine persönliche Webseite mit einer kleinen Sammlung meiner Lieblingsfilme.">
 
-    <title>Meine erste Webseite</title>
+    <title>Meine persönliche Webseite</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
     <main>
-
-        <header>
+        <header class="hero">
+            <p class="eyebrow">MEIN KLEINES WEB-PROJEKT</p>
             <h1>Willkommen auf meiner persönlichen Webseite!</h1>
-            <p>
-                Ich baue gerade meine erste eigene Webseite
-                mit GitHub und ChatGPT.
+            <p class="hero-text">
+                Schön, dass du hier bist. Entdecke meine Interessen und meine Lieblingsfilme.
             </p>
         </header>
 
-        <section>
+        <section class="about">
             <h2>Ein bisschen über mich</h2>
             <p>
-                Hier werde ich später etwas über mich
-                und meine Interessen erzählen.
+                Das ist meine erste eigene Webseite. Hier möchte ich nach und nach
+                mehr über mich und meine Interessen erzählen.
             </p>
         </section>
 
-        <section>
-            <h2>Meine Lieblingsfilme</h2>
-            <p>
-                Hier entsteht meine persönliche Sammlung
-                meiner Lieblingsfilme.
+        <section class="movies">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MEINE AUSWAHL</p>
+                    <h2>Meine Lieblingsfilme</h2>
+                </div>
+                <p class="section-intro">Drei Beispiele für den Anfang meiner Filmsammlung.</p>
+            </div>
+
+            <div class="movie-grid">
+                <article class="movie-card">
+                    <div class="movie-poster poster-interstellar" role="img" aria-label="Gestalteter Platzhalter für Interstellar">
+                        <span class="poster-label">SCIENCE-FICTION</span>
+                        <strong>INTER<br>STELLAR</strong>
+                        <span class="poster-caption">EINE REISE DURCH RAUM UND ZEIT</span>
+                    </div>
+                    <div class="movie-info">
+                        <p class="movie-genre">Science-Fiction</p>
+                        <h3>Interstellar</h3>
+                        <p>Eine Reise durch Raum und Zeit – und eine Geschichte über Familie und Hoffnung.</p>
+                        <p class="rating"><span aria-label="5 von 5 Sternen">★★★★★</span> <strong>5/5</strong></p>
+                    </div>
+                </article>
+
+                <article class="movie-card">
+                    <div class="movie-poster poster-inception" role="img" aria-label="Gestalteter Platzhalter für Inception">
+                        <span class="poster-label">SCIENCE-FICTION</span>
+                        <strong>INCEPTION</strong>
+                        <span class="poster-caption">WAS IST TRAUM, WAS IST WIRKLICHKEIT?</span>
+                    </div>
+                    <div class="movie-info">
+                        <p class="movie-genre">Science-Fiction / Thriller</p>
+                        <h3>Inception</h3>
+                        <p>Ein ungewöhnlicher Auftrag führt in verschachtelte Traumwelten.</p>
+                        <p class="rating"><span aria-label="5 von 5 Sternen">★★★★★</span> <strong>5/5</strong></p>
+                    </div>
+                </article>
+
+                <article class="movie-card">
+                    <div class="movie-poster poster-rings" role="img" aria-label="Gestalteter Platzhalter für Der Herr der Ringe">
+                        <span class="poster-label">FANTASY</span>
+                        <strong>DER HERR<br>DER RINGE</strong>
+                        <span class="poster-caption">EINE REISE BEGINNT</span>
+                    </div>
+                    <div class="movie-info">
+                        <p class="movie-genre">Fantasy / Abenteuer</p>
+                        <h3>Der Herr der Ringe</h3>
+                        <p>Eine gefährliche Reise beginnt, um einen mächtigen Ring zu zerstören.</p>
+                        <p class="rating"><span aria-label="5 von 5 Sternen">★★★★★</span> <strong>5/5</strong></p>
+                    </div>
+                </article>
+            </div>
+
+            <p class="note">
+                Hinweis: Filme und Bewertungen sind zunächst Beispiele. Später kannst du sie durch deine eigenen Favoriten ersetzen.
             </p>
         </section>
 
         <footer>
-            Meine erste Webseite – erstellt mit GitHub und KI.
+            Meine erste Webseite – Schritt für Schritt mit GitHub und KI erstellt.
         </footer>
-
     </main>
-
 </body>
 </html>
