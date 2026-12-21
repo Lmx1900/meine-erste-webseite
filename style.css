@@ -485,19 +485,7 @@ footer p {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-    }
-}/* Native film detail dialog */
+/* Native film detail dialog */
 .film-dialog {
     width: min(760px, calc(100vw - 32px));
     max-width: 760px;
@@ -690,6 +678,18 @@ body.dialog-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
     .film-dialog,
     .film-dialog::backdrop {
         transition: none;
