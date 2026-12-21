@@ -1,72 +1,221 @@
 (() => {
+    const films = [
+        { id: "arrival", title: "Arrival", year: 2016, genres: ["Science-Fiction", "Drama"], rating: 5, shortReview: "Science-Fiction wird zur intimen Geschichte über Sprache, Zeit und die Entscheidung, sich auf das Leben einzulassen. Erkenntnis und Gefühl werden dieselbe Bewegung.", rewatch: "Nicht festgelegt", favorite: true },
+        { id: "blade-runner-2049", title: "Blade Runner 2049", year: 2017, genres: ["Science-Fiction"], rating: 5, shortReview: "Der seltene große Film, in dem Maßstab Einsamkeit nicht überdeckt. Licht, Architektur und Stille erzählen vom Wunsch, Bedeutung zu haben.", rewatch: "Nicht festgelegt", favorite: true },
+        { id: "parasite", title: "Parasite", year: 2019, genres: ["Drama", "Thriller"], rating: 5, shortReview: "Treppen, Türen und Fenster werden zu sozialer Bewegung. Der Tonwechsel überrascht, ohne willkürlich zu wirken; Figuren bleiben mehr als Thesen.", rewatch: "Nicht festgelegt", favorite: true },
+        { id: "the-grand-budapest-hotel", title: "The Grand Budapest Hotel", year: 2014, genres: ["Komödie", "Drama"], rating: 4.5, shortReview: "Präzise Komik ist der Einstieg, Trauer darunter der Grund zur Rückkehr. Kontrollierte Gestaltung erzählt von Vergänglichkeit.", rewatch: "Nicht festgelegt" },
+        { id: "whiplash", title: "Whiplash", year: 2014, genres: ["Drama", "Musik"], rating: 4.5, shortReview: "Schnitt, Rhythmus und Performance machen Druck körperlich. Cody zweifelt an mancher Zuspitzung, doch die Frage nach Ehrgeiz ohne Fürsorge bleibt hängen.", rewatch: "Nicht festgelegt" },
+        { id: "joker", title: "Joker", year: 2019, genres: ["Drama", "Krimi"], rating: 2.5, shortReview: "Phoenix hält den Film zusammen und einzelne Bilder sind eindringlich. Die soziale Beobachtung wirkt zu oft behauptet statt entwickelt; die Oberfläche scheint bedeutungsvoller als die Einsicht.", rewatch: "Nicht festgelegt" },
+        { id: "tenet", title: "Tenet", year: 2020, genres: ["Science-Fiction", "Action"], rating: 2.5, shortReview: "Zeitlogik und Produktionsdesign machen neugierig. Cody erlebt die Figuren jedoch als Durchgangsstationen für eine Konstruktion, deren Regeln er eher verwaltet als emotional verfolgt.", rewatch: "Nicht festgelegt" },
+        { id: "avatar-the-way-of-water", title: "Avatar: The Way of Water", year: 2022, genres: ["Science-Fiction", "Abenteuer"], rating: 3, shortReview: "Die Unterwasserwelt ist technisch beeindruckend und erzeugt Staunen. Das Familien- und Konfliktdrama bleibt vertrauter als die Welt, in der es spielt.", rewatch: "Nicht festgelegt" },
+        { id: "eternal-sunshine", title: "Eternal Sunshine of the Spotless Mind", year: 2004, genres: ["Science-Fiction", "Drama", "Romanze"], rating: 4.5, shortReview: "Schmerzhaft verspielt; Erinnerung wird zur Handlung.", rewatch: "Ja" },
+        { id: "her", title: "Her", year: 2013, genres: ["Science-Fiction", "Drama", "Romanze"], rating: 4, shortReview: "Zart und klug, mit einer Zukunft, die bewohnt wirkt.", rewatch: "Ja" },
+        { id: "children-of-men", title: "Children of Men", year: 2006, genres: ["Science-Fiction", "Thriller"], rating: 4.5, shortReview: "Lange Einstellungen machen Gefahr und Hoffnung greifbar.", rewatch: "Ja" },
+        { id: "ex-machina", title: "Ex Machina", year: 2014, genres: ["Science-Fiction", "Thriller"], rating: 4, shortReview: "Kammerspiel mit scharfem Blick auf Kontrolle und Projektion.", rewatch: "Vielleicht" },
+        { id: "the-prestige", title: "The Prestige", year: 2006, genres: ["Mystery", "Drama"], rating: 4, shortReview: "Clever konstruiert; beim zweiten Mal wird die Tragik deutlicher.", rewatch: "Ja" },
+        { id: "gone-girl", title: "Gone Girl", year: 2014, genres: ["Thriller"], rating: 4, shortReview: "Eisige Präzision und gutes Gespür für Inszenierung.", rewatch: "Vielleicht" },
+        { id: "zodiac", title: "Zodiac", year: 2007, genres: ["Krimi", "Thriller"], rating: 4, shortReview: "Besessenheit ist spannender als eine bequeme Auflösung.", rewatch: "Ja" },
+        { id: "prisoners", title: "Prisoners", year: 2013, genres: ["Thriller", "Drama"], rating: 3.5, shortReview: "Stark gespielt, stellenweise so düster, dass Cody Abstand braucht.", rewatch: "Vielleicht" },
+        { id: "a-separation", title: "A Separation", year: 2011, genres: ["Drama"], rating: 4.5, shortReview: "Kein einfacher Bösewicht, nur Entscheidungen mit engeren Folgen.", rewatch: "Ja" },
+        { id: "manchester-by-the-sea", title: "Manchester by the Sea", year: 2016, genres: ["Drama"], rating: 4, shortReview: "Zurückhaltung, die nicht mit Kälte verwechselt werden sollte.", rewatch: "Vielleicht" },
+        { id: "moonlight", title: "Moonlight", year: 2016, genres: ["Drama"], rating: 4.5, shortReview: "Drei Lebensabschnitte, in denen Blicke mehr sagen als Erklärungen.", rewatch: "Ja" },
+        { id: "the-florida-project", title: "The Florida Project", year: 2017, genres: ["Drama"], rating: 4, shortReview: "Sonnige Oberfläche, eine Wirklichkeit, die der Film nicht ausbeutet.", rewatch: "Vielleicht" },
+        { id: "memories-of-murder", title: "Memories of Murder", year: 2003, genres: ["Krimi", "Drama"], rating: 4.5, shortReview: "Ermittlungsfrust, Humor und Geschichte greifen organisch ineinander.", rewatch: "Ja" },
+        { id: "the-handmaiden", title: "The Handmaiden", year: 2016, genres: ["Thriller", "Drama"], rating: 4.5, shortReview: "Formale Wendungen verändern Macht und Blickrichtung.", rewatch: "Ja" },
+        { id: "decision-to-leave", title: "Decision to Leave", year: 2022, genres: ["Mystery", "Romanze"], rating: 4, shortReview: "Elegante Sehnsucht; manches bleibt im Nebel.", rewatch: "Vielleicht" },
+        { id: "get-out", title: "Get Out", year: 2017, genres: ["Horror", "Thriller"], rating: 4, shortReview: "Genre-Spannung und gesellschaftliche Beobachtung sitzen eng zusammen.", rewatch: "Ja" },
+        { id: "the-witch", title: "The Witch", year: 2015, genres: ["Horror", "Historisch"], rating: 3.5, shortReview: "Atmosphäre großartig, aber Abstand zu den Figuren bleibt spürbar.", rewatch: "Vielleicht" },
+        { id: "the-nice-guys", title: "The Nice Guys", year: 2016, genres: ["Komödie", "Krimi"], rating: 3.5, shortReview: "Zwei komische Motoren, ein paar lose Plot-Schrauben.", rewatch: "Ja" },
+        { id: "in-bruges", title: "In Bruges", year: 2008, genres: ["Schwarze Komödie", "Drama"], rating: 4, shortReview: "Der Witz sitzt, weil Schuld und Trauer nicht weggewitzelt werden.", rewatch: "Ja" },
+        { id: "the-big-lebowski", title: "The Big Lebowski", year: 1998, genres: ["Komödie", "Krimi"], rating: 3.5, shortReview: "Einzelne Szenen sind Gold; als Ganzes weniger geliebt als von Freunden.", rewatch: "Vielleicht" },
+        { id: "spirited-away", title: "Spirited Away", year: 2001, genres: ["Animation", "Abenteuer"], rating: 4.5, shortReview: "Eine Welt, die sich für Zuschauer nicht vereinfacht.", rewatch: "Ja" },
+        { id: "spider-man-into-the-spider-verse", title: "Spider-Man: Into the Spider-Verse", year: 2018, genres: ["Animation", "Action"], rating: 4.5, shortReview: "Visuelle Energie mit warmer, klarer Figurenreise.", rewatch: "Ja" },
+        { id: "toy-story", title: "Toy Story", year: 1995, genres: ["Animation", "Komödie"], rating: 4, shortReview: "Nostalgie spielt mit, Idee und Timing halten stand.", rewatch: "Ja" },
+        { id: "portrait-of-a-lady-on-fire", title: "Portrait of a Lady on Fire", year: 2019, genres: ["Drama", "Romanze"], rating: 4.5, shortReview: "Ein Film über Blicke, Erinnerung und Gesehenwerden.", rewatch: "Ja" },
+        { id: "before-sunrise", title: "Before Sunrise", year: 1995, genres: ["Romanze", "Drama"], rating: 4, shortReview: "Gespräch als Abenteuer; romantische Magie muss nicht ewig halten.", rewatch: "Vielleicht" },
+        { id: "free-solo", title: "Free Solo", year: 2018, genres: ["Dokumentarfilm"], rating: 4, shortReview: "Atemberaubend; Cody fragt zugleich, wie Risiko gezeigt wird.", rewatch: "Vielleicht" },
+        { id: "the-act-of-killing", title: "The Act of Killing", year: 2012, genres: ["Dokumentarfilm"], rating: 4, shortReview: "Verstörend durch seine Form; verlangt danach ein ruhiges Gespräch.", rewatch: "Nein" },
+        { id: "the-social-network", title: "The Social Network", year: 2010, genres: ["Drama", "Biografie"], rating: 4, shortReview: "Dialoge wie Fechtbewegungen, ohne Figuren sympathisch finden zu müssen.", rewatch: "Ja" },
+        { id: "mad-max-fury-road", title: "Mad Max: Fury Road", year: 2015, genres: ["Action", "Abenteuer"], rating: 4.5, shortReview: "Selten so lesbare Action: jeder Blick und Schnitt hat Richtung.", rewatch: "Ja" },
+        { id: "the-tree-of-life", title: "The Tree of Life", year: 2011, genres: ["Drama", "Experimentalfilm"], rating: 3, shortReview: "Einzelbilder bleiben, doch emotionale Verbindung reißt zu oft ab.", rewatch: "Vielleicht" }
+    ];
+
+    const watchlist = [
+        { id: "yi-yi", title: "Yi Yi", year: 2000, genres: ["Drama"], reason: "Familienleben über Zeit und Generationen", expectation: "geduldig, reich an Alltag", priority: "Hoch" },
+        { id: "the-zone-of-interest", title: "The Zone of Interest", year: 2023, genres: ["Historisches Drama"], reason: "Klang und Auslassung als Erzählmittel", expectation: "formal streng und fordernd", priority: "Hoch" },
+        { id: "aftersun", title: "Aftersun", year: 2022, genres: ["Drama"], reason: "Erinnerung und Eltern-Kind-Nähe", expectation: "leise, nachwirkend", priority: "Hoch" },
+        { id: "perfect-days", title: "Perfect Days", year: 2023, genres: ["Drama"], reason: "Routine als bewusstes Leben", expectation: "ruhig, beobachtend", priority: "Hoch" },
+        { id: "anatomy-of-a-fall", title: "Anatomy of a Fall", year: 2023, genres: ["Gerichtsdrama", "Thriller"], reason: "Wahrheit und Perspektive", expectation: "mehrdeutig, dialogstark", priority: "Hoch" },
+        { id: "the-battle-of-algiers", title: "The Battle of Algiers", year: 1966, genres: ["Historisch", "Drama"], reason: "Politische Form und dokumentarischer Eindruck", expectation: "anspruchsvoll", priority: "Mittel" },
+        { id: "the-wailing", title: "The Wailing", year: 2016, genres: ["Horror", "Mystery"], reason: "Ungewissheit und Genrewechsel", expectation: "atmosphärisch, verstörend", priority: "Hoch" },
+        { id: "the-red-shoes", title: "The Red Shoes", year: 1948, genres: ["Drama", "Musical"], reason: "Farbe und Bewegung in Filmgeschichte", expectation: "visuell überwältigend", priority: "Mittel" },
+        { id: "la-haine", title: "La Haine", year: 1995, genres: ["Drama", "Kriminalfilm"], reason: "Raum, Perspektive und soziale Spannung", expectation: "direkt und markant", priority: "Hoch" },
+        { id: "the-assassination-of-jesse-james", title: "The Assassination of Jesse James by the Coward Robert Ford", year: 2007, genres: ["Western", "Drama"], reason: "Bildgestaltung und Mythos", expectation: "langsam, melancholisch", priority: "Mittel" },
+        { id: "the-farewell", title: "The Farewell", year: 2019, genres: ["Drama", "Komödie"], reason: "Familienhumor und kulturelle Perspektive", expectation: "warm, bittersüß", priority: "Hoch" },
+        { id: "the-lighthouse", title: "The Lighthouse", year: 2019, genres: ["Horror", "Drama"], reason: "Zwei Darsteller und radikale Bildform", expectation: "eigenwillig, klaustrophobisch", priority: "Mittel" },
+        { id: "wings-of-desire", title: "Wings of Desire", year: 1987, genres: ["Fantasy", "Drama"], reason: "Stadt und Innenleben zusammenbringen", expectation: "poetisch, geduldig", priority: "Mittel" },
+        { id: "the-lives-of-others", title: "The Lives of Others", year: 2006, genres: ["Drama", "Thriller"], reason: "Beobachtung, Macht und moralische Veränderung", expectation: "präzise, menschlich", priority: "Hoch" },
+        { id: "the-worst-person-in-the-world", title: "The Worst Person in the World", year: 2021, genres: ["Drama", "Romanze"], reason: "Unaufgeräumte Lebensentscheidungen", expectation: "lebendig, ambivalent", priority: "Hoch" }
+    ];
+
+    const filmById = new Map(films.map((film) => [film.id, film]));
+    const archive = document.querySelector("#film-archive");
+    const featured = document.querySelector("#featured-films");
+    const searchInput = document.querySelector("#film-search");
+    const genreFilter = document.querySelector("#genre-filter");
+    const resetButton = document.querySelector("#reset-filters");
+    const resultsCount = document.querySelector("#results-count");
+    const noResults = document.querySelector("#no-results");
+    const watchlistGroups = document.querySelector("#watchlist-groups");
     const dialog = document.querySelector(".film-dialog");
     const closeButton = dialog.querySelector(".dialog-close");
-    const title = dialog.querySelector("#film-dialog-title");
-    const year = dialog.querySelector(".dialog-year");
-    const genre = dialog.querySelector(".dialog-genre");
-    const stars = dialog.querySelector(".dialog-stars");
-    const rating = dialog.querySelector(".dialog-rating-value");
-    const impression = dialog.querySelector(".dialog-impression");
-    const reviewWrap = dialog.querySelector(".dialog-review-wrap");
-    const reviewText = dialog.querySelector(".dialog-review");
-    const years = {
-        "Arrival": "2016",
-        "Blade Runner 2049": "2017",
-        "Parasite": "2019",
-        "The Grand Budapest Hotel": "2014",
-        "Whiplash": "2014",
-        "Joker": "2019",
-        "Tenet": "2020",
-        "Avatar: The Way of Water": "2022"
-    };
-    let savedScrollY = 0;
-    let returnFocus = null;
+    const savedScroll = { y: 0, returnFocus: null };
+
+    const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    })[character]);
+
+    function formatRating(rating) {
+        return rating.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function filmMarkup(film, isFavorite = false) {
+        const rating = formatRating(film.rating);
+        const classes = isFavorite ? "featured-card" : "film-card";
+        const poster = isFavorite
+            ? `<div class="poster poster-placeholder" role="img" aria-label="Leerer Posterplatzhalter für ${escapeHTML(film.title)}"><span aria-hidden="true">Posterplatzhalter</span></div>`
+            : "";
+        const stars = "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating));
+
+        return `<article class="${classes}" data-film-id="${film.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Details zu ${escapeHTML(film.title)}">
+            ${poster}
+            <div class="film-copy">
+                <p class="film-meta"><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span><span class="score"><span aria-hidden="true">${stars}</span> <strong aria-label="Bewertung: ${rating} von 5">${rating}</strong></span></p>
+                <h3>${escapeHTML(film.title)}</h3>
+                <p class="film-impression">${escapeHTML(film.shortReview)}</p>
+                <p class="rewatch-status">Wiederanschauen: ${escapeHTML(film.rewatch)}</p>
+            </div>
+        </article>`;
+    }
+
+    function renderArchive() {
+        const query = normalize(searchInput.value.trim());
+        const selectedGenre = genreFilter.value;
+        const terms = query ? query.split(/\s+/) : [];
+        const matches = films.filter((film) => {
+            const searchable = normalize(`${film.title} ${film.year} ${film.genres.join(" ")} ${film.shortReview}`);
+            return terms.every((term) => searchable.includes(term)) && (!selectedGenre || film.genres.includes(selectedGenre));
+        });
+
+        archive.innerHTML = matches.map((film) => filmMarkup(film)).join("");
+        resultsCount.textContent = `${matches.length} ${matches.length === 1 ? "Film gefunden" : "Filme gefunden"}`;
+        noResults.hidden = matches.length > 0;
+        resetButton.disabled = !searchInput.value && !genreFilter.value;
+    }
+
+    function normalize(value) {
+        return value.toLocaleLowerCase("de-DE").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    }
+
+    function renderWatchlist() {
+        ["Hoch", "Mittel"].forEach((priority) => {
+            const entries = watchlist.filter((film) => film.priority === priority);
+            const group = document.createElement("section");
+            group.className = "watchlist-group";
+            group.setAttribute("aria-labelledby", `watchlist-${priority.toLowerCase()}-title`);
+            group.innerHTML = `<h3 id="watchlist-${priority.toLowerCase()}-title">${priority === "Hoch" ? "Hohe" : "Mittlere"} Priorität <span>${entries.length} Filme</span></h3>
+                <ul>${entries.map((film) => `<li class="watchlist-item">
+                    <div class="watchlist-film-heading"><h4>${escapeHTML(film.title)}</h4><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span></div>
+                    <p><strong>Warum:</strong> ${escapeHTML(film.reason)}</p>
+                    <p><strong>Erwartung:</strong> ${escapeHTML(film.expectation)}</p>
+                </li>`).join("")}</ul>`;
+            watchlistGroups.append(group);
+        });
+    }
 
     function openDetails(card) {
-        const filmTitle = card.querySelector("h3").textContent.trim();
-        const meta = card.querySelector(".film-meta");
-        const scoreText = card.querySelector(".score strong").textContent.trim();
-        const score = Number(scoreText.replace(",", "."));
-        const reviewLink = [...document.querySelectorAll(".review-card a")].find((link) => link.textContent.trim().startsWith(filmTitle));
-        const review = reviewLink?.closest(".review-card");
-        title.textContent = filmTitle;
-        year.textContent = years[filmTitle] || "";
-        genre.textContent = meta.firstChild.textContent.trim();
-        stars.textContent = "★".repeat(Math.floor(score)) + (score % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(score));
-        rating.textContent = `${scoreText} von 5`;
-        impression.textContent = card.querySelector(".film-copy > p:last-child")?.textContent.trim() || "";
-        reviewWrap.hidden = !review;
-        reviewText.textContent = review?.querySelector("p:not(.review-label)")?.textContent.trim() || "";
-        dialog.querySelector(".dialog-poster").setAttribute("aria-label", `Leerer Posterplatzhalter für ${filmTitle}`);
-        returnFocus = card;
-        savedScrollY = window.scrollY;
+        const film = filmById.get(card.dataset.filmId);
+        if (!film) return;
+        const review = [...document.querySelectorAll(".review-card a")]
+            .find((link) => link.textContent.trim().startsWith(film.title))?.closest(".review-card");
+        dialog.querySelector("#film-dialog-title").textContent = film.title;
+        dialog.querySelector(".dialog-year").textContent = String(film.year);
+        dialog.querySelector(".dialog-genre").textContent = film.genres.join(" · ");
+        dialog.querySelector(".dialog-stars").textContent = "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating));
+        dialog.querySelector(".dialog-rating-value").textContent = `${formatRating(film.rating)} von 5`;
+        dialog.querySelector(".dialog-impression").textContent = film.shortReview;
+        dialog.querySelector(".dialog-rewatch-value").textContent = film.rewatch;
+        dialog.querySelector(".dialog-review-wrap").hidden = !review;
+        dialog.querySelector(".dialog-review").textContent = review?.querySelector("p:not(.review-label)")?.textContent.trim() || "";
+        dialog.querySelector(".dialog-poster").setAttribute("aria-label", `Leerer Posterplatzhalter für ${film.title}`);
+        savedScroll.returnFocus = card;
+        savedScroll.y = window.scrollY;
         document.body.classList.add("dialog-open");
         document.body.style.position = "fixed";
-        document.body.style.top = `-${savedScrollY}px`;
+        document.body.style.top = `-${savedScroll.y}px`;
         document.body.style.width = "100%";
         dialog.showModal();
         closeButton.focus();
     }
 
-    document.querySelectorAll(".featured-card, .film-card").forEach((card) => {
-        card.addEventListener("click", () => openDetails(card));
-        card.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
+    function bindFilmCards() {
+        featured.querySelectorAll(".featured-card").forEach((card) => {
+            card.addEventListener("click", () => openDetails(card));
+            card.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openDetails(card);
+                }
+            });
+        });
+        archive.addEventListener("click", (event) => {
+            const card = event.target.closest(".film-card");
+            if (card && archive.contains(card)) openDetails(card);
+        });
+        archive.addEventListener("keydown", (event) => {
+            const card = event.target.closest(".film-card");
+            if (card && archive.contains(card) && (event.key === "Enter" || event.key === " ")) {
                 event.preventDefault();
                 openDetails(card);
             }
         });
-    });
-    closeButton.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
-    dialog.addEventListener("close", () => {
+    }
+
+    function closeDetails() {
         document.body.classList.remove("dialog-open");
         document.body.style.position = "";
         document.body.style.top = "";
         document.body.style.width = "";
-        window.scrollTo(0, savedScrollY);
-        returnFocus?.focus();
+        window.scrollTo(0, savedScroll.y);
+        savedScroll.returnFocus?.focus();
+    }
+
+    const genres = [...new Set(films.flatMap((film) => film.genres))].sort((a, b) => a.localeCompare(b, "de"));
+    genres.forEach((genre) => {
+        const option = document.createElement("option");
+        option.value = genre;
+        option.textContent = genre;
+        genreFilter.append(option);
     });
+
+    featured.innerHTML = films.filter((film) => film.favorite).map((film) => filmMarkup(film, true)).join("");
+    renderArchive();
+    renderWatchlist();
+    bindFilmCards();
+    searchInput.addEventListener("input", renderArchive);
+    genreFilter.addEventListener("change", renderArchive);
+    resetButton.addEventListener("click", () => {
+        searchInput.value = "";
+        genreFilter.value = "";
+        renderArchive();
+        searchInput.focus();
+    });
+    closeButton.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", closeDetails);
+
     const sections = document.querySelectorAll("main section[id]");
     const navLinks = document.querySelectorAll(".nav-links a");
     if ("IntersectionObserver" in window) {
