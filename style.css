@@ -45,6 +45,32 @@ main {
     color: #e4edf7;
 }
 
+.site-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 24px;
+    background: #243b55;
+    border-radius: 14px;
+}
+
+.site-navigation a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-navigation a:hover,
+.site-navigation a:focus-visible {
+    background: #e4edf7;
+    color: #243b55;
+}
+
 .about,
 .movies {
     background: white;
