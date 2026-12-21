@@ -119,6 +119,12 @@ h2 {
     gap: 20px;
 }
 
+@media (min-width: 761px) and (max-width: 1000px) {
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .movie-card {
     overflow: hidden;
     border: 1px solid #e2e8f0;
