@@ -3,43 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Eine persönliche Webseite mit einer kleinen Sammlung meiner Lieblingsfilme.">
-
-    <title>Meine persönliche Webseite</title>
-
+    <meta name="description" content="Cody Cineasts persönliches Filmtagebuch: Lieblingsfilme, ausgewählte Filme und Gedanken nach dem Abspann.">
+    <title>Cody Cineast — Filmtagebuch</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <nav class="site-navigation" aria-label="Hauptnavigation">
+        <a class="wordmark" href="#start">CODY <span>CINEAST</span></a>
+        <div class="nav-links">
+            <a href="#lieblingsfilme">Lieblingsfilme</a>
+            <a href="#ausgewaehlte-filme">Ausgewählte Filme</a>
+            <a href="#watchlist">Watchlist</a>
+            <a href="#kritiken">Kritiken</a>
+        </div>
+    </nav>
+    <header class="hero" id="start">
+        <div class="hero-content">
+            <p class="eyebrow">NOTIZEN NACH DEM ABSPANN</p>
+            <h1>Manche Filme<br><em>bleiben im Raum.</em></h1>
+            <p class="hero-text">Ich schaue erst. Dann frage ich mich, warum eine Szene noch auf dem Heimweg mitkommt.</p>
+            <a class="text-link" href="#lieblingsfilme">Ein paar Filme entdecken <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-meta"><span>KÖLN · FILMTAGEBUCH</span><span>SEIT JAHREN AM NOTIEREN</span></div>
+    </header>
+
     <main>
-        <header class="hero">
-            <p class="eyebrow">MEIN KLEINES WEB-PROJEKT</p>
-            <h1>Willkommen auf meiner persönlichen Webseite!</h1>
-            <p class="hero-text">
-                Schön, dass du hier bist. Entdecke meine Interessen und meine Lieblingsfilme.
-            </p>
-        </header>
-
-        <nav class="site-navigation" aria-label="Hauptnavigation">
-            <a href="#about">Über mich</a>
-            <a href="#movies">Meine Filme</a>
-        </nav>
-
-        <section class="about" id="about">
-            <h2>Ein bisschen über mich</h2>
-            <p>
-                Das ist meine erste eigene Webseite. Hier möchte ich nach und nach
-                mehr über mich und meine Interessen erzählen.
-            </p>
+        <section class="section favorites" id="lieblingsfilme" aria-labelledby="favorites-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">DIE FILME, ZU DENEN ICH ZURÜCKKEHRE</p><h2 id="favorites-title">Drei, die bleiben.</h2></div>
+                <p class="section-intro">Fünf Sterne vergebe ich selten. Diese drei fühlen sich für mich wie ein Ganzes an.</p>
+            </div>
+            <div class="featured-grid" id="featured-films" role="group" aria-label="Codys drei Lieblingsfilme"></div>
         </section>
 
-        <section class="movies" id="movies">
+        <section class="section selected" id="ausgewaehlte-filme" aria-labelledby="selected-title">
             <div class="section-heading">
-                <div>
-                    <p class="eyebrow">MEINE AUSWAHL</p>
-                    <h2>Meine Lieblingsfilme</h2>
-                </div>
-                <p class="section-intro">Drei Beispiele für den Anfang meiner Filmsammlung.</p>
+                <div><p class="eyebrow">EIN KLEINER AUSSCHNITT AUS 1.284 FILMEN</p><h2 id="selected-title">Ausgewählte Filme</h2></div>
+                <p class="section-intro">Keine Rangliste. Nur ein paar Stationen, an denen mein Blick hängen geblieben ist.</p>
             </div>
 
             <div class="movie-grid">
@@ -85,15 +85,51 @@
                     </div>
                 </article>
             </div>
-
-            <p class="note">
-                Hinweis: Filme und Bewertungen sind zunächst Beispiele. Später kannst du sie durch deine eigenen Favoriten ersetzen.
-            </p>
+            <p class="results-count" id="results-count" role="status" aria-live="polite" aria-atomic="true"></p>
+            <p class="no-results" id="no-results" hidden>Keine Filme gefunden. Versuch es mit einem anderen Suchbegriff.</p>
+            <div class="film-grid" id="film-archive"></div>
         </section>
 
-        <footer>
-            Meine erste Webseite – Schritt für Schritt mit GitHub und KI erstellt.
-        </footer>
+        <section class="section watchlist" id="watchlist" aria-labelledby="watchlist-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">NOCH UNGESEHEN</p><h2 id="watchlist-title">Noch auf meiner Liste</h2></div>
+                <p class="section-intro">Ein paar Filme, für die ich mir bewusst Zeit nehmen möchte.</p>
+            </div>
+            <div class="watchlist-groups" id="watchlist-groups"></div>
+        </section>
+
+        <section class="section reviews" id="kritiken" aria-labelledby="reviews-title">
+            <div class="section-heading"><div><p class="eyebrow">GEDANKEN, DIE DEN ABSPANN ÜBERDAUERN</p><h2 id="reviews-title">Notizen im Dunkeln.</h2></div><p class="section-intro">Ich sehe, was ein Film versucht. Manchmal fühle ich es. Manchmal nicht.</p></div>
+            <div class="review-grid">
+                <article class="review-card review-featured"><p class="review-label">BEGEISTERT · ARRIVAL</p><blockquote>„Danach war ich still. Fünf Sterne, ohne großes Rechnen.“</blockquote><p>Es geht darum, was wir mit dem Wissen anfangen, dass schöne Dinge enden. Die Wendung fühlt sich nicht wie ein Trick an, sondern wie ein anderer Blick auf dieselben Bilder.</p><a href="#lieblingsfilme">Arrival · 5,0 <span aria-hidden="true">↗</span></a></article>
+                <article class="review-card"><p class="review-label">SEHR POSITIV · THE GRAND BUDAPEST HOTEL</p><blockquote>„Hier trägt die Trauer rosa Mäntel und spricht sehr schnell.“</blockquote><p>Die Komik ist so präzise, dass man beim ersten Schauen fast übersieht, wie traurig dieser Film ist.</p><a href="#ausgewaehlte-filme">The Grand Budapest Hotel · 4,5 <span aria-hidden="true">↗</span></a></article>
+                <article class="review-card"><p class="review-label">KRITISCH · JOKER</p><blockquote>„Ich sehe die Leistung. Ich komme nur nicht so nah heran, wie der Film möchte.“</blockquote><p>Manche Einstellungen haben eine unangenehme Präsenz. Doch die Bedeutung wird für mich oft behauptet, statt mich sie selbst entdecken zu lassen.</p><a href="#ausgewaehlte-filme">Joker · 2,5 <span aria-hidden="true">↗</span></a></article>
+            </div>
+        </section>
     </main>
+    <footer><a class="wordmark" href="#start">CODY <span>CINEAST</span></a><p>Notizen nach dem Abspann. Eine fiktive Film-Persona.</p><a class="back-top" href="#start">Zurück nach oben ↑</a></footer>
+    <dialog class="film-dialog" aria-labelledby="film-dialog-title">
+        <div class="dialog-sheet">
+            <div class="dialog-topbar">
+                <span class="dialog-grip" aria-hidden="true"></span>
+                <button class="dialog-close" type="button" aria-label="Filmdetails schließen">Schließen</button>
+            </div>
+            <div class="dialog-content">
+                <div class="dialog-poster poster poster-placeholder" role="img" aria-label="Leerer Posterplatzhalter">
+                    <span aria-hidden="true">Posterplatzhalter</span>
+                </div>
+                <div class="dialog-copy">
+                    <p class="eyebrow dialog-genre"></p>
+                    <h2 id="film-dialog-title"></h2>
+                    <p class="dialog-year"></p>
+                    <p class="dialog-rating"><span class="dialog-stars" aria-hidden="true"></span> <span class="dialog-rating-value"></span></p>
+                    <p class="dialog-impression"></p>
+                    <p class="dialog-rewatch"><strong>Wiederanschauen:</strong> <span class="dialog-rewatch-value"></span></p>
+                    <div class="dialog-review-wrap" hidden><h3>Aus Codys Notizen</h3><p class="dialog-review"></p></div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <script src="script.js" defer></script>
 </body>
 </html>
