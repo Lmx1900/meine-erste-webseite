@@ -3,97 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Eine persönliche Webseite mit einer kleinen Sammlung meiner Lieblingsfilme.">
-
-    <title>Meine persönliche Webseite</title>
-
+    <meta name="description" content="Cody Cineasts persönliches Filmtagebuch: Lieblingsfilme, ausgewählte Filme und Gedanken nach dem Abspann.">
+    <title>Cody Cineast — Filmtagebuch</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <main>
-        <header class="hero">
-            <p class="eyebrow">MEIN KLEINES WEB-PROJEKT</p>
-            <h1>Willkommen auf meiner persönlichen Webseite!</h1>
-            <p class="hero-text">
-                Schön, dass du hier bist. Entdecke meine Interessen und meine Lieblingsfilme.
-            </p>
-        </header>
-
+    <header class="hero" id="start">
         <nav class="site-navigation" aria-label="Hauptnavigation">
-            <a href="#about">Über mich</a>
-            <a href="#movies">Meine Filme</a>
+            <a class="wordmark" href="#start">CODY <span>CINEAST</span></a>
+            <div class="nav-links">
+                <a href="#lieblingsfilme">Lieblingsfilme</a>
+                <a href="#ausgewaehlte-filme">Ausgewählte Filme</a>
+                <a href="#kritiken">Kritiken</a>
+            </div>
         </nav>
+        <div class="hero-content">
+            <p class="eyebrow">NOTIZEN NACH DEM ABSPANN</p>
+            <h1>Manche Filme<br><em>bleiben im Raum.</em></h1>
+            <p class="hero-text">Ich schaue erst. Dann frage ich mich, warum eine Szene noch auf dem Heimweg mitkommt.</p>
+            <a class="text-link" href="#lieblingsfilme">Ein paar Filme entdecken <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-meta"><span>KÖLN · FILMTAGEBUCH</span><span>SEIT JAHREN AM NOTIEREN</span></div>
+    </header>
 
-        <section class="about" id="about">
-            <h2>Ein bisschen über mich</h2>
-            <p>
-                Das ist meine erste eigene Webseite. Hier möchte ich nach und nach
-                mehr über mich und meine Interessen erzählen.
-            </p>
-        </section>
-
-        <section class="movies" id="movies">
+    <main>
+        <section class="section favorites" id="lieblingsfilme" aria-labelledby="favorites-title">
             <div class="section-heading">
-                <div>
-                    <p class="eyebrow">MEINE AUSWAHL</p>
-                    <h2>Meine Lieblingsfilme</h2>
-                </div>
-                <p class="section-intro">Drei Beispiele für den Anfang meiner Filmsammlung.</p>
+                <div><p class="eyebrow">DIE FILME, ZU DENEN ICH ZURÜCKKEHRE</p><h2 id="favorites-title">Drei, die bleiben.</h2></div>
+                <p class="section-intro">Fünf Sterne vergebe ich selten. Diese drei fühlen sich für mich wie ein Ganzes an.</p>
             </div>
-
-            <div class="movie-grid">
-                <article class="movie-card">
-                    <div class="movie-poster poster-interstellar" role="img" aria-label="Gestalteter Platzhalter für Interstellar">
-                        <span class="poster-label">SCIENCE-FICTION</span>
-                        <strong>INTER<br>STELLAR</strong>
-                        <span class="poster-caption">EINE REISE DURCH RAUM UND ZEIT</span>
-                    </div>
-                    <div class="movie-info">
-                        <p class="movie-genre">Science-Fiction</p>
-                        <h3>Interstellar</h3>
-                        <p>Eine Reise durch Raum und Zeit – und eine Geschichte über Familie und Hoffnung.</p>
-                        <p class="rating"><span aria-label="5 von 5 Sternen">★★★★★</span> <strong>5/5</strong></p>
-                    </div>
+            <div class="featured-grid">
+                <article class="featured-card">
+                    <div class="poster poster-placeholder" role="img" aria-label="Posterplatzhalter für Arrival, handgezeichnete Wachsmalstiftillustration"><span>Poster folgt</span></div>
+                    <div class="film-copy"><p class="film-meta">SCIENCE-FICTION · DRAMA <span class="score"><span aria-hidden="true">★★★★★</span> <strong aria-label="Bewertung: 5 von 5">5,0</strong></span></p><h3>Arrival</h3><p>Erkenntnis und Gefühl werden dieselbe Bewegung. Eine Geschichte, die ihre Idee nicht erklärt, sondern ihre Form verändern lässt.</p></div>
                 </article>
-
-                <article class="movie-card">
-                    <div class="movie-poster poster-inception" role="img" aria-label="Gestalteter Platzhalter für Inception">
-                        <span class="poster-label">SCIENCE-FICTION</span>
-                        <strong>INCEPTION</strong>
-                        <span class="poster-caption">WAS IST TRAUM, WAS IST WIRKLICHKEIT?</span>
-                    </div>
-                    <div class="movie-info">
-                        <p class="movie-genre">Science-Fiction / Thriller</p>
-                        <h3>Inception</h3>
-                        <p>Ein ungewöhnlicher Auftrag führt in verschachtelte Traumwelten.</p>
-                        <p class="rating"><span aria-label="5 von 5 Sternen">★★★★★</span> <strong>5/5</strong></p>
-                    </div>
+                <article class="featured-card">
+                    <div class="poster poster-placeholder" role="img" aria-label="Posterplatzhalter für Blade Runner 2049, handgezeichnete Wachsmalstiftillustration"><span>Poster folgt</span></div>
+                    <div class="film-copy"><p class="film-meta">SCIENCE-FICTION <span class="score"><span aria-hidden="true">★★★★★</span> <strong aria-label="Bewertung: 5 von 5">5,0</strong></span></p><h3>Blade Runner 2049</h3><p>Maßstab, der Einsamkeit nicht überdeckt. Licht und Stille erzählen vom Wunsch, Bedeutung zu haben.</p></div>
                 </article>
-
-                <article class="movie-card">
-                    <div class="movie-poster poster-rings" role="img" aria-label="Gestalteter Platzhalter für Der Herr der Ringe">
-                        <span class="poster-label">FANTASY</span>
-                        <strong>DER HERR<br>DER RINGE</strong>
-                        <span class="poster-caption">EINE REISE BEGINNT</span>
-                    </div>
-                    <div class="movie-info">
-                        <p class="movie-genre">Fantasy / Abenteuer</p>
-                        <h3>Der Herr der Ringe</h3>
-                        <p>Eine gefährliche Reise beginnt, um einen mächtigen Ring zu zerstören.</p>
-                        <p class="rating"><span aria-label="5 von 5 Sternen">★★★★★</span> <strong>5/5</strong></p>
-                    </div>
+                <article class="featured-card">
+                    <div class="poster poster-placeholder" role="img" aria-label="Posterplatzhalter für Parasite, handgezeichnete Wachsmalstiftillustration"><span>Poster folgt</span></div>
+                    <div class="film-copy"><p class="film-meta">DRAMA · THRILLER <span class="score"><span aria-hidden="true">★★★★★</span> <strong aria-label="Bewertung: 5 von 5">5,0</strong></span></p><h3>Parasite</h3><p>Treppen und Fenster werden zu sozialer Bewegung. Der Tonwechsel überrascht, ohne willkürlich zu wirken.</p></div>
                 </article>
             </div>
-
-            <p class="note">
-                Hinweis: Filme und Bewertungen sind zunächst Beispiele. Später kannst du sie durch deine eigenen Favoriten ersetzen.
-            </p>
         </section>
 
-        <footer>
-            Meine erste Webseite – Schritt für Schritt mit GitHub und KI erstellt.
-        </footer>
+        <section class="section selected" id="ausgewaehlte-filme" aria-labelledby="selected-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">EIN KLEINER AUSSCHNITT AUS 1.284 FILMEN</p><h2 id="selected-title">Ausgewählte Filme</h2></div>
+                <p class="section-intro">Keine Rangliste. Nur ein paar Stationen, an denen mein Blick hängen geblieben ist.</p>
+            </div>
+            <div class="film-grid">
+                <article class="film-card"><div class="poster poster-placeholder" role="img" aria-label="Posterplatzhalter für The Grand Budapest Hotel, handgezeichnete Wachsmalstiftillustration"><span>Poster folgt</span></div><div class="film-copy"><p class="film-meta">KOMÖDIE · DRAMA <span class="score"><span aria-hidden="true">★★★★½</span> <strong aria-label="Bewertung: 4,5 von 5">4,5</strong></span></p><h3>The Grand Budapest Hotel</h3><p>Präzise Komik als Einstieg, Trauer darunter als Grund zur Rückkehr.</p></div></article>
+                <article class="film-card"><div class="poster poster-placeholder" role="img" aria-label="Posterplatzhalter für Whiplash, handgezeichnete Wachsmalstiftillustration"><span>Poster folgt</span></div><div class="film-copy"><p class="film-meta">DRAMA · MUSIK <span class="score"><span aria-hidden="true">★★★★½</span> <strong aria-label="Bewertung: 4,5 von 5">4,5</strong></span></p><h3>Whiplash</h3><p>Schnitt und Performance machen Druck körperlich. Die Frage nach Ehrgeiz ohne Fürsorge bleibt hängen.</p></div></article>
+                <article class="film-card"><div class="poster poster-placeholder" role="img" aria-label="Posterplatzhalter für Joker, handgezeichnete Wachsmalstiftillustration"><span>Poster folgt</span></div><div class="film-copy"><p class="film-meta">DRAMA · KRIMI <span class="score"><span aria-hidden="true">★★½☆☆</span> <strong aria-label="Bewertung: 2,5 von 5">2,5</strong></span></p><h3>Joker</h3><p>Phoenix hält den Film zusammen. Die soziale Beobachtung wirkt für mich zu oft behauptet statt entwickelt.</p></div></article>
+                <article class="film-card"><div class="poster poster-placeholder" role="img" aria-label="Posterplatzhalter für Tenet, handgezeichnete Wachsmalstiftillustration"><span>Poster folgt</span></div><div class="film-copy"><p class="film-meta">SCIENCE-FICTION · ACTION <span class="score"><span aria-hidden="true">★★½☆☆</span> <strong aria-label="Bewertung: 2,5 von 5">2,5</strong></span></p><h3>Tenet</h3><p>Ein interessanter Bauplan mit zu wenig emotional bewohnten Räumen.</p></div></article>
+                <article class="film-card"><div class="poster poster-placeholder" role="img" aria-label="Posterplatzhalter für Avatar: The Way of Water, handgezeichnete Wachsmalstiftillustration"><span>Poster folgt</span></div><div class="film-copy"><p class="film-meta">SCIENCE-FICTION · ABENTEUER <span class="score"><span aria-hidden="true">★★★☆☆</span> <strong aria-label="Bewertung: 3 von 5">3,0</strong></span></p><h3>Avatar: The Way of Water</h3><p>Technisch staunen, emotional auf Abstand bleiben. Die Bilder sind stärker als die Geschichte.</p></div></article>
+                <article class="archive-note"><span class="note-mark" aria-hidden="true">✳</span><p class="eyebrow">DAS ARCHIV GEHT WEITER</p><p>1.284 Filme gesehen. Hier stehen nur einige, die gerade etwas zu erzählen haben.</p></article>
+            </div>
+        </section>
+
+        <section class="section reviews" id="kritiken" aria-labelledby="reviews-title">
+            <div class="section-heading"><div><p class="eyebrow">GEDANKEN, DIE DEN ABSPANN ÜBERDAUERN</p><h2 id="reviews-title">Notizen im Dunkeln.</h2></div><p class="section-intro">Ich sehe, was ein Film versucht. Manchmal fühle ich es. Manchmal nicht.</p></div>
+            <div class="review-grid">
+                <article class="review-card review-featured"><p class="review-label">BEGEISTERT · ARRIVAL</p><blockquote>„Danach war ich still. Fünf Sterne, ohne großes Rechnen.“</blockquote><p>Es geht darum, was wir mit dem Wissen anfangen, dass schöne Dinge enden. Die Wendung fühlt sich nicht wie ein Trick an, sondern wie ein anderer Blick auf dieselben Bilder.</p><a href="#lieblingsfilme">Arrival · 5,0 <span aria-hidden="true">↗</span></a></article>
+                <article class="review-card"><p class="review-label">SEHR POSITIV · THE GRAND BUDAPEST HOTEL</p><blockquote>„Hier trägt die Trauer rosa Mäntel und spricht sehr schnell.“</blockquote><p>Die Komik ist so präzise, dass man beim ersten Schauen fast übersieht, wie traurig dieser Film ist.</p><a href="#ausgewaehlte-filme">The Grand Budapest Hotel · 4,5 <span aria-hidden="true">↗</span></a></article>
+                <article class="review-card"><p class="review-label">KRITISCH · JOKER</p><blockquote>„Ich sehe die Leistung. Ich komme nur nicht so nah heran, wie der Film möchte.“</blockquote><p>Manche Einstellungen haben eine unangenehme Präsenz. Doch die Bedeutung wird für mich oft behauptet, statt mich sie selbst entdecken zu lassen.</p><a href="#ausgewaehlte-filme">Joker · 2,5 <span aria-hidden="true">↗</span></a></article>
+            </div>
+        </section>
     </main>
+    <footer><a class="wordmark" href="#start">CODY <span>CINEAST</span></a><p>Notizen nach dem Abspann. Eine fiktive Film-Persona.</p><a class="back-top" href="#start">Zurück nach oben ↑</a></footer>
 </body>
 </html>
