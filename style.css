@@ -199,7 +199,6 @@ a {
 /* Shared section rhythm */
 .section {
     padding: clamp(64px, 8vw, 112px) var(--page-gutter);
-    scroll-margin-top: calc(var(--nav-height) + 12px);
 }
 
 .favorites,
@@ -493,8 +492,8 @@ a {
     width: 100%;
     min-height: 48px;
     color: var(--forest-ink);
-    background: rgba(245, 245, 239, 0.8);
-    border: 1px solid rgba(23, 35, 31, 0.2);
+    background: var(--warm-ivory);
+    border: 1px solid rgba(18, 62, 55, 0.3);
     border-radius: 8px;
     font: inherit;
     transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
@@ -521,9 +520,9 @@ a {
     display: grid;
     gap: 5px;
     min-width: 190px;
-    color: var(--text-muted);
+    color: var(--forest-ink);
     font-size: 0.75rem;
-    font-weight: 650;
+    font-weight: 600;
 }
 
 .genre-control select {
@@ -532,14 +531,28 @@ a {
 }
 
 .filter-reset {
-    min-height: 48px;
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: fit-content;
+    max-width: 100%;
+    height: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
     padding: 0 14px;
     color: var(--deep-petrol);
     background: transparent;
     border: 1px solid rgba(18, 62, 55, 0.3);
     border-radius: 8px;
-    font: inherit;
+    font-family: inherit;
     font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
     cursor: pointer;
     transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
@@ -621,8 +634,79 @@ a {
     gap: 34px;
 }
 
+.watchlist-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: -12px 0 22px;
+}
+
+.watchlist-filters button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 14px;
+    color: var(--deep-petrol);
+    background: rgba(220, 231, 224, 0.55);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font: inherit;
+    font-size: 0.86rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.watchlist-filters button span {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.watchlist-filters button[aria-pressed="true"] {
+    color: var(--warm-ivory);
+    background: var(--deep-petrol);
+    border-color: var(--deep-petrol);
+}
+
+.watchlist-filters button[aria-pressed="true"] span {
+    color: var(--soft-sage);
+}
+
+.watchlist-filters button:hover:not([aria-pressed="true"]) {
+    background: var(--soft-sage);
+    border-color: rgba(18, 62, 55, 0.35);
+}
+
+.watchlist-filters button:focus-visible {
+    outline: 2px solid var(--muted-brass);
+    outline-offset: 3px;
+}
+
+.watchlist-filter-empty {
+    margin: -8px 0 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
 .watchlist-group {
     min-width: 0;
+    padding: 0 0 0 14px;
+    border-left: 2px solid var(--line);
+}
+
+.watchlist-group[aria-labelledby="watchlist-hoch-title"] {
+    border-left-color: var(--deep-petrol);
+}
+
+.watchlist-group[aria-labelledby="watchlist-mittel-title"] {
+    border-left-color: #9BAFA3;
+}
+
+.watchlist-group[aria-labelledby="watchlist-niedrig-title"] {
+    border-left-color: var(--muted-brass);
 }
 
 .watchlist-group h3 {
@@ -630,16 +714,44 @@ a {
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
-    margin: 0 0 8px;
-    padding: 0 0 12px;
+    margin: 0 0 12px;
+    padding: 0 0 10px;
     border-bottom: 1px solid var(--line);
-    font: 400 1.5rem/1.2 Georgia, "Times New Roman", serif;
+    font: 500 1.35rem/1.2 Georgia, "Times New Roman", serif;
+}
+
+.watchlist-group[aria-labelledby="watchlist-hoch-title"] h3 {
+    color: var(--deep-petrol);
+    border-bottom-color: rgba(18, 62, 55, 0.35);
+}
+
+.watchlist-group[aria-labelledby="watchlist-mittel-title"] h3 {
+    color: var(--forest-ink);
+    border-bottom-color: #B9C9C0;
+}
+
+.watchlist-group[aria-labelledby="watchlist-niedrig-title"] h3 {
+    color: #594A2B;
+    border-bottom-color: rgba(180, 155, 105, 0.55);
 }
 
 .watchlist-group h3 span {
     color: var(--text-muted);
     font: 600 0.72rem/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     white-space: nowrap;
+    padding: 3px 8px;
+    background: rgba(220, 231, 224, 0.65);
+    border-radius: 999px;
+}
+
+.watchlist-group[aria-labelledby="watchlist-hoch-title"] h3 span {
+    color: var(--warm-ivory);
+    background: var(--deep-petrol);
+}
+
+.watchlist-group[aria-labelledby="watchlist-niedrig-title"] h3 span {
+    color: #594A2B;
+    background: #EEE8D8;
 }
 
 .watchlist-group ul {
@@ -653,7 +765,7 @@ a {
     grid-template-columns: 78px minmax(0, 1fr);
     gap: 14px;
     align-items: start;
-    padding: 16px 0;
+    padding: 14px 0;
     border-bottom: 1px solid var(--line);
 }
 
@@ -683,10 +795,44 @@ a {
     text-align: right;
 }
 
+.watchlist-priority-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    margin-top: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    color: var(--forest-ink);
+    background: var(--warm-ivory);
+    font-size: 0.72rem;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.watchlist-priority-badge[data-priority="Hoch"] {
+    color: var(--warm-ivory);
+    background: var(--deep-petrol);
+}
+
+.watchlist-priority-badge[data-priority="Mittel"] {
+    background: var(--soft-sage);
+}
+
+.watchlist-priority-badge[data-priority="Niedrig"] {
+    color: #594A2B;
+    background: #EEE8D8;
+}
+
 .watchlist-item p {
-    margin: 4px 0 0;
+    margin: 5px 0 0;
     color: #394740;
     font-size: 0.86rem;
+    line-height: 1.45;
+}
+
+.watchlist-item p + p {
+    margin-top: 3px;
 }
 
 .watchlist-item p strong {
@@ -695,20 +841,50 @@ a {
 }
 
 .watchlist-edit {
-    margin-top: 12px;
-    padding-top: 8px;
+    margin-top: 9px;
+    padding-top: 6px;
     border-top: 1px solid var(--line);
 }
 
 .watchlist-edit summary {
     width: fit-content;
-    min-height: 40px;
+    max-width: 100%;
+    min-height: 44px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 10px;
     color: var(--deep-petrol);
+    background: rgba(220, 231, 224, 0.58);
+    border-left: 2px solid var(--deep-petrol);
+    border-radius: 4px;
     font-size: 0.84rem;
     font-weight: 600;
     cursor: pointer;
+    list-style: none;
+}
+
+.watchlist-edit summary::-webkit-details-marker {
+    display: none;
+}
+
+.watchlist-edit summary::after {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    content: "";
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.watchlist-edit[open] summary {
+    background: var(--soft-sage);
+}
+
+.watchlist-edit[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
 }
 
 .watchlist-edit label {
@@ -731,7 +907,7 @@ a {
 }
 
 .watchlist-priority {
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 10px;
 }
 
@@ -762,16 +938,34 @@ a {
 }
 
 .mark-seen {
-    min-height: 38px;
-    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
     padding: 0 12px;
-    color: var(--deep-petrol);
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: 6px;
+    color: var(--warm-ivory);
+    background: var(--deep-petrol);
+    border: 1px solid var(--deep-petrol);
+    border-radius: 5px;
     font: inherit;
     font-size: 0.82rem;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
     cursor: pointer;
+}
+
+.mark-seen:hover {
+    background: #194C43;
+    border-color: #194C43;
+}
+
+.mark-seen:active {
+    background: #0E332E;
+    border-color: #0E332E;
 }
 
 .seen-dialog {
@@ -968,8 +1162,9 @@ footer p {
 
     .archive-controls {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 10px;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+        gap: 12px;
     }
 
     .archive-insights {
@@ -994,12 +1189,30 @@ footer p {
     }
 
     .filter-reset {
-        align-self: end;
+        align-self: start;
+        justify-self: start;
     }
 
     .watchlist-groups {
         grid-template-columns: 1fr;
         gap: 36px;
+    }
+
+    .watchlist-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        max-width: 100%;
+        margin-top: -8px;
+        padding: 2px 2px 6px;
+        gap: 8px;
+        overflow: visible;
+    }
+
+    .watchlist-filters button {
+        width: 100%;
+        min-width: 0;
+        padding: 0 10px;
     }
 
     .film-picker { grid-template-columns: 1fr; gap: 18px; }
@@ -1098,14 +1311,23 @@ footer p {
     position: sticky;
     top: 0;
     z-index: 1;
-    min-height: 42px;
+    min-height: 44px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 16px;
     background: var(--warm-ivory);
 }
 
-.dialog-grip {
+.dialog-topbar-label {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.seen-dialog .dialog-grip {
     position: absolute;
     top: 10px;
     width: 36px;
@@ -1115,17 +1337,24 @@ footer p {
 }
 
 .dialog-close {
-    position: absolute;
-    right: 0;
-    top: 5px;
-    min-height: 36px;
+    flex: 0 0 auto;
+    min-height: 44px;
     padding: 0 12px;
     color: var(--deep-petrol);
     background: var(--soft-sage);
     border: 0;
-    border-radius: 18px;
+    border-radius: 7px;
     font: inherit;
+    font-size: 0.84rem;
     cursor: pointer;
+}
+
+.dialog-close:focus-visible,
+.filter-reset:focus-visible,
+.mark-seen:focus-visible,
+.watchlist-edit summary:focus-visible {
+    outline: 2px solid var(--muted-brass);
+    outline-offset: 3px;
 }
 
 .dialog-close:hover {
@@ -1241,7 +1470,8 @@ body.dialog-open {
         inset: auto 0 0;
         width: 100%;
         max-width: none;
-        max-height: min(88dvh, 820px);
+        max-height: min(88vh, 820px);
+        max-height: min(88dvh, calc(100dvh - env(safe-area-inset-top) - 12px), 820px);
         margin: 0;
         border-radius: 20px 20px 0 0;
         border-bottom: 0;
@@ -1259,12 +1489,41 @@ body.dialog-open {
     }
 
     .dialog-sheet {
-        padding: 10px 22px calc(24px + env(safe-area-inset-bottom));
+        padding: 10px 20px calc(24px + env(safe-area-inset-bottom));
     }
 
     .dialog-content {
-        grid-template-columns: 104px minmax(0, 1fr);
-        gap: 18px;
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .dialog-copy h2 {
+        margin-top: 2px;
+        font-size: clamp(1.45rem, 6vw, 1.8rem);
+    }
+
+    .dialog-review-wrap {
+        margin-top: 20px;
+    }
+
+    .watchlist-edit label {
+        gap: 7px;
+        margin-top: 12px;
+        font-size: 0.8rem;
+    }
+
+    .watchlist-priority,
+    .watchlist-note {
+        font-size: 1rem;
+    }
+
+    .watchlist-note {
+        min-height: 76px;
+    }
+
+    .mark-seen {
+        margin-top: 8px;
+        padding: 0 12px;
     }
 
     .dialog-copy h2 {

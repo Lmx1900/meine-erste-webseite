@@ -120,9 +120,9 @@
         noResults: document.querySelector("#no-results"),
         watchlistGroups: document.querySelector("#watchlist-groups"),
         picker: document.querySelector("#film-picker-result"),
+        pickerSingleNote: document.querySelector("#pick-single-note"),
         pickerEmpty: document.querySelector("#picker-empty"),
         pickButton: document.querySelector("#pick-film"),
-        pickAgain: document.querySelector("#pick-again"),
         pickToWatchlist: document.querySelector("#pick-to-watchlist"),
         dialog: document.querySelector(".film-dialog")
     };
@@ -149,6 +149,11 @@
 
     const filmById = new Map(films.map((film) => [film.id, film]));
     const { archive, featured, searchInput, genreFilter, resetButton, resultsCount, noResults, watchlistGroups, dialog } = requiredElements;
+    const archiveDefaults = {
+        search: searchInput.defaultValue,
+        genre: genreFilter.options[0]?.value ?? "",
+        sort: requiredElements.sortSelect.options[0]?.value ?? ""
+    };
     const closeButton = dialog.querySelector(".dialog-close");
     const returnButton = dialog.querySelector(".return-watchlist");
     const returnConfirmation = dialog.querySelector(".return-confirmation");
@@ -156,6 +161,7 @@
     const storageKey = "cody-cineast.user-data.v1";
     const watchlistById = new Map(watchlist.map((film) => [film.id, film]));
     let recommendedId = null;
+    let activeWatchlistFilters = new Set(["Alle"]);
     let userData = { version: 1, watchlist: {}, seen: {} };
 
     try {
@@ -171,7 +177,7 @@
             for (const [id, value] of Object.entries(stored.watchlist)) {
                 if (!watchlistById.has(id) || !value || typeof value !== "object") continue;
                 const clean = {};
-                if (["Hoch", "Mittel"].includes(value.priority)) clean.priority = value.priority;
+                if (["Hoch", "Mittel", "Niedrig"].includes(value.priority)) clean.priority = value.priority;
                 if (typeof value.note === "string") clean.note = value.note.slice(0, 2000);
                 if (Object.keys(clean).length) userData.watchlist[id] = clean;
             }
@@ -280,7 +286,9 @@
         bindPosterFallbacks(archive);
         resultsCount.textContent = `${matches.length} ${matches.length === 1 ? "Film gefunden" : "Filme gefunden"}`;
         noResults.hidden = matches.length > 0;
-        resetButton.disabled = !searchInput.value && !genreFilter.value;
+        resetButton.disabled = searchInput.value === archiveDefaults.search
+            && genreFilter.value === archiveDefaults.genre
+            && requiredElements.sortSelect.value === archiveDefaults.sort;
     }
 
     function getArchiveFilms() {
@@ -311,20 +319,33 @@
 
     function renderWatchlist() {
         watchlistGroups.replaceChildren();
-        ["Hoch", "Mittel"].forEach((priority) => {
-            const entries = watchlist.filter((film) => !userData.seen[film.id] && watchlistValue(film, "priority") === priority);
+        const available = watchlist.filter((film) => !userData.seen[film.id]);
+        const priorities = ["Hoch", "Mittel", "Niedrig"];
+        const counts = Object.fromEntries(priorities.map((priority) => [priority, available.filter((film) => watchlistValue(film, "priority") === priority).length]));
+        document.querySelectorAll("#watchlist-filters [data-priority-filter]").forEach((button) => {
+            const filter = button.dataset.priorityFilter;
+            const count = filter === "Alle" ? available.length : counts[filter];
+            button.querySelector("span").textContent = count;
+            button.setAttribute("aria-pressed", String(activeWatchlistFilters.has(filter)));
+        });
+        const visiblePriorities = activeWatchlistFilters.has("Alle") ? priorities : priorities.filter((priority) => activeWatchlistFilters.has(priority));
+        visiblePriorities.forEach((priority) => {
+            const entries = available.filter((film) => watchlistValue(film, "priority") === priority);
+            if (!entries.length) return;
             const group = document.createElement("section");
             group.className = "watchlist-group";
             group.setAttribute("aria-labelledby", `watchlist-${priority.toLowerCase()}-title`);
-            group.innerHTML = `<h3 id="watchlist-${priority.toLowerCase()}-title">${priority === "Hoch" ? "Hohe" : "Mittlere"} Priorität <span>${entries.length} Filme</span></h3>
-                <ul>${entries.map((film) => `<li class="watchlist-item" data-watchlist-id="${film.id}">
+            const heading = priority === "Hoch" ? "Hohe" : priority === "Mittel" ? "Mittlere" : "Niedrige";
+            group.innerHTML = `<h3 id="watchlist-${priority.toLowerCase()}-title">${heading} Priorität <span>${entries.length} Filme</span></h3>
+                <ul>${entries.map((film) => `<li class="watchlist-item" data-watchlist-id="${film.id}" tabindex="-1">
                     ${posterMarkup(film, { compact: true })}
                     <div class="watchlist-item-copy">
                         <div class="watchlist-film-heading"><h4>${escapeHTML(film.title)}</h4><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span></div>
+                        <span class="watchlist-priority-badge" data-priority="${escapeHTML(watchlistValue(film, "priority"))}">${escapeHTML(watchlistValue(film, "priority"))}</span>
                         <p><strong>Warum:</strong> ${escapeHTML(film.reason)}</p>
                         <p><strong>Erwartung:</strong> ${escapeHTML(film.expectation)}</p>
                         <details class="watchlist-edit"><summary>Eintrag bearbeiten</summary>
-                            <label>Priorität<select class="watchlist-priority" aria-label="Priorität für ${escapeHTML(film.title)}"><option value="Hoch" ${watchlistValue(film, "priority") === "Hoch" ? "selected" : ""}>Hoch</option><option value="Mittel" ${watchlistValue(film, "priority") === "Mittel" ? "selected" : ""}>Mittel</option></select></label>
+                            <label>Priorität<select class="watchlist-priority" aria-label="Priorität für ${escapeHTML(film.title)}"><option value="Hoch" ${watchlistValue(film, "priority") === "Hoch" ? "selected" : ""}>Hoch</option><option value="Mittel" ${watchlistValue(film, "priority") === "Mittel" ? "selected" : ""}>Mittel</option><option value="Niedrig" ${watchlistValue(film, "priority") === "Niedrig" ? "selected" : ""}>Niedrig</option></select></label>
                             <label>Persönliche Notiz<textarea class="watchlist-note" rows="2" maxlength="2000" placeholder="Notiz hinzufügen …">${escapeHTML(watchlistValue(film, "note"))}</textarea></label>
                             <button class="watchlist-note-clear" type="button" ${watchlistValue(film, "note") ? "" : "hidden"}>Notiz löschen</button>
                         </details>
@@ -334,12 +355,38 @@
             watchlistGroups.append(group);
             bindPosterFallbacks(group);
         });
+        document.querySelector("#watchlist-filter-empty").hidden = visiblePriorities.some((priority) => counts[priority] > 0);
         if (recommendedId && !watchlist.some((film) => film.id === recommendedId && !userData.seen[film.id])) {
             recommendedId = null;
             requiredElements.picker.hidden = true;
             requiredElements.pickerEmpty.hidden = watchlist.some((film) => !userData.seen[film.id]);
+            requiredElements.pickButton.textContent = "Überrasch mich";
+            requiredElements.pickButton.disabled = false;
+            requiredElements.pickButton.hidden = false;
+            requiredElements.pickerSingleNote.hidden = true;
+        } else if (recommendedId) {
+            const hasAlternative = available.length > 1;
+            requiredElements.pickButton.hidden = !hasAlternative;
+            requiredElements.pickerSingleNote.hidden = hasAlternative;
         }
     }
+
+    document.querySelector("#watchlist-filters").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-priority-filter]");
+        if (!button) return;
+        const filter = button.dataset.priorityFilter;
+        if (filter === "Alle") {
+            activeWatchlistFilters = new Set(["Alle"]);
+        } else {
+            activeWatchlistFilters.delete("Alle");
+            if (activeWatchlistFilters.has(filter)) activeWatchlistFilters.delete(filter);
+            else activeWatchlistFilters.add(filter);
+            if (!activeWatchlistFilters.size || ["Hoch", "Mittel", "Niedrig"].every((priority) => activeWatchlistFilters.has(priority))) {
+                activeWatchlistFilters = new Set(["Alle"]);
+            }
+        }
+        renderWatchlist();
+    });
 
     function chooseFilm() {
         const available = watchlist.filter((film) => !userData.seen[film.id]);
@@ -347,6 +394,10 @@
             recommendedId = null;
             requiredElements.picker.hidden = true;
             requiredElements.pickerEmpty.hidden = false;
+            requiredElements.pickButton.textContent = "Überrasch mich";
+            requiredElements.pickButton.disabled = false;
+            requiredElements.pickButton.hidden = false;
+            requiredElements.pickerSingleNote.hidden = true;
             return;
         }
         const options = available.length > 1 ? available.filter((film) => film.id !== recommendedId) : available;
@@ -354,6 +405,10 @@
         recommendedId = film.id;
         requiredElements.picker.hidden = false;
         requiredElements.pickerEmpty.hidden = true;
+        const hasAlternative = available.length > 1;
+        requiredElements.pickButton.textContent = "Andere Empfehlung";
+        requiredElements.pickButton.hidden = !hasAlternative;
+        requiredElements.pickerSingleNote.hidden = hasAlternative;
         document.querySelector("#picked-title").textContent = film.title;
         const pickedPoster = document.querySelector("#picked-poster");
         pickedPoster.innerHTML = posterMarkup(film, { compact: true });
@@ -362,7 +417,6 @@
         document.querySelector("#picked-priority").textContent = `Priorität: ${watchlistValue(film, "priority")}`;
         document.querySelector("#picked-reason").textContent = film.reason;
         document.querySelector("#picked-expectation").textContent = film.expectation;
-        requiredElements.pickAgain.hidden = false;
         requiredElements.pickToWatchlist.hidden = false;
     }
 
@@ -446,12 +500,20 @@
     renderArchive();
     renderWatchlist();
     requiredElements.pickButton.addEventListener("click", chooseFilm);
-    requiredElements.pickAgain.addEventListener("click", chooseFilm);
     requiredElements.pickToWatchlist.addEventListener("click", () => {
         if (!recommendedId) return;
-        const target = watchlistGroups.querySelector(`[data-watchlist-id="${recommendedId}"] .watchlist-edit summary`);
-        target?.scrollIntoView({ behavior: "smooth", block: "center" });
-        target?.focus({ preventScroll: true });
+        activeWatchlistFilters = new Set(["Alle"]);
+        renderWatchlist();
+        const target = watchlistGroups.querySelector(`[data-watchlist-id="${recommendedId}"]`);
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.focus({ preventScroll: true });
+        target.style.outline = "2px solid var(--muted-brass)";
+        target.style.outlineOffset = "3px";
+        window.setTimeout(() => {
+            target.style.outline = "";
+            target.style.outlineOffset = "";
+        }, 1800);
     });
     const seenDialog = document.querySelector(".seen-dialog");
     const seenForm = seenDialog.querySelector(".seen-form");
@@ -527,8 +589,9 @@
     genreFilter.addEventListener("change", renderArchive);
     requiredElements.sortSelect.addEventListener("change", renderArchive);
     resetButton.addEventListener("click", () => {
-        searchInput.value = "";
-        genreFilter.value = "";
+        searchInput.value = archiveDefaults.search;
+        genreFilter.value = archiveDefaults.genre;
+        requiredElements.sortSelect.value = archiveDefaults.sort;
         renderArchive();
         searchInput.focus();
     });
