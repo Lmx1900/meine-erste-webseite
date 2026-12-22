@@ -128,7 +128,7 @@ Er trennt handwerkliches Können von persönlicher Wirkung, ohne so zu tun, als 
 
 ## 9. Persönliches Filmarchiv
 
-Die folgenden 50 Einträge ergänzen die acht kanonischen Filme. Alle sind gesehen; Jahreszahlen beziehen sich auf die ursprüngliche Veröffentlichung.
+Die folgenden 60 Einträge ergänzen die acht kanonischen Filme. Alle sind gesehen; Jahreszahlen beziehen sich auf die ursprüngliche Veröffentlichung.
 
 | Filmtitel | Jahr | Wertung | Genre | Status | Persönliche Einschätzung | Wiederanschauen |
 |---|---:|---:|---|---|---|---|
@@ -172,6 +172,16 @@ Die folgenden 50 Einträge ergänzen die acht kanonischen Filme. Alle sind geseh
 | *The Truman Show* | 1998 | 4,5 | Komödie/Drama/Sci-Fi | Gesehen | Ich kenne die Idee, aber Jim Carreys freundlicher, unbeholfener Truman erwischte mich trotzdem. Die Kulissen wirken heute glatt, das Herz sitzt noch richtig. | Ja |
 | *2001: A Space Odyssey* | 1968 | 4,0 | Science-Fiction/Abenteuer | Gesehen | Manche Bilder hielten mich fest, bei anderen schaute ich auf die Uhr. Ich blieb beeindruckt, gelegentlich ungeduldig und neugierig auf eine weitere Sichtung. | Vielleicht |
 | *Blade Runner* | 1982 | 4,5 | Science-Fiction/Thriller | Gesehen | Ich wollte sehen, woher die Bilder des späteren Films kommen, blieb aber wegen der nassen Straßen, der Musik und der müden Stadtstimmung. Die Ermittlung packt mich weniger. | Ja |
+| *The Dark Knight* | 2008 | 4,0 | Action/Krimi/Drama | Gesehen | Heath Ledger ist so unterhaltsam, dass ich fast vergesse, wie oft der Film seine Ernsthaftigkeit unterstreicht. Die nächtlichen Bilder sitzen; die Laufzeit merkt man trotzdem. | Ja |
+| *Dunkirk* | 2017 | 4,0 | Kriegsfilm/Drama/Thriller | Gesehen | Der Ton machte mich nervös, bevor viel passierte. Ich mag die räumliche Orientierung, auch wenn mir die Figuren als Menschen blass bleiben. | Vielleicht |
+| *Nope* | 2022 | 4,0 | Horror/Sci-Fi/Thriller | Gesehen | Die weiten Einstellungen machten mich misstrauisch gegenüber jedem Stück Himmel. Ein paar Ideen fand ich stärker als ihre Ausführung, aber bei den Ranch-Szenen war ich dabei. | Ja |
+| *Amour* | 2012 | 4,5 | Drama | Gesehen | Ich war auf stille Art erschöpft. Alltägliche Handgriffe sagten mir mehr als große Ausbrüche; noch einmal sehen will ich ihn, nur nicht spontan am Dienstag. | Vielleicht |
+| *Princess Mononoke* | 1997 | 4,5 | Animation/Fantasy/Abenteuer | Gesehen | Die Zeichnungen sind wunderschön, aber der Film lässt mich nicht gemütlich darin wohnen. Ich mochte, dass fast niemand einfach die richtige Seite ist. | Ja |
+| *WALL-E* | 2008 | 4,5 | Animation/Sci-Fi/Abenteuer | Gesehen | Die ersten Minuten kriegten mich mit weniger Dialogen als mancher Film mit drei Monologen. Ich war sofort für WALL-E; später wird die Botschaft etwas sehr deutlich. | Ja |
+| *Ratatouille* | 2007 | 4,0 | Animation/Komödie/Familienfilm | Gesehen | Ich bekomme jedes Mal Hunger, was als Filmbewertung vielleicht nicht reicht, aber trotzdem zählt. Die Küche ist herrlich belebt und die Pointe über Geschmack angenehm unaufgeregt. | Ja |
+| *Inside Out* | 2015 | 4,0 | Animation/Komödie/Familienfilm | Gesehen | Die Idee ist clever, manchmal fast ein bisschen zu ordentlich für echte Gefühle. Trotzdem erwischte mich ein stiller Moment stärker als die bunten Erklärungen davor. | Vielleicht |
+| *The Iron Giant* | 1999 | 4,5 | Animation/Sci-Fi/Familienfilm | Gesehen | Ich dachte, ich schaue einen älteren Animationsfilm und saß plötzlich mit feuchten Augen da. Die einfache Zeichnung macht die Figuren kein bisschen kleiner; der letzte Akt ist etwas schnell erzählt. | Ja |
+| *The Pianist* | 2002 | 4,0 | Drama/Kriegsfilm/Biografie | Gesehen | Zurückhaltende Szenen trafen mich stärker als die offensichtlich großen Momente. Ich bewundere die Konzentration des Films, fand manche Strecken aber schwer auszuhalten. | Vielleicht |
 | *Drive My Car* | 2021 | 4,5 | Drama | Gesehen | Die langen Fahrten lassen Gesprächen Platz; die ruhige Form zog mich hinein, brauchte aber Geduld. | Ja |
 | *Shoplifters* | 2018 | 4,5 | Drama/Krimi | Gesehen | Alltagsgesten machten mir die Figuren nah, ohne die Fragen nach Verantwortung bequem aufzulösen. | Ja |
 | *After the Storm* | 2016 | 4,0 | Drama | Gesehen | Die beiläufigen Ausreden des Vaters waren komisch und traurig; der Schluss hätte für mich etwas klarer ausklingen dürfen. | Vielleicht |
