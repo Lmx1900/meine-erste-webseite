@@ -103,9 +103,8 @@
     function filmMarkup(film, isFavorite = false) {
         const rating = formatRating(film.rating);
         const classes = isFavorite ? "featured-card" : "film-card";
-        const poster = isFavorite
-            ? `<div class="poster poster-placeholder" role="img" aria-label="Leerer Posterplatzhalter für ${escapeHTML(film.title)}"><span aria-hidden="true">Posterplatzhalter</span></div>`
-            : "";
+        const tone = normalize(film.genres[0]).replace(/\s+/g, "-");
+        const poster = `<div class="poster poster-placeholder" data-tone="${escapeHTML(tone)}" role="img" aria-label="Typografischer Posterplatzhalter für ${escapeHTML(film.title)}"><span class="poster-kicker" aria-hidden="true">Posterplatzhalter</span><strong aria-hidden="true">${escapeHTML(film.title)}</strong><span class="poster-caption" aria-hidden="true">${escapeHTML(film.genres[0])}</span></div>`;
         const stars = "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating));
 
         return `<article class="${classes}" data-film-id="${film.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Details zu ${escapeHTML(film.title)}">

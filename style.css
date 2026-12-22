@@ -238,6 +238,47 @@ a {
     margin: 0;
 }
 
+.poster-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    overflow: hidden;
+    padding: 18px;
+    color: var(--forest-ink);
+    background: #E5EAE5;
+    border: 1px solid var(--line);
+    text-align: center;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.poster-placeholder[data-tone="science-fiction"] { background: #DCE7E0; }
+.poster-placeholder[data-tone="drama"] { background: #E7E5DC; }
+.poster-placeholder[data-tone="thriller"] { background: #DFE5E3; }
+.poster-placeholder[data-tone="komödie"] { background: #EAE7DC; }
+.poster-placeholder[data-tone="animation"] { background: #E4E8DE; }
+
+.poster-kicker,
+.poster-caption {
+    color: var(--text-muted);
+    font-size: 0.66rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.poster-placeholder strong {
+    max-width: 100%;
+    font: 400 clamp(1.05rem, 1.8vw, 1.55rem)/1.12 Georgia, "Times New Roman", serif;
+    overflow-wrap: anywhere;
+}
+
+.poster-placeholder:hover {
+    border-color: var(--muted-brass);
+    transform: translateY(-2px);
+}
+
 .selected .poster-placeholder {
     background: rgba(245, 245, 239, 0.58);
 }
@@ -296,12 +337,11 @@ a {
 }
 
 .film-card {
-    padding: 18px 0 12px;
-    border-top: 1px solid var(--line);
+    padding: 0;
 }
 
 .film-card .film-copy {
-    padding: 0;
+    padding: 14px 1px 4px;
 }
 
 .rewatch-status {
