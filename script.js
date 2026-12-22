@@ -40,6 +40,19 @@
         { id: "the-tree-of-life", title: "The Tree of Life", year: 2011, genres: ["Drama", "Experimentalfilm"], rating: 3, shortReview: "Einzelbilder bleiben, doch emotionale Verbindung reißt zu oft ab.", rewatch: "Vielleicht" }
     ];
 
+    const posterIllustrations = {
+        "arrival": "assets/posters/arrival.svg",
+        "blade-runner-2049": "assets/posters/blade-runner-2049.svg",
+        "parasite": "assets/posters/parasite.svg",
+        "the-grand-budapest-hotel": "assets/posters/the-grand-budapest-hotel.svg",
+        "whiplash": "assets/posters/whiplash.svg",
+        "joker": "assets/posters/joker.svg",
+        "tenet": "assets/posters/tenet.svg",
+        "avatar-the-way-of-water": "assets/posters/avatar-the-way-of-water.svg",
+        "eternal-sunshine": "assets/posters/eternal-sunshine.svg",
+        "her": "assets/posters/her.svg"
+    };
+
     const watchlist = [
         { id: "yi-yi", title: "Yi Yi", year: 2000, genres: ["Drama"], reason: "Familienleben über Zeit und Generationen", expectation: "geduldig, reich an Alltag", priority: "Hoch" },
         { id: "the-zone-of-interest", title: "The Zone of Interest", year: 2023, genres: ["Historisches Drama"], reason: "Klang und Auslassung als Erzählmittel", expectation: "formal streng und fordernd", priority: "Hoch" },
@@ -161,7 +174,9 @@
         const rating = hasRating ? formatRating(film.rating) : "";
         const classes = isFavorite ? "featured-card" : "film-card";
         const tone = normalize(film.genres[0]).replace(/\s+/g, "-");
-        const poster = `<div class="poster poster-placeholder" data-tone="${escapeHTML(tone)}" role="img" aria-label="Typografischer Posterplatzhalter für ${escapeHTML(film.title)}"><span class="poster-kicker" aria-hidden="true">Posterplatzhalter</span><strong aria-hidden="true">${escapeHTML(film.title)}</strong><span class="poster-caption" aria-hidden="true">${escapeHTML(film.genres[0])}</span></div>`;
+        const posterPath = posterIllustrations[film.id];
+        const posterImage = posterPath ? `<img class="poster-illustration" src="${posterPath}" alt="" onerror="this.hidden=true">` : "";
+        const poster = `<div class="poster poster-placeholder" data-tone="${escapeHTML(tone)}" role="img" aria-label="${posterPath ? "Handgezeichnete Filmillustration" : "Typografischer Posterplatzhalter"} für ${escapeHTML(film.title)}"><span class="poster-kicker" aria-hidden="true">${posterPath ? "Posterillustration" : "Posterplatzhalter"}</span>${posterImage}<strong aria-hidden="true">${escapeHTML(film.title)}</strong><span class="poster-caption" aria-hidden="true">${escapeHTML(film.genres[0])}</span></div>`;
         const stars = hasRating ? "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating)) : "";
         const ratingMarkup = hasRating ? `<span class="score"><span aria-hidden="true">${stars}</span> <strong aria-label="Bewertung: ${rating} von 5">${rating}</strong></span>` : "<span class=\"unrated\">Noch nicht bewertet</span>";
 
@@ -305,7 +320,13 @@
         dialog.querySelector(".dialog-rewatch-value").textContent = film.rewatch;
         dialog.querySelector(".dialog-review-wrap").hidden = !review;
         dialog.querySelector(".dialog-review").textContent = review?.querySelector("p:not(.review-label)")?.textContent.trim() || "";
-        dialog.querySelector(".dialog-poster").setAttribute("aria-label", `Leerer Posterplatzhalter für ${film.title}`);
+        const detailPoster = dialog.querySelector(".dialog-poster");
+        const detailPosterImage = detailPoster.querySelector(".poster-illustration");
+        const detailPosterPath = posterIllustrations[film.id];
+        detailPoster.setAttribute("aria-label", `${detailPosterPath ? "Handgezeichnete Filmillustration" : "Posterplatzhalter"} für ${film.title}`);
+        detailPosterImage.hidden = !detailPosterPath;
+        detailPosterImage.onerror = () => { detailPosterImage.hidden = true; };
+        if (detailPosterPath) detailPosterImage.src = detailPosterPath;
         returnButton.hidden = !userData.seen[id];
         returnConfirmation.hidden = true;
         savedScroll.returnFocus = card;
