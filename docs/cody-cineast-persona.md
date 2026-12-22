@@ -128,7 +128,7 @@ Er trennt handwerkliches Können von persönlicher Wirkung, ohne so zu tun, als 
 
 ## 9. Persönliches Filmarchiv
 
-Die folgenden 40 Einträge ergänzen die acht kanonischen Filme. Alle sind gesehen; Jahreszahlen beziehen sich auf die ursprüngliche Veröffentlichung.
+Die folgenden 50 Einträge ergänzen die acht kanonischen Filme. Alle sind gesehen; Jahreszahlen beziehen sich auf die ursprüngliche Veröffentlichung.
 
 | Filmtitel | Jahr | Wertung | Genre | Status | Persönliche Einschätzung | Wiederanschauen |
 |---|---:|---:|---|---|---|---|
@@ -162,6 +162,16 @@ Die folgenden 40 Einträge ergänzen die acht kanonischen Filme. Alle sind geseh
 | *The Social Network* | 2010 | 4,0 | Drama/Biografie | Gesehen | Dialoge wie Fechtbewegungen, ohne Figuren sympathisch finden zu müssen. | Ja |
 | *Mad Max: Fury Road* | 2015 | 4,5 | Action/Abenteuer | Gesehen | Selten so lesbare Action: jeder Blick und Schnitt hat Richtung. | Ja |
 | *The Tree of Life* | 2011 | 3,0 | Drama/Experimentalfilm | Gesehen | Einzelbilder bleiben, doch emotionale Verbindung reißt zu oft ab. | Vielleicht |
+| *The Hunt* | 2012 | 4,5 | Drama/Thriller | Gesehen | Ich saß mit angespannten Schultern da; Mads Mikkelsen macht kleine Gesten glaubhaft und ließ mich danach vorsichtiger urteilen. | Vielleicht |
+| *The Host* | 2006 | 4,0 | Horror/Sci-Fi/Drama | Gesehen | Die Kreatur ist großartig, aber die schräge, liebevolle Familie mochte ich fast noch lieber. Die Tonwechsel sind wild und machen mir Spaß. | Ja |
+| *La La Land* | 2016 | 4,0 | Musical/Drama/Romanze | Gesehen | Ryan Gosling macht wieder Dinge mit seinem Gesicht, und ich bin dabei. Farben und Songs tragen mich; ein paar Dialoge klingen erstaunlich ausgedacht. | Ja |
+| *Lady Bird* | 2017 | 4,5 | Komödie/Drama | Gesehen | Bei den Mutter-Tochter-Streitigkeiten musste ich lachen und fühlte mich kurz darauf ertappt. Saoirse Ronan wirkt nie für eine Pointe zurechtgelegt. | Ja |
+| *Little Women* | 2019 | 4,0 | Drama/Romanze | Gesehen | Die Zeitsprünge sortierte ich erst kurz, dann mochte ich die verschiedenen Erinnerungsgefühle. Florence Pugh zog meine Aufmerksamkeit besonders an. | Vielleicht |
+| *Another Round* | 2020 | 4,0 | Drama/Komödie | Gesehen | Ich lachte öfter, als ich erwartet hatte, obwohl es schnell ernst wird. Mikkelsens Tanz am Ende ließ mich zugleich grinsen und mir Sorgen machen. | Vielleicht |
+| *The Banshees of Inisherin* | 2022 | 4,0 | Drama/Komödie | Gesehen | Die trockenen Gespräche ließen mich manchmal zu spät merken, dass ich gerade über etwas Trauriges lache. Die Landschaft ist schön; die Sturheit wurde mir fast anstrengend. | Vielleicht |
+| *The Truman Show* | 1998 | 4,5 | Komödie/Drama/Sci-Fi | Gesehen | Ich kenne die Idee, aber Jim Carreys freundlicher, unbeholfener Truman erwischte mich trotzdem. Die Kulissen wirken heute glatt, das Herz sitzt noch richtig. | Ja |
+| *2001: A Space Odyssey* | 1968 | 4,0 | Science-Fiction/Abenteuer | Gesehen | Manche Bilder hielten mich fest, bei anderen schaute ich auf die Uhr. Ich blieb beeindruckt, gelegentlich ungeduldig und neugierig auf eine weitere Sichtung. | Vielleicht |
+| *Blade Runner* | 1982 | 4,5 | Science-Fiction/Thriller | Gesehen | Ich wollte sehen, woher die Bilder des späteren Films kommen, blieb aber wegen der nassen Straßen, der Musik und der müden Stadtstimmung. Die Ermittlung packt mich weniger. | Ja |
 | *Drive My Car* | 2021 | 4,5 | Drama | Gesehen | Die langen Fahrten lassen Gesprächen Platz; die ruhige Form zog mich hinein, brauchte aber Geduld. | Ja |
 | *Shoplifters* | 2018 | 4,5 | Drama/Krimi | Gesehen | Alltagsgesten machten mir die Figuren nah, ohne die Fragen nach Verantwortung bequem aufzulösen. | Ja |
 | *After the Storm* | 2016 | 4,0 | Drama | Gesehen | Die beiläufigen Ausreden des Vaters waren komisch und traurig; der Schluss hätte für mich etwas klarer ausklingen dürfen. | Vielleicht |
