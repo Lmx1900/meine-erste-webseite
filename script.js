@@ -249,5 +249,31 @@
             });
         }, { rootMargin: "-25% 0px -60% 0px" });
         sections.forEach((section) => sectionObserver.observe(section));
+
+        if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+            const headingObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("is-entered");
+                    observer.unobserve(entry.target);
+                });
+            }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+            document.querySelectorAll(".section-heading").forEach((heading) => headingObserver.observe(heading));
+        }
+    }
+
+    const progressLine = document.querySelector(".reading-progress");
+    if (progressLine) {
+        let progressFrame = 0;
+        const updateProgress = () => {
+            progressFrame = 0;
+            const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) : 0;
+            progressLine.style.transform = `scaleX(${progress})`;
+        };
+        window.addEventListener("scroll", () => {
+            if (!progressFrame) progressFrame = window.requestAnimationFrame(updateProgress);
+        }, { passive: true });
+        updateProgress();
     }
 })();
