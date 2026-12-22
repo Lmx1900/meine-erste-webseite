@@ -93,11 +93,18 @@
     const savedScroll = { y: 0, returnFocus: null };
     const storageKey = "cody-cineast.user-data.v1";
     const watchlistById = new Map(watchlist.map((film) => [film.id, film]));
-    let userData = { version: 1, watchlist: {} };
+    let userData = { version: 1, watchlist: {}, seen: {} };
 
     try {
         const stored = JSON.parse(window.localStorage.getItem(storageKey) || "null");
         if (stored?.version === 1 && stored.watchlist && typeof stored.watchlist === "object" && !Array.isArray(stored.watchlist)) {
+            if (stored.seen && typeof stored.seen === "object" && !Array.isArray(stored.seen)) {
+                for (const [id, value] of Object.entries(stored.seen)) {
+                    if (watchlistById.has(id) && value && typeof value === "object") {
+                        userData.seen[id] = { rating: typeof value.rating === "number" && value.rating >= 0.5 && value.rating <= 5 && value.rating * 2 % 1 === 0 ? value.rating : null, note: typeof value.note === "string" ? value.note.slice(0, 2000) : "" };
+                    }
+                }
+            }
             for (const [id, value] of Object.entries(stored.watchlist)) {
                 if (!watchlistById.has(id) || !value || typeof value !== "object") continue;
                 const clean = {};
@@ -170,7 +177,7 @@
     function renderWatchlist() {
         watchlistGroups.replaceChildren();
         ["Hoch", "Mittel"].forEach((priority) => {
-            const entries = watchlist.filter((film) => watchlistValue(film, "priority") === priority);
+            const entries = watchlist.filter((film) => !userData.seen[film.id] && watchlistValue(film, "priority") === priority);
             const group = document.createElement("section");
             group.className = "watchlist-group";
             group.setAttribute("aria-labelledby", `watchlist-${priority.toLowerCase()}-title`);
@@ -184,6 +191,7 @@
                         <label>Persönliche Notiz<textarea class="watchlist-note" rows="2" maxlength="2000" placeholder="Notiz hinzufügen …">${escapeHTML(watchlistValue(film, "note"))}</textarea></label>
                         <button class="watchlist-note-clear" type="button" ${watchlistValue(film, "note") ? "" : "hidden"}>Notiz löschen</button>
                     </details>
+                    <button class="mark-seen" type="button" data-seen-id="${film.id}">Als gesehen markieren</button>
                 </li>`).join("")}</ul>`;
             watchlistGroups.append(group);
         });
@@ -257,6 +265,40 @@
     featured.innerHTML = films.filter((film) => film.favorite).map((film) => filmMarkup(film, true)).join("");
     renderArchive();
     renderWatchlist();
+    const seenDialog = document.querySelector(".seen-dialog");
+    const seenForm = seenDialog.querySelector(".seen-form");
+    const seenRating = seenDialog.querySelector(".seen-rating");
+    const seenNote = seenDialog.querySelector(".seen-note");
+    let pendingSeenFilm = null;
+    for (let rating = 0.5; rating <= 5; rating += 0.5) {
+        const option = document.createElement("option");
+        option.value = String(rating);
+        option.textContent = `${formatRating(rating)} Sterne`;
+        seenRating.append(option);
+    }
+    watchlistGroups.addEventListener("click", (event) => {
+        const button = event.target.closest(".mark-seen");
+        if (!button) return;
+        pendingSeenFilm = watchlistById.get(button.dataset.seenId);
+        if (!pendingSeenFilm) return;
+        seenDialog.querySelector("#seen-dialog-title").textContent = pendingSeenFilm.title;
+        seenDialog.querySelector(".seen-meta").textContent = `${pendingSeenFilm.year} · ${pendingSeenFilm.genres.join(" · ")}`;
+        seenForm.reset();
+        seenDialog.showModal();
+    });
+    seenDialog.querySelectorAll(".seen-cancel").forEach((button) => button.addEventListener("click", () => seenDialog.close()));
+    seenDialog.addEventListener("click", (event) => { if (event.target === seenDialog) seenDialog.close(); });
+    seenForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!pendingSeenFilm) return;
+        const rawRating = seenRating.value;
+        const rating = rawRating ? Number(rawRating) : null;
+        userData.seen[pendingSeenFilm.id] = { rating, note: seenNote.value.trim().slice(0, 2000) };
+        saveUserData();
+        renderWatchlist();
+        seenDialog.close();
+        pendingSeenFilm = null;
+    });
     bindFilmCards();
     watchlistGroups.addEventListener("change", (event) => {
         if (!event.target.matches(".watchlist-priority")) return;
