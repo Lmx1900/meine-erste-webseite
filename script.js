@@ -156,6 +156,7 @@
     const storageKey = "cody-cineast.user-data.v1";
     const watchlistById = new Map(watchlist.map((film) => [film.id, film]));
     let recommendedId = null;
+    let activeWatchlistFilters = new Set(["Alle"]);
     let userData = { version: 1, watchlist: {}, seen: {} };
 
     try {
@@ -171,7 +172,7 @@
             for (const [id, value] of Object.entries(stored.watchlist)) {
                 if (!watchlistById.has(id) || !value || typeof value !== "object") continue;
                 const clean = {};
-                if (["Hoch", "Mittel"].includes(value.priority)) clean.priority = value.priority;
+                if (["Hoch", "Mittel", "Niedrig"].includes(value.priority)) clean.priority = value.priority;
                 if (typeof value.note === "string") clean.note = value.note.slice(0, 2000);
                 if (Object.keys(clean).length) userData.watchlist[id] = clean;
             }
@@ -311,20 +312,33 @@
 
     function renderWatchlist() {
         watchlistGroups.replaceChildren();
-        ["Hoch", "Mittel"].forEach((priority) => {
-            const entries = watchlist.filter((film) => !userData.seen[film.id] && watchlistValue(film, "priority") === priority);
+        const available = watchlist.filter((film) => !userData.seen[film.id]);
+        const priorities = ["Hoch", "Mittel", "Niedrig"];
+        const counts = Object.fromEntries(priorities.map((priority) => [priority, available.filter((film) => watchlistValue(film, "priority") === priority).length]));
+        document.querySelectorAll("#watchlist-filters [data-priority-filter]").forEach((button) => {
+            const filter = button.dataset.priorityFilter;
+            const count = filter === "Alle" ? available.length : counts[filter];
+            button.querySelector("span").textContent = count;
+            button.setAttribute("aria-pressed", String(activeWatchlistFilters.has(filter)));
+        });
+        const visiblePriorities = activeWatchlistFilters.has("Alle") ? priorities : priorities.filter((priority) => activeWatchlistFilters.has(priority));
+        visiblePriorities.forEach((priority) => {
+            const entries = available.filter((film) => watchlistValue(film, "priority") === priority);
+            if (!entries.length) return;
             const group = document.createElement("section");
             group.className = "watchlist-group";
             group.setAttribute("aria-labelledby", `watchlist-${priority.toLowerCase()}-title`);
-            group.innerHTML = `<h3 id="watchlist-${priority.toLowerCase()}-title">${priority === "Hoch" ? "Hohe" : "Mittlere"} Priorität <span>${entries.length} Filme</span></h3>
+            const heading = priority === "Hoch" ? "Hohe" : priority === "Mittel" ? "Mittlere" : "Niedrige";
+            group.innerHTML = `<h3 id="watchlist-${priority.toLowerCase()}-title">${heading} Priorität <span>${entries.length} Filme</span></h3>
                 <ul>${entries.map((film) => `<li class="watchlist-item" data-watchlist-id="${film.id}">
                     ${posterMarkup(film, { compact: true })}
                     <div class="watchlist-item-copy">
                         <div class="watchlist-film-heading"><h4>${escapeHTML(film.title)}</h4><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span></div>
+                        <span class="watchlist-priority-badge" data-priority="${escapeHTML(watchlistValue(film, "priority"))}">${escapeHTML(watchlistValue(film, "priority"))}</span>
                         <p><strong>Warum:</strong> ${escapeHTML(film.reason)}</p>
                         <p><strong>Erwartung:</strong> ${escapeHTML(film.expectation)}</p>
                         <details class="watchlist-edit"><summary>Eintrag bearbeiten</summary>
-                            <label>Priorität<select class="watchlist-priority" aria-label="Priorität für ${escapeHTML(film.title)}"><option value="Hoch" ${watchlistValue(film, "priority") === "Hoch" ? "selected" : ""}>Hoch</option><option value="Mittel" ${watchlistValue(film, "priority") === "Mittel" ? "selected" : ""}>Mittel</option></select></label>
+                            <label>Priorität<select class="watchlist-priority" aria-label="Priorität für ${escapeHTML(film.title)}"><option value="Hoch" ${watchlistValue(film, "priority") === "Hoch" ? "selected" : ""}>Hoch</option><option value="Mittel" ${watchlistValue(film, "priority") === "Mittel" ? "selected" : ""}>Mittel</option><option value="Niedrig" ${watchlistValue(film, "priority") === "Niedrig" ? "selected" : ""}>Niedrig</option></select></label>
                             <label>Persönliche Notiz<textarea class="watchlist-note" rows="2" maxlength="2000" placeholder="Notiz hinzufügen …">${escapeHTML(watchlistValue(film, "note"))}</textarea></label>
                             <button class="watchlist-note-clear" type="button" ${watchlistValue(film, "note") ? "" : "hidden"}>Notiz löschen</button>
                         </details>
@@ -334,12 +348,30 @@
             watchlistGroups.append(group);
             bindPosterFallbacks(group);
         });
+        document.querySelector("#watchlist-filter-empty").hidden = visiblePriorities.some((priority) => counts[priority] > 0);
         if (recommendedId && !watchlist.some((film) => film.id === recommendedId && !userData.seen[film.id])) {
             recommendedId = null;
             requiredElements.picker.hidden = true;
             requiredElements.pickerEmpty.hidden = watchlist.some((film) => !userData.seen[film.id]);
         }
     }
+
+    document.querySelector("#watchlist-filters").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-priority-filter]");
+        if (!button) return;
+        const filter = button.dataset.priorityFilter;
+        if (filter === "Alle") {
+            activeWatchlistFilters = new Set(["Alle"]);
+        } else {
+            activeWatchlistFilters.delete("Alle");
+            if (activeWatchlistFilters.has(filter)) activeWatchlistFilters.delete(filter);
+            else activeWatchlistFilters.add(filter);
+            if (!activeWatchlistFilters.size || ["Hoch", "Mittel", "Niedrig"].every((priority) => activeWatchlistFilters.has(priority))) {
+                activeWatchlistFilters = new Set(["Alle"]);
+            }
+        }
+        renderWatchlist();
+    });
 
     function chooseFilm() {
         const available = watchlist.filter((film) => !userData.seen[film.id]);
