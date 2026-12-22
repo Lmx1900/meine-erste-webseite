@@ -58,16 +58,37 @@
         { id: "the-worst-person-in-the-world", title: "The Worst Person in the World", year: 2021, genres: ["Drama", "Romanze"], reason: "Unaufgeräumte Lebensentscheidungen", expectation: "lebendig, ambivalent", priority: "Hoch" }
     ];
 
+    const requiredElements = {
+        archive: document.querySelector("#film-archive"),
+        featured: document.querySelector("#featured-films"),
+        searchInput: document.querySelector("#film-search"),
+        genreFilter: document.querySelector("#genre-filter"),
+        resetButton: document.querySelector("#reset-filters"),
+        resultsCount: document.querySelector("#results-count"),
+        noResults: document.querySelector("#no-results"),
+        watchlistGroups: document.querySelector("#watchlist-groups"),
+        dialog: document.querySelector(".film-dialog")
+    };
+    const requiredDialogSelectors = [
+        ".dialog-close", "#film-dialog-title", ".dialog-year", ".dialog-genre", ".dialog-stars",
+        ".dialog-rating-value", ".dialog-impression", ".dialog-rewatch-value", ".dialog-review-wrap",
+        ".dialog-review", ".dialog-poster"
+    ];
+    const missingElements = Object.entries(requiredElements)
+        .filter(([, element]) => !element)
+        .map(([name]) => name);
+    if (requiredElements.dialog) {
+        requiredDialogSelectors.forEach((selector) => {
+            if (!requiredElements.dialog.querySelector(selector)) missingElements.push(selector);
+        });
+    }
+    if (missingElements.length) {
+        console.error(`[Cody Cineast] Initialisierung abgebrochen. Erforderliche HTML-Elemente fehlen: ${missingElements.join(", ")}`);
+        return;
+    }
+
     const filmById = new Map(films.map((film) => [film.id, film]));
-    const archive = document.querySelector("#film-archive");
-    const featured = document.querySelector("#featured-films");
-    const searchInput = document.querySelector("#film-search");
-    const genreFilter = document.querySelector("#genre-filter");
-    const resetButton = document.querySelector("#reset-filters");
-    const resultsCount = document.querySelector("#results-count");
-    const noResults = document.querySelector("#no-results");
-    const watchlistGroups = document.querySelector("#watchlist-groups");
-    const dialog = document.querySelector(".film-dialog");
+    const { archive, featured, searchInput, genreFilter, resetButton, resultsCount, noResults, watchlistGroups, dialog } = requiredElements;
     const closeButton = dialog.querySelector(".dialog-close");
     const savedScroll = { y: 0, returnFocus: null };
 
