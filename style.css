@@ -1055,6 +1055,32 @@ footer p {
     text-transform: uppercase;
 }
 
+.return-watchlist,
+.return-confirmation button {
+    min-height: 42px;
+    margin-top: 12px;
+    padding: 0 12px;
+    color: var(--deep-petrol);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.return-confirmation {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--soft-sage);
+    border-left: 2px solid var(--muted-brass);
+}
+
+.return-confirmation p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
 .featured-card,
 .film-card {
     cursor: pointer;

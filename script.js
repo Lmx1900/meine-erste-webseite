@@ -90,6 +90,8 @@
     const filmById = new Map(films.map((film) => [film.id, film]));
     const { archive, featured, searchInput, genreFilter, resetButton, resultsCount, noResults, watchlistGroups, dialog } = requiredElements;
     const closeButton = dialog.querySelector(".dialog-close");
+    const returnButton = dialog.querySelector(".return-watchlist");
+    const returnConfirmation = dialog.querySelector(".return-confirmation");
     const savedScroll = { y: 0, returnFocus: null };
     const storageKey = "cody-cineast.user-data.v1";
     const watchlistById = new Map(watchlist.map((film) => [film.id, film]));
@@ -206,6 +208,7 @@
 
     function openDetails(card) {
         const id = card.dataset.filmId;
+        dialog.dataset.filmId = id;
         const film = filmById.get(id) || (() => {
             const source = watchlistById.get(id);
             const seen = userData.seen[id];
@@ -224,6 +227,8 @@
         dialog.querySelector(".dialog-review-wrap").hidden = !review;
         dialog.querySelector(".dialog-review").textContent = review?.querySelector("p:not(.review-label)")?.textContent.trim() || "";
         dialog.querySelector(".dialog-poster").setAttribute("aria-label", `Leerer Posterplatzhalter für ${film.title}`);
+        returnButton.hidden = !userData.seen[id];
+        returnConfirmation.hidden = true;
         savedScroll.returnFocus = card;
         savedScroll.y = window.scrollY;
         document.body.classList.add("dialog-open");
@@ -360,6 +365,18 @@
         if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", closeDetails);
+    returnButton.addEventListener("click", () => { returnConfirmation.hidden = false; dialog.querySelector(".return-cancel").focus(); });
+    dialog.querySelector(".return-cancel").addEventListener("click", () => { returnConfirmation.hidden = true; returnButton.focus(); });
+    dialog.querySelector(".return-confirm").addEventListener("click", () => {
+        const id = dialog.dataset.filmId;
+        if (!userData.seen[id] || !watchlistById.has(id)) return;
+        delete userData.seen[id];
+        saveUserData();
+        renderWatchlist();
+        renderArchive();
+        savedScroll.returnFocus = watchlistGroups.querySelector(`[data-watchlist-id="${id}"] .watchlist-edit summary`);
+        dialog.close();
+    });
 
     const sections = document.querySelectorAll("main section[id]");
     const navLinks = document.querySelectorAll(".nav-links a");
