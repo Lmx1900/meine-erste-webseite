@@ -103,9 +103,8 @@
     function filmMarkup(film, isFavorite = false) {
         const rating = formatRating(film.rating);
         const classes = isFavorite ? "featured-card" : "film-card";
-        const poster = isFavorite
-            ? `<div class="poster poster-placeholder" role="img" aria-label="Leerer Posterplatzhalter für ${escapeHTML(film.title)}"><span aria-hidden="true">Posterplatzhalter</span></div>`
-            : "";
+        const tone = normalize(film.genres[0]).replace(/\s+/g, "-");
+        const poster = `<div class="poster poster-placeholder" data-tone="${escapeHTML(tone)}" role="img" aria-label="Typografischer Posterplatzhalter für ${escapeHTML(film.title)}"><span class="poster-kicker" aria-hidden="true">Posterplatzhalter</span><strong aria-hidden="true">${escapeHTML(film.title)}</strong><span class="poster-caption" aria-hidden="true">${escapeHTML(film.genres[0])}</span></div>`;
         const stars = "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating));
 
         return `<article class="${classes}" data-film-id="${film.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Details zu ${escapeHTML(film.title)}">
@@ -250,5 +249,31 @@
             });
         }, { rootMargin: "-25% 0px -60% 0px" });
         sections.forEach((section) => sectionObserver.observe(section));
+
+        if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+            const headingObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("is-entered");
+                    observer.unobserve(entry.target);
+                });
+            }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+            document.querySelectorAll(".section-heading").forEach((heading) => headingObserver.observe(heading));
+        }
+    }
+
+    const progressLine = document.querySelector(".reading-progress");
+    if (progressLine) {
+        let progressFrame = 0;
+        const updateProgress = () => {
+            progressFrame = 0;
+            const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) : 0;
+            progressLine.style.transform = `scaleX(${progress})`;
+        };
+        window.addEventListener("scroll", () => {
+            if (!progressFrame) progressFrame = window.requestAnimationFrame(updateProgress);
+        }, { passive: true });
+        updateProgress();
     }
 })();
