@@ -141,7 +141,7 @@ a {
 .section-heading h2,
 .review-card blockquote,
 .film-copy h3 {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
     font-weight: 400;
 }
 
@@ -660,13 +660,21 @@ footer p {
 
     .nav-links {
         width: 100%;
-        justify-content: space-between;
-        flex-wrap: wrap;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
         gap: 2px;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
     }
 
     .nav-links a {
         min-height: 40px;
+        flex: 0 0 auto;
         padding: 0 6px;
         font-size: 0.76rem;
         white-space: nowrap;
