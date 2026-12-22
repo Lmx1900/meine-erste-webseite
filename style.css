@@ -384,6 +384,18 @@ a {
     font-size: 0.78rem;
 }
 
+.unrated,
+.newly-seen {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+}
+
+.newly-seen {
+    margin: 10px 0 0;
+    color: var(--deep-petrol);
+    font-weight: 650;
+}
+
 .archive-controls {
     display: flex;
     align-items: end;

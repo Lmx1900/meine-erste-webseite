@@ -138,19 +138,21 @@
     }
 
     function filmMarkup(film, isFavorite = false) {
-        const rating = formatRating(film.rating);
+        const hasRating = Number.isFinite(film.rating);
+        const rating = hasRating ? formatRating(film.rating) : "";
         const classes = isFavorite ? "featured-card" : "film-card";
         const tone = normalize(film.genres[0]).replace(/\s+/g, "-");
         const poster = `<div class="poster poster-placeholder" data-tone="${escapeHTML(tone)}" role="img" aria-label="Typografischer Posterplatzhalter für ${escapeHTML(film.title)}"><span class="poster-kicker" aria-hidden="true">Posterplatzhalter</span><strong aria-hidden="true">${escapeHTML(film.title)}</strong><span class="poster-caption" aria-hidden="true">${escapeHTML(film.genres[0])}</span></div>`;
-        const stars = "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating));
+        const stars = hasRating ? "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating)) : "";
+        const ratingMarkup = hasRating ? `<span class="score"><span aria-hidden="true">${stars}</span> <strong aria-label="Bewertung: ${rating} von 5">${rating}</strong></span>` : "<span class=\"unrated\">Noch nicht bewertet</span>";
 
         return `<article class="${classes}" data-film-id="${film.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Details zu ${escapeHTML(film.title)}">
             ${poster}
             <div class="film-copy">
-                <p class="film-meta"><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span><span class="score"><span aria-hidden="true">${stars}</span> <strong aria-label="Bewertung: ${rating} von 5">${rating}</strong></span></p>
+                <p class="film-meta"><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span>${ratingMarkup}</p>
                 <h3>${escapeHTML(film.title)}</h3>
                 <p class="film-impression">${escapeHTML(film.shortReview)}</p>
-                <p class="rewatch-status">Wiederanschauen: ${escapeHTML(film.rewatch)}</p>
+                ${film.isNewlySeen ? '<p class="newly-seen">Neu gesehen</p>' : `<p class="rewatch-status">Wiederanschauen: ${escapeHTML(film.rewatch)}</p>`}
             </div>
         </article>`;
     }
@@ -159,7 +161,12 @@
         const query = normalize(searchInput.value.trim());
         const selectedGenre = genreFilter.value;
         const terms = query ? query.split(/\s+/) : [];
-        const matches = films.filter((film) => {
+        const newFilms = Object.entries(userData.seen).map(([id, seen]) => {
+            const source = watchlistById.get(id);
+            return { ...source, rating: seen.rating, shortReview: seen.note || "", rewatch: "Nicht festgelegt", isNewlySeen: true };
+        }).filter((film) => film.title);
+        const archiveFilms = [...films, ...newFilms];
+        const matches = archiveFilms.filter((film) => {
             const searchable = normalize(`${film.title} ${film.year} ${film.genres.join(" ")} ${film.shortReview}`);
             return terms.every((term) => searchable.includes(term)) && (!selectedGenre || film.genres.includes(selectedGenre));
         });
@@ -198,15 +205,20 @@
     }
 
     function openDetails(card) {
-        const film = filmById.get(card.dataset.filmId);
+        const id = card.dataset.filmId;
+        const film = filmById.get(id) || (() => {
+            const source = watchlistById.get(id);
+            const seen = userData.seen[id];
+            return source && seen ? { ...source, rating: seen.rating, shortReview: seen.note || "", rewatch: "Nicht festgelegt" } : null;
+        })();
         if (!film) return;
         const review = [...document.querySelectorAll(".review-card a")]
             .find((link) => link.textContent.trim().startsWith(film.title))?.closest(".review-card");
         dialog.querySelector("#film-dialog-title").textContent = film.title;
         dialog.querySelector(".dialog-year").textContent = String(film.year);
         dialog.querySelector(".dialog-genre").textContent = film.genres.join(" · ");
-        dialog.querySelector(".dialog-stars").textContent = "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating));
-        dialog.querySelector(".dialog-rating-value").textContent = `${formatRating(film.rating)} von 5`;
+        dialog.querySelector(".dialog-stars").textContent = Number.isFinite(film.rating) ? "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating)) : "";
+        dialog.querySelector(".dialog-rating-value").textContent = Number.isFinite(film.rating) ? `${formatRating(film.rating)} von 5` : "Noch nicht bewertet";
         dialog.querySelector(".dialog-impression").textContent = film.shortReview;
         dialog.querySelector(".dialog-rewatch-value").textContent = film.rewatch;
         dialog.querySelector(".dialog-review-wrap").hidden = !review;
@@ -254,7 +266,7 @@
         savedScroll.returnFocus?.focus();
     }
 
-    const genres = [...new Set(films.flatMap((film) => film.genres))].sort((a, b) => a.localeCompare(b, "de"));
+    const genres = [...new Set([...films, ...watchlist].flatMap((film) => film.genres))].sort((a, b) => a.localeCompare(b, "de"));
     genres.forEach((genre) => {
         const option = document.createElement("option");
         option.value = genre;
