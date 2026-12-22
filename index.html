@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cody Cineasts persönliches Filmtagebuch: Lieblingsfilme, ausgewählte Filme und Gedanken nach dem Abspann.">
     <title>Cody Cineast — Filmtagebuch</title>
+    <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -43,6 +44,14 @@
                 <p class="section-intro">Keine Rangliste. Nur ein paar Stationen, an denen mein Blick hängen geblieben ist.</p>
             </div>
 
+            <dl class="archive-insights" aria-label="Kennzahlen der dokumentierten Filmauswahl">
+                <div><dt>Filme im Journal</dt><dd id="stat-total">0</dd></div>
+                <div><dt>Bewertete Filme</dt><dd id="stat-rated">0</dd></div>
+                <div><dt>Durchschnitt</dt><dd id="stat-average">—</dd></div>
+                <div><dt>5,0 Sterne</dt><dd id="stat-five-star">0</dd></div>
+                <div><dt>Häufigstes Genre <span>(Auswahl)</span></dt><dd id="stat-genre">—</dd></div>
+            </dl>
+
             <div class="archive-controls" role="group" aria-label="Filmarchiv filtern">
                 <label class="search-field">
                     <span class="search-icon" aria-hidden="true"></span>
@@ -52,6 +61,16 @@
                 <label class="genre-control" for="genre-filter">Genre
                     <select id="genre-filter">
                         <option value="">Alle Genres</option>
+                    </select>
+                </label>
+                <label class="genre-control" for="archive-sort">Sortierung
+                    <select id="archive-sort">
+                        <option value="default">Standardreihenfolge</option>
+                        <option value="title">Titel: A–Z</option>
+                        <option value="newest">Erscheinungsjahr: neueste zuerst</option>
+                        <option value="oldest">Erscheinungsjahr: älteste zuerst</option>
+                        <option value="rating-high">Bewertung: höchste zuerst</option>
+                        <option value="rating-low">Bewertung: niedrigste zuerst</option>
                     </select>
                 </label>
                 <button class="filter-reset" id="reset-filters" type="button" disabled>Zurücksetzen</button>
@@ -66,6 +85,26 @@
                 <div><p class="eyebrow">NOCH UNGESEHEN</p><h2 id="watchlist-title">Noch auf meiner Liste</h2></div>
                 <p class="section-intro">Ein paar Filme, für die ich mir bewusst Zeit nehmen möchte.</p>
             </div>
+            <section class="film-picker" aria-labelledby="film-picker-title">
+                <div class="film-picker-copy">
+                    <p class="eyebrow">EINE KLEINE ENTSCHEIDUNGSHILFE</p>
+                    <h3 id="film-picker-title">Was schaue ich heute?</h3>
+                    <p>Manchmal hilft es, die Entscheidung abzugeben. Lass dich von deiner Watchlist überraschen.</p>
+                    <button class="pick-film" id="pick-film" type="button">Überrasch mich.</button>
+                </div>
+                <div class="film-picker-result" id="film-picker-result" aria-live="polite" hidden>
+                    <p class="eyebrow">HEUTE VIELLEICHT</p>
+                    <div class="picked-poster" id="picked-poster"></div>
+                    <h4 id="picked-title"></h4>
+                    <p class="picked-meta" id="picked-meta"></p>
+                    <p id="picked-priority"></p>
+                    <p><strong>Warum:</strong> <span id="picked-reason"></span></p>
+                    <p><strong>Erwartung:</strong> <span id="picked-expectation"></span></p>
+                    <button id="pick-again" type="button">Noch einmal ziehen</button>
+                    <button id="pick-to-watchlist" type="button">Zur Watchlist</button>
+                </div>
+                <p class="picker-empty" id="picker-empty" hidden>Deine Watchlist ist gerade leer. Zeit für einen Film!</p>
+            </section>
             <div class="watchlist-groups" id="watchlist-groups"></div>
         </section>
 
@@ -78,7 +117,17 @@
             </div>
         </section>
     </main>
-    <footer><a class="wordmark" href="#start">CODY <span>CINEAST</span></a><p>Notizen nach dem Abspann. Eine fiktive Film-Persona.</p><a class="back-top" href="#start">Zurück nach oben ↑</a></footer>
+    <footer>
+        <a class="wordmark" href="#start">CODY <span>CINEAST</span></a>
+        <p>Notizen nach dem Abspann. Eine fiktive Film-Persona.</p>
+        <div class="tmdb-credits" aria-label="Quellenangabe TMDB">
+            <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer" aria-label="TMDB – The Movie Database (öffnet in einem neuen Tab)">
+                <img src="assets/brand/tmdb-blue-square.svg" alt="TMDB – The Movie Database">
+            </a>
+            <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        </div>
+        <a class="back-top" href="#start">Zurück nach oben ↑</a>
+    </footer>
     <dialog class="film-dialog" aria-labelledby="film-dialog-title">
         <div class="dialog-sheet">
             <div class="dialog-topbar">
@@ -86,9 +135,7 @@
                 <button class="dialog-close" type="button" aria-label="Filmdetails schließen">Schließen</button>
             </div>
             <div class="dialog-content">
-                <div class="dialog-poster poster poster-placeholder" role="img" aria-label="Leerer Posterplatzhalter">
-                    <span aria-hidden="true">Posterplatzhalter</span>
-                </div>
+                <div class="dialog-poster"></div>
                 <div class="dialog-copy">
                     <p class="eyebrow dialog-genre"></p>
                     <h2 id="film-dialog-title"></h2>

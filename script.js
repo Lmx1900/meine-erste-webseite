@@ -1,4 +1,18 @@
-(() => {
+ (async () => {
+    const posterDataUrl = new URL("./assets/posters/tmdb-posters.json", document.currentScript?.src || document.baseURI);
+    let posterByFilmId = new Map();
+    try {
+        const response = await fetch(posterDataUrl);
+        if (!response.ok) throw new Error(`Posterzuordnung antwortet mit HTTP ${response.status}.`);
+        const posterEntries = await response.json();
+        if (!Array.isArray(posterEntries)) throw new Error("Die Posterzuordnung hat ein ungültiges Format.");
+        posterByFilmId = new Map(posterEntries
+            .filter((entry) => entry?.id && entry.status === "selected" && /^https:\/\/image\.tmdb\.org\/t\/p\/w500\//.test(entry.image_url || ""))
+            .map((entry) => [entry.id, entry]));
+    } catch (error) {
+        console.warn("[Cody Cineast] TMDB-Poster konnten nicht geladen werden; typografische Fallbacks werden angezeigt.", error);
+    }
+
     const films = [
         { id: "arrival", title: "Arrival", year: 2016, genres: ["Science-Fiction", "Drama"], rating: 5, shortReview: "Science-Fiction wird zur intimen Geschichte über Sprache, Zeit und die Entscheidung, sich auf das Leben einzulassen. Erkenntnis und Gefühl werden dieselbe Bewegung.", rewatch: "Nicht festgelegt", favorite: true },
         { id: "blade-runner-2049", title: "Blade Runner 2049", year: 2017, genres: ["Science-Fiction"], rating: 5, shortReview: "Der seltene große Film, in dem Maßstab Einsamkeit nicht überdeckt. Licht, Architektur und Stille erzählen vom Wunsch, Bedeutung zu haben.", rewatch: "Nicht festgelegt", favorite: true },
@@ -63,10 +77,23 @@
         featured: document.querySelector("#featured-films"),
         searchInput: document.querySelector("#film-search"),
         genreFilter: document.querySelector("#genre-filter"),
+        sortSelect: document.querySelector("#archive-sort"),
+        stats: {
+            total: document.querySelector("#stat-total"),
+            rated: document.querySelector("#stat-rated"),
+            average: document.querySelector("#stat-average"),
+            fiveStar: document.querySelector("#stat-five-star"),
+            genre: document.querySelector("#stat-genre")
+        },
         resetButton: document.querySelector("#reset-filters"),
         resultsCount: document.querySelector("#results-count"),
         noResults: document.querySelector("#no-results"),
         watchlistGroups: document.querySelector("#watchlist-groups"),
+        picker: document.querySelector("#film-picker-result"),
+        pickerEmpty: document.querySelector("#picker-empty"),
+        pickButton: document.querySelector("#pick-film"),
+        pickAgain: document.querySelector("#pick-again"),
+        pickToWatchlist: document.querySelector("#pick-to-watchlist"),
         dialog: document.querySelector(".film-dialog")
     };
     const requiredDialogSelectors = [
@@ -82,6 +109,9 @@
             if (!requiredElements.dialog.querySelector(selector)) missingElements.push(selector);
         });
     }
+    Object.entries(requiredElements.stats || {}).forEach(([name, element]) => {
+        if (!element) missingElements.push(`stat-${name}`);
+    });
     if (missingElements.length) {
         console.error(`[Cody Cineast] Initialisierung abgebrochen. Erforderliche HTML-Elemente fehlen: ${missingElements.join(", ")}`);
         return;
@@ -95,6 +125,7 @@
     const savedScroll = { y: 0, returnFocus: null };
     const storageKey = "cody-cineast.user-data.v1";
     const watchlistById = new Map(watchlist.map((film) => [film.id, film]));
+    let recommendedId = null;
     let userData = { version: 1, watchlist: {}, seen: {} };
 
     try {
@@ -135,6 +166,36 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
     })[character]);
 
+    function posterMarkup(film, { loading = "lazy", compact = false } = {}) {
+        const poster = posterByFilmId.get(film.id);
+        const accessibleName = `${film.title} (${film.year})`;
+        const compactClass = compact ? " poster-compact" : "";
+        if (!poster) {
+            return `<figure class="poster poster-unavailable${compactClass}" role="img" aria-label="Kinoplakat zu ${escapeHTML(accessibleName)} derzeit nicht verfügbar">
+                <span class="poster-fallback-title" aria-hidden="true">${escapeHTML(film.title)}</span>
+                <span class="poster-fallback-label" aria-hidden="true">Poster derzeit nicht verfügbar</span>
+            </figure>`;
+        }
+        return `<figure class="poster${compactClass}">
+            <img class="poster-image" src="${escapeHTML(poster.image_url)}" alt="Filmplakat zu ${escapeHTML(accessibleName)}" loading="${loading}" decoding="async" width="500" height="750">
+            <div class="poster-fallback" role="img" aria-label="Kinoplakat zu ${escapeHTML(accessibleName)} derzeit nicht verfügbar" hidden>
+                <span class="poster-fallback-title" aria-hidden="true">${escapeHTML(film.title)}</span>
+                <span class="poster-fallback-label" aria-hidden="true">Poster derzeit nicht verfügbar</span>
+            </div>
+        </figure>`;
+    }
+
+    function bindPosterFallbacks(container) {
+        container.querySelectorAll(".poster-image:not([data-fallback-bound])").forEach((image) => {
+            image.dataset.fallbackBound = "true";
+            image.addEventListener("error", () => {
+                image.hidden = true;
+                const fallback = image.nextElementSibling;
+                if (fallback) fallback.hidden = false;
+            }, { once: true });
+        });
+    }
+
     function formatRating(rating) {
         return rating.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     }
@@ -143,8 +204,7 @@
         const hasRating = Number.isFinite(film.rating);
         const rating = hasRating ? formatRating(film.rating) : "";
         const classes = isFavorite ? "featured-card" : "film-card";
-        const tone = normalize(film.genres[0]).replace(/\s+/g, "-");
-        const poster = `<div class="poster poster-placeholder" data-tone="${escapeHTML(tone)}" role="img" aria-label="Typografischer Posterplatzhalter für ${escapeHTML(film.title)}"><span class="poster-kicker" aria-hidden="true">Posterplatzhalter</span><strong aria-hidden="true">${escapeHTML(film.title)}</strong><span class="poster-caption" aria-hidden="true">${escapeHTML(film.genres[0])}</span></div>`;
+        const poster = posterMarkup(film, { loading: isFavorite ? "eager" : "lazy" });
         const stars = hasRating ? "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating)) : "";
         const ratingMarkup = hasRating ? `<span class="score"><span aria-hidden="true">${stars}</span> <strong aria-label="Bewertung: ${rating} von 5">${rating}</strong></span>` : "<span class=\"unrated\">Noch nicht bewertet</span>";
 
@@ -163,20 +223,56 @@
         const query = normalize(searchInput.value.trim());
         const selectedGenre = genreFilter.value;
         const terms = query ? query.split(/\s+/) : [];
+        const archiveFilms = getArchiveFilms();
+        let matches = archiveFilms.filter((film) => {
+            const searchable = normalize(`${film.title} ${film.year} ${film.genres.join(" ")} ${film.shortReview}`);
+            return terms.every((term) => searchable.includes(term)) && (!selectedGenre || film.genres.includes(selectedGenre));
+        });
+        updateArchiveInsights(archiveFilms, matches);
+        const originalOrder = new Map(archiveFilms.map((film, index) => [film.id, index]));
+        const compareRating = (direction) => (a, b) => {
+            const aRated = Number.isFinite(a.rating);
+            const bRated = Number.isFinite(b.rating);
+            if (aRated !== bRated) return aRated ? -1 : 1;
+            return aRated ? (a.rating - b.rating) * direction : 0;
+        };
+        const comparators = {
+            title: (a, b) => a.title.localeCompare(b.title, "de"),
+            newest: (a, b) => b.year - a.year,
+            oldest: (a, b) => a.year - b.year,
+            "rating-high": compareRating(-1),
+            "rating-low": compareRating(1)
+        };
+        const comparator = comparators[requiredElements.sortSelect.value];
+        if (comparator) matches = [...matches].sort((a, b) => comparator(a, b) || originalOrder.get(a.id) - originalOrder.get(b.id));
+
+        archive.innerHTML = matches.map((film) => filmMarkup(film)).join("");
+        bindPosterFallbacks(archive);
+        resultsCount.textContent = `${matches.length} ${matches.length === 1 ? "Film gefunden" : "Filme gefunden"}`;
+        noResults.hidden = matches.length > 0;
+        resetButton.disabled = !searchInput.value && !genreFilter.value;
+    }
+
+    function getArchiveFilms() {
         const newFilms = Object.entries(userData.seen).map(([id, seen]) => {
             const source = watchlistById.get(id);
             return { ...source, rating: seen.rating, shortReview: seen.note || "", rewatch: "Nicht festgelegt", isNewlySeen: true };
         }).filter((film) => film.title);
-        const archiveFilms = [...films, ...newFilms];
-        const matches = archiveFilms.filter((film) => {
-            const searchable = normalize(`${film.title} ${film.year} ${film.genres.join(" ")} ${film.shortReview}`);
-            return terms.every((term) => searchable.includes(term)) && (!selectedGenre || film.genres.includes(selectedGenre));
-        });
+        return [...films, ...newFilms];
+    }
 
-        archive.innerHTML = matches.map((film) => filmMarkup(film)).join("");
-        resultsCount.textContent = `${matches.length} ${matches.length === 1 ? "Film gefunden" : "Filme gefunden"}`;
-        noResults.hidden = matches.length > 0;
-        resetButton.disabled = !searchInput.value && !genreFilter.value;
+    function updateArchiveInsights(archiveFilms, filteredFilms) {
+        const rated = archiveFilms.filter((film) => Number.isFinite(film.rating));
+        requiredElements.stats.total.textContent = String(archiveFilms.length);
+        requiredElements.stats.rated.textContent = String(rated.length);
+        requiredElements.stats.average.textContent = rated.length
+            ? `${(rated.reduce((total, film) => total + film.rating, 0) / rated.length).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 5`
+            : "—";
+        requiredElements.stats.fiveStar.textContent = String(rated.filter((film) => film.rating === 5).length);
+        const genreCounts = new Map();
+        filteredFilms.forEach((film) => film.genres.forEach((genre) => genreCounts.set(genre, (genreCounts.get(genre) || 0) + 1)));
+        const mostCommon = [...genreCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de"))[0]?.[0];
+        requiredElements.stats.genre.textContent = mostCommon || "—";
     }
 
     function normalize(value) {
@@ -192,18 +288,52 @@
             group.setAttribute("aria-labelledby", `watchlist-${priority.toLowerCase()}-title`);
             group.innerHTML = `<h3 id="watchlist-${priority.toLowerCase()}-title">${priority === "Hoch" ? "Hohe" : "Mittlere"} Priorität <span>${entries.length} Filme</span></h3>
                 <ul>${entries.map((film) => `<li class="watchlist-item" data-watchlist-id="${film.id}">
-                    <div class="watchlist-film-heading"><h4>${escapeHTML(film.title)}</h4><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span></div>
-                    <p><strong>Warum:</strong> ${escapeHTML(film.reason)}</p>
-                    <p><strong>Erwartung:</strong> ${escapeHTML(film.expectation)}</p>
-                    <details class="watchlist-edit"><summary>Eintrag bearbeiten</summary>
-                        <label>Priorität<select class="watchlist-priority" aria-label="Priorität für ${escapeHTML(film.title)}"><option value="Hoch" ${watchlistValue(film, "priority") === "Hoch" ? "selected" : ""}>Hoch</option><option value="Mittel" ${watchlistValue(film, "priority") === "Mittel" ? "selected" : ""}>Mittel</option></select></label>
-                        <label>Persönliche Notiz<textarea class="watchlist-note" rows="2" maxlength="2000" placeholder="Notiz hinzufügen …">${escapeHTML(watchlistValue(film, "note"))}</textarea></label>
-                        <button class="watchlist-note-clear" type="button" ${watchlistValue(film, "note") ? "" : "hidden"}>Notiz löschen</button>
-                    </details>
-                    <button class="mark-seen" type="button" data-seen-id="${film.id}">Als gesehen markieren</button>
+                    ${posterMarkup(film, { compact: true })}
+                    <div class="watchlist-item-copy">
+                        <div class="watchlist-film-heading"><h4>${escapeHTML(film.title)}</h4><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span></div>
+                        <p><strong>Warum:</strong> ${escapeHTML(film.reason)}</p>
+                        <p><strong>Erwartung:</strong> ${escapeHTML(film.expectation)}</p>
+                        <details class="watchlist-edit"><summary>Eintrag bearbeiten</summary>
+                            <label>Priorität<select class="watchlist-priority" aria-label="Priorität für ${escapeHTML(film.title)}"><option value="Hoch" ${watchlistValue(film, "priority") === "Hoch" ? "selected" : ""}>Hoch</option><option value="Mittel" ${watchlistValue(film, "priority") === "Mittel" ? "selected" : ""}>Mittel</option></select></label>
+                            <label>Persönliche Notiz<textarea class="watchlist-note" rows="2" maxlength="2000" placeholder="Notiz hinzufügen …">${escapeHTML(watchlistValue(film, "note"))}</textarea></label>
+                            <button class="watchlist-note-clear" type="button" ${watchlistValue(film, "note") ? "" : "hidden"}>Notiz löschen</button>
+                        </details>
+                        <button class="mark-seen" type="button" data-seen-id="${film.id}">Als gesehen markieren</button>
+                    </div>
                 </li>`).join("")}</ul>`;
             watchlistGroups.append(group);
+            bindPosterFallbacks(group);
         });
+        if (recommendedId && !watchlist.some((film) => film.id === recommendedId && !userData.seen[film.id])) {
+            recommendedId = null;
+            requiredElements.picker.hidden = true;
+            requiredElements.pickerEmpty.hidden = watchlist.some((film) => !userData.seen[film.id]);
+        }
+    }
+
+    function chooseFilm() {
+        const available = watchlist.filter((film) => !userData.seen[film.id]);
+        if (!available.length) {
+            recommendedId = null;
+            requiredElements.picker.hidden = true;
+            requiredElements.pickerEmpty.hidden = false;
+            return;
+        }
+        const options = available.length > 1 ? available.filter((film) => film.id !== recommendedId) : available;
+        const film = options[Math.floor(Math.random() * options.length)];
+        recommendedId = film.id;
+        requiredElements.picker.hidden = false;
+        requiredElements.pickerEmpty.hidden = true;
+        document.querySelector("#picked-title").textContent = film.title;
+        const pickedPoster = document.querySelector("#picked-poster");
+        pickedPoster.innerHTML = posterMarkup(film, { compact: true });
+        bindPosterFallbacks(pickedPoster);
+        document.querySelector("#picked-meta").textContent = `${film.year} · ${film.genres.join(" · ")}`;
+        document.querySelector("#picked-priority").textContent = `Priorität: ${watchlistValue(film, "priority")}`;
+        document.querySelector("#picked-reason").textContent = film.reason;
+        document.querySelector("#picked-expectation").textContent = film.expectation;
+        requiredElements.pickAgain.hidden = false;
+        requiredElements.pickToWatchlist.hidden = false;
     }
 
     function openDetails(card) {
@@ -226,7 +356,9 @@
         dialog.querySelector(".dialog-rewatch-value").textContent = film.rewatch;
         dialog.querySelector(".dialog-review-wrap").hidden = !review;
         dialog.querySelector(".dialog-review").textContent = review?.querySelector("p:not(.review-label)")?.textContent.trim() || "";
-        dialog.querySelector(".dialog-poster").setAttribute("aria-label", `Leerer Posterplatzhalter für ${film.title}`);
+        const detailPoster = dialog.querySelector(".dialog-poster");
+        detailPoster.innerHTML = posterMarkup(film);
+        bindPosterFallbacks(detailPoster);
         returnButton.hidden = !userData.seen[id];
         returnConfirmation.hidden = true;
         savedScroll.returnFocus = card;
@@ -280,8 +412,17 @@
     });
 
     featured.innerHTML = films.filter((film) => film.favorite).map((film) => filmMarkup(film, true)).join("");
+    bindPosterFallbacks(featured);
     renderArchive();
     renderWatchlist();
+    requiredElements.pickButton.addEventListener("click", chooseFilm);
+    requiredElements.pickAgain.addEventListener("click", chooseFilm);
+    requiredElements.pickToWatchlist.addEventListener("click", () => {
+        if (!recommendedId) return;
+        const target = watchlistGroups.querySelector(`[data-watchlist-id="${recommendedId}"] .watchlist-edit summary`);
+        target?.scrollIntoView({ behavior: "smooth", block: "center" });
+        target?.focus({ preventScroll: true });
+    });
     const seenDialog = document.querySelector(".seen-dialog");
     const seenForm = seenDialog.querySelector(".seen-form");
     const seenRating = seenDialog.querySelector(".seen-rating");
@@ -354,6 +495,7 @@
     });
     searchInput.addEventListener("input", renderArchive);
     genreFilter.addEventListener("change", renderArchive);
+    requiredElements.sortSelect.addEventListener("change", renderArchive);
     resetButton.addEventListener("click", () => {
         searchInput.value = "";
         genreFilter.value = "";
