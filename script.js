@@ -1,4 +1,18 @@
-(() => {
+ (async () => {
+    const posterDataUrl = new URL("./assets/posters/tmdb-posters.json", document.currentScript?.src || document.baseURI);
+    let posterByFilmId = new Map();
+    try {
+        const response = await fetch(posterDataUrl);
+        if (!response.ok) throw new Error(`Posterzuordnung antwortet mit HTTP ${response.status}.`);
+        const posterEntries = await response.json();
+        if (!Array.isArray(posterEntries)) throw new Error("Die Posterzuordnung hat ein ungültiges Format.");
+        posterByFilmId = new Map(posterEntries
+            .filter((entry) => entry?.id && entry.status === "selected" && /^https:\/\/image\.tmdb\.org\/t\/p\/w500\//.test(entry.image_url || ""))
+            .map((entry) => [entry.id, entry]));
+    } catch (error) {
+        console.warn("[Cody Cineast] TMDB-Poster konnten nicht geladen werden; typografische Fallbacks werden angezeigt.", error);
+    }
+
     const films = [
         { id: "arrival", title: "Arrival", year: 2016, genres: ["Science-Fiction", "Drama"], rating: 5, shortReview: "Science-Fiction wird zur intimen Geschichte über Sprache, Zeit und die Entscheidung, sich auf das Leben einzulassen. Erkenntnis und Gefühl werden dieselbe Bewegung.", rewatch: "Nicht festgelegt", favorite: true },
         { id: "blade-runner-2049", title: "Blade Runner 2049", year: 2017, genres: ["Science-Fiction"], rating: 5, shortReview: "Der seltene große Film, in dem Maßstab Einsamkeit nicht überdeckt. Licht, Architektur und Stille erzählen vom Wunsch, Bedeutung zu haben.", rewatch: "Nicht festgelegt", favorite: true },
@@ -39,19 +53,6 @@
         { id: "mad-max-fury-road", title: "Mad Max: Fury Road", year: 2015, genres: ["Action", "Abenteuer"], rating: 4.5, shortReview: "Selten so lesbare Action: jeder Blick und Schnitt hat Richtung.", rewatch: "Ja" },
         { id: "the-tree-of-life", title: "The Tree of Life", year: 2011, genres: ["Drama", "Experimentalfilm"], rating: 3, shortReview: "Einzelbilder bleiben, doch emotionale Verbindung reißt zu oft ab.", rewatch: "Vielleicht" }
     ];
-
-    const posterIllustrations = {
-        "arrival": "assets/posters/arrival.svg",
-        "blade-runner-2049": "assets/posters/blade-runner-2049.svg",
-        "parasite": "assets/posters/parasite.svg",
-        "the-grand-budapest-hotel": "assets/posters/the-grand-budapest-hotel.svg",
-        "whiplash": "assets/posters/whiplash.svg",
-        "joker": "assets/posters/joker.svg",
-        "tenet": "assets/posters/tenet.svg",
-        "avatar-the-way-of-water": "assets/posters/avatar-the-way-of-water.svg",
-        "eternal-sunshine": "assets/posters/eternal-sunshine.svg",
-        "her": "assets/posters/her.svg"
-    };
 
     const watchlist = [
         { id: "yi-yi", title: "Yi Yi", year: 2000, genres: ["Drama"], reason: "Familienleben über Zeit und Generationen", expectation: "geduldig, reich an Alltag", priority: "Hoch" },
@@ -165,6 +166,36 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
     })[character]);
 
+    function posterMarkup(film, { loading = "lazy", compact = false } = {}) {
+        const poster = posterByFilmId.get(film.id);
+        const accessibleName = `${film.title} (${film.year})`;
+        const compactClass = compact ? " poster-compact" : "";
+        if (!poster) {
+            return `<figure class="poster poster-unavailable${compactClass}" role="img" aria-label="Kinoplakat zu ${escapeHTML(accessibleName)} derzeit nicht verfügbar">
+                <span class="poster-fallback-title" aria-hidden="true">${escapeHTML(film.title)}</span>
+                <span class="poster-fallback-label" aria-hidden="true">Poster derzeit nicht verfügbar</span>
+            </figure>`;
+        }
+        return `<figure class="poster${compactClass}">
+            <img class="poster-image" src="${escapeHTML(poster.image_url)}" alt="Filmplakat zu ${escapeHTML(accessibleName)}" loading="${loading}" decoding="async" width="500" height="750">
+            <div class="poster-fallback" role="img" aria-label="Kinoplakat zu ${escapeHTML(accessibleName)} derzeit nicht verfügbar" hidden>
+                <span class="poster-fallback-title" aria-hidden="true">${escapeHTML(film.title)}</span>
+                <span class="poster-fallback-label" aria-hidden="true">Poster derzeit nicht verfügbar</span>
+            </div>
+        </figure>`;
+    }
+
+    function bindPosterFallbacks(container) {
+        container.querySelectorAll(".poster-image:not([data-fallback-bound])").forEach((image) => {
+            image.dataset.fallbackBound = "true";
+            image.addEventListener("error", () => {
+                image.hidden = true;
+                const fallback = image.nextElementSibling;
+                if (fallback) fallback.hidden = false;
+            }, { once: true });
+        });
+    }
+
     function formatRating(rating) {
         return rating.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     }
@@ -173,10 +204,7 @@
         const hasRating = Number.isFinite(film.rating);
         const rating = hasRating ? formatRating(film.rating) : "";
         const classes = isFavorite ? "featured-card" : "film-card";
-        const tone = normalize(film.genres[0]).replace(/\s+/g, "-");
-        const posterPath = posterIllustrations[film.id];
-        const posterImage = posterPath ? `<img class="poster-illustration" src="${posterPath}" alt="" onerror="this.hidden=true">` : "";
-        const poster = `<div class="poster poster-placeholder" data-tone="${escapeHTML(tone)}" role="img" aria-label="${posterPath ? "Handgezeichnete Filmillustration" : "Typografischer Posterplatzhalter"} für ${escapeHTML(film.title)}"><span class="poster-kicker" aria-hidden="true">${posterPath ? "Posterillustration" : "Posterplatzhalter"}</span>${posterImage}<strong aria-hidden="true">${escapeHTML(film.title)}</strong><span class="poster-caption" aria-hidden="true">${escapeHTML(film.genres[0])}</span></div>`;
+        const poster = posterMarkup(film, { loading: isFavorite ? "eager" : "lazy" });
         const stars = hasRating ? "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating)) : "";
         const ratingMarkup = hasRating ? `<span class="score"><span aria-hidden="true">${stars}</span> <strong aria-label="Bewertung: ${rating} von 5">${rating}</strong></span>` : "<span class=\"unrated\">Noch nicht bewertet</span>";
 
@@ -219,6 +247,7 @@
         if (comparator) matches = [...matches].sort((a, b) => comparator(a, b) || originalOrder.get(a.id) - originalOrder.get(b.id));
 
         archive.innerHTML = matches.map((film) => filmMarkup(film)).join("");
+        bindPosterFallbacks(archive);
         resultsCount.textContent = `${matches.length} ${matches.length === 1 ? "Film gefunden" : "Filme gefunden"}`;
         noResults.hidden = matches.length > 0;
         resetButton.disabled = !searchInput.value && !genreFilter.value;
@@ -259,17 +288,21 @@
             group.setAttribute("aria-labelledby", `watchlist-${priority.toLowerCase()}-title`);
             group.innerHTML = `<h3 id="watchlist-${priority.toLowerCase()}-title">${priority === "Hoch" ? "Hohe" : "Mittlere"} Priorität <span>${entries.length} Filme</span></h3>
                 <ul>${entries.map((film) => `<li class="watchlist-item" data-watchlist-id="${film.id}">
-                    <div class="watchlist-film-heading"><h4>${escapeHTML(film.title)}</h4><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span></div>
-                    <p><strong>Warum:</strong> ${escapeHTML(film.reason)}</p>
-                    <p><strong>Erwartung:</strong> ${escapeHTML(film.expectation)}</p>
-                    <details class="watchlist-edit"><summary>Eintrag bearbeiten</summary>
-                        <label>Priorität<select class="watchlist-priority" aria-label="Priorität für ${escapeHTML(film.title)}"><option value="Hoch" ${watchlistValue(film, "priority") === "Hoch" ? "selected" : ""}>Hoch</option><option value="Mittel" ${watchlistValue(film, "priority") === "Mittel" ? "selected" : ""}>Mittel</option></select></label>
-                        <label>Persönliche Notiz<textarea class="watchlist-note" rows="2" maxlength="2000" placeholder="Notiz hinzufügen …">${escapeHTML(watchlistValue(film, "note"))}</textarea></label>
-                        <button class="watchlist-note-clear" type="button" ${watchlistValue(film, "note") ? "" : "hidden"}>Notiz löschen</button>
-                    </details>
-                    <button class="mark-seen" type="button" data-seen-id="${film.id}">Als gesehen markieren</button>
+                    ${posterMarkup(film, { compact: true })}
+                    <div class="watchlist-item-copy">
+                        <div class="watchlist-film-heading"><h4>${escapeHTML(film.title)}</h4><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span></div>
+                        <p><strong>Warum:</strong> ${escapeHTML(film.reason)}</p>
+                        <p><strong>Erwartung:</strong> ${escapeHTML(film.expectation)}</p>
+                        <details class="watchlist-edit"><summary>Eintrag bearbeiten</summary>
+                            <label>Priorität<select class="watchlist-priority" aria-label="Priorität für ${escapeHTML(film.title)}"><option value="Hoch" ${watchlistValue(film, "priority") === "Hoch" ? "selected" : ""}>Hoch</option><option value="Mittel" ${watchlistValue(film, "priority") === "Mittel" ? "selected" : ""}>Mittel</option></select></label>
+                            <label>Persönliche Notiz<textarea class="watchlist-note" rows="2" maxlength="2000" placeholder="Notiz hinzufügen …">${escapeHTML(watchlistValue(film, "note"))}</textarea></label>
+                            <button class="watchlist-note-clear" type="button" ${watchlistValue(film, "note") ? "" : "hidden"}>Notiz löschen</button>
+                        </details>
+                        <button class="mark-seen" type="button" data-seen-id="${film.id}">Als gesehen markieren</button>
+                    </div>
                 </li>`).join("")}</ul>`;
             watchlistGroups.append(group);
+            bindPosterFallbacks(group);
         });
         if (recommendedId && !watchlist.some((film) => film.id === recommendedId && !userData.seen[film.id])) {
             recommendedId = null;
@@ -292,6 +325,9 @@
         requiredElements.picker.hidden = false;
         requiredElements.pickerEmpty.hidden = true;
         document.querySelector("#picked-title").textContent = film.title;
+        const pickedPoster = document.querySelector("#picked-poster");
+        pickedPoster.innerHTML = posterMarkup(film, { compact: true });
+        bindPosterFallbacks(pickedPoster);
         document.querySelector("#picked-meta").textContent = `${film.year} · ${film.genres.join(" · ")}`;
         document.querySelector("#picked-priority").textContent = `Priorität: ${watchlistValue(film, "priority")}`;
         document.querySelector("#picked-reason").textContent = film.reason;
@@ -321,12 +357,8 @@
         dialog.querySelector(".dialog-review-wrap").hidden = !review;
         dialog.querySelector(".dialog-review").textContent = review?.querySelector("p:not(.review-label)")?.textContent.trim() || "";
         const detailPoster = dialog.querySelector(".dialog-poster");
-        const detailPosterImage = detailPoster.querySelector(".poster-illustration");
-        const detailPosterPath = posterIllustrations[film.id];
-        detailPoster.setAttribute("aria-label", `${detailPosterPath ? "Handgezeichnete Filmillustration" : "Posterplatzhalter"} für ${film.title}`);
-        detailPosterImage.hidden = !detailPosterPath;
-        detailPosterImage.onerror = () => { detailPosterImage.hidden = true; };
-        if (detailPosterPath) detailPosterImage.src = detailPosterPath;
+        detailPoster.innerHTML = posterMarkup(film);
+        bindPosterFallbacks(detailPoster);
         returnButton.hidden = !userData.seen[id];
         returnConfirmation.hidden = true;
         savedScroll.returnFocus = card;
@@ -380,6 +412,7 @@
     });
 
     featured.innerHTML = films.filter((film) => film.favorite).map((film) => filmMarkup(film, true)).join("");
+    bindPosterFallbacks(featured);
     renderArchive();
     renderWatchlist();
     requiredElements.pickButton.addEventListener("click", chooseFilm);

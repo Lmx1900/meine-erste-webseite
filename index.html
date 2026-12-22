@@ -93,6 +93,7 @@
                 </div>
                 <div class="film-picker-result" id="film-picker-result" aria-live="polite" hidden>
                     <p class="eyebrow">HEUTE VIELLEICHT</p>
+                    <div class="picked-poster" id="picked-poster"></div>
                     <h4 id="picked-title"></h4>
                     <p class="picked-meta" id="picked-meta"></p>
                     <p id="picked-priority"></p>
@@ -115,7 +116,17 @@
             </div>
         </section>
     </main>
-    <footer><a class="wordmark" href="#start">CODY <span>CINEAST</span></a><p>Notizen nach dem Abspann. Eine fiktive Film-Persona.</p><a class="back-top" href="#start">Zurück nach oben ↑</a></footer>
+    <footer>
+        <a class="wordmark" href="#start">CODY <span>CINEAST</span></a>
+        <p>Notizen nach dem Abspann. Eine fiktive Film-Persona.</p>
+        <div class="tmdb-credits" aria-label="Quellenangabe TMDB">
+            <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer" aria-label="TMDB – The Movie Database (öffnet in einem neuen Tab)">
+                <img src="assets/brand/tmdb-blue-square.svg" alt="TMDB – The Movie Database">
+            </a>
+            <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        </div>
+        <a class="back-top" href="#start">Zurück nach oben ↑</a>
+    </footer>
     <dialog class="film-dialog" aria-labelledby="film-dialog-title">
         <div class="dialog-sheet">
             <div class="dialog-topbar">
@@ -123,10 +134,7 @@
                 <button class="dialog-close" type="button" aria-label="Filmdetails schließen">Schließen</button>
             </div>
             <div class="dialog-content">
-                <div class="dialog-poster poster poster-placeholder" role="img" aria-label="Leerer Posterplatzhalter">
-                    <img class="poster-illustration" src="" alt="" hidden>
-                    <span aria-hidden="true">Posterplatzhalter</span>
-                </div>
+                <div class="dialog-poster"></div>
                 <div class="dialog-copy">
                     <p class="eyebrow dialog-genre"></p>
                     <h2 id="film-dialog-title"></h2>
