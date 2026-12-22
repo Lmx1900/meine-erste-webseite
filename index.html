@@ -42,48 +42,18 @@
                 <p class="section-intro">Keine Rangliste. Nur ein paar Stationen, an denen mein Blick hängen geblieben ist.</p>
             </div>
 
-            <div class="movie-grid">
-                <article class="movie-card">
-                    <div class="movie-poster poster-interstellar" role="img" aria-label="Gestalteter Platzhalter für Interstellar">
-                        <span class="poster-label">SCIENCE-FICTION</span>
-                        <strong>INTER<br>STELLAR</strong>
-                        <span class="poster-caption">EINE REISE DURCH RAUM UND ZEIT</span>
-                    </div>
-                    <div class="movie-info">
-                        <p class="movie-genre">Science-Fiction</p>
-                        <h3>Interstellar</h3>
-                        <p>Eine Reise durch Raum und Zeit – und eine Geschichte über Familie und Hoffnung.</p>
-                        <p class="rating"><span aria-hidden="true">★★★★★</span> <strong aria-label="Bewertung: 5 von 5">5/5</strong></p>
-                    </div>
-                </article>
-
-                <article class="movie-card">
-                    <div class="movie-poster poster-inception" role="img" aria-label="Gestalteter Platzhalter für Inception">
-                        <span class="poster-label">SCIENCE-FICTION</span>
-                        <strong>INCEPTION</strong>
-                        <span class="poster-caption">WAS IST TRAUM, WAS IST WIRKLICHKEIT?</span>
-                    </div>
-                    <div class="movie-info">
-                        <p class="movie-genre">Science-Fiction / Thriller</p>
-                        <h3>Inception</h3>
-                        <p>Ein ungewöhnlicher Auftrag führt in verschachtelte Traumwelten.</p>
-                        <p class="rating"><span aria-hidden="true">★★★★★</span> <strong aria-label="Bewertung: 5 von 5">5/5</strong></p>
-                    </div>
-                </article>
-
-                <article class="movie-card">
-                    <div class="movie-poster poster-rings" role="img" aria-label="Gestalteter Platzhalter für Der Herr der Ringe">
-                        <span class="poster-label">FANTASY</span>
-                        <strong>DER HERR<br>DER RINGE</strong>
-                        <span class="poster-caption">EINE REISE BEGINNT</span>
-                    </div>
-                    <div class="movie-info">
-                        <p class="movie-genre">Fantasy / Abenteuer</p>
-                        <h3>Der Herr der Ringe</h3>
-                        <p>Eine gefährliche Reise beginnt, um einen mächtigen Ring zu zerstören.</p>
-                        <p class="rating"><span aria-hidden="true">★★★★★</span> <strong aria-label="Bewertung: 5 von 5">5/5</strong></p>
-                    </div>
-                </article>
+            <div class="archive-controls" role="group" aria-label="Filmarchiv filtern">
+                <label class="search-field">
+                    <span class="search-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Filme suchen</span>
+                    <input id="film-search" type="search" placeholder="Titel, Jahr, Genre oder Eindruck" autocomplete="off" aria-describedby="results-count">
+                </label>
+                <label class="genre-control" for="genre-filter">Genre
+                    <select id="genre-filter">
+                        <option value="">Alle Genres</option>
+                    </select>
+                </label>
+                <button class="filter-reset" id="reset-filters" type="button" disabled>Zurücksetzen</button>
             </div>
             <p class="results-count" id="results-count" role="status" aria-live="polite" aria-atomic="true"></p>
             <p class="no-results" id="no-results" hidden>Keine Filme gefunden. Versuch es mit einem anderen Suchbegriff.</p>
