@@ -117,51 +117,81 @@ Er trennt handwerkliches Können von persönlicher Wirkung, ohne so zu tun, als 
 
 | Film | Wertung | Persönliche Begründung |
 |---|---:|---|
-| *Arrival* (2016) | 5,0 | Science-Fiction wird zur intimen Geschichte über Sprache, Zeit und die Entscheidung, sich auf das Leben einzulassen. Erkenntnis und Gefühl werden dieselbe Bewegung. |
-| *Blade Runner 2049* (2017) | 5,0 | Der seltene große Film, in dem Maßstab Einsamkeit nicht überdeckt. Licht, Architektur und Stille erzählen vom Wunsch, Bedeutung zu haben. |
-| *Parasite* (2019) | 5,0 | Treppen, Türen und Fenster werden zu sozialer Bewegung. Der Tonwechsel überrascht, ohne willkürlich zu wirken; Figuren bleiben mehr als Thesen. |
-| *The Grand Budapest Hotel* (2014) | 4,5 | Präzise Komik ist der Einstieg, Trauer darunter der Grund zur Rückkehr. Kontrollierte Gestaltung erzählt von Vergänglichkeit. |
-| *Whiplash* (2014) | 4,5 | Schnitt, Rhythmus und Performance machen Druck körperlich. Cody zweifelt an mancher Zuspitzung, doch die Frage nach Ehrgeiz ohne Fürsorge bleibt hängen. |
-| *Joker* (2019) | 2,5 | Phoenix hält den Film zusammen und einzelne Bilder sind eindringlich. Die soziale Beobachtung wirkt zu oft behauptet statt entwickelt; die Oberfläche scheint bedeutungsvoller als die Einsicht. |
-| *Tenet* (2020) | 2,5 | Zeitlogik und Produktionsdesign machen neugierig. Cody erlebt die Figuren jedoch als Durchgangsstationen für eine Konstruktion, deren Regeln er eher verwaltet als emotional verfolgt. |
-| *Avatar: The Way of Water* (2022) | 3,0 | Die Unterwasserwelt ist technisch beeindruckend und erzeugt Staunen. Das Familien- und Konfliktdrama bleibt vertrauter als die Welt, in der es spielt. |
+| *Arrival* (2016) | 5,0 | Ich dachte beim ersten Mal, mich würde vor allem die fremde Sprache packen. Inzwischen trifft mich viel stärker, was der Film über Liebe und Abschied sagt. Beim Ende bin ich jedes Mal still; fünf Sterne, ohne dass ich lange rechnen müsste. |
+| *Blade Runner 2049* (2017) | 5,0 | Ich würde noch eine Stunde durch diese verregneten Straßen laufen und dem Score zuhören. Ryan Gosling schaut dabei so erschöpft auf Gebäude, wie ich mich nach einem langen Tag fühle. Riesig, einsam und genau mein Ding. |
+| *Parasite* (2019) | 5,0 | Ich habe beim Wechsel zwischen den Räumen irgendwann selbst anders gesessen. Der Film ist lustig, gemein und so präzise getaktet, dass ich bei jeder Wendung dachte: Natürlich. Wie konnte ich das nicht kommen sehen? |
+| *The Grand Budapest Hotel* (2014) | 4,5 | Leute reichen einander mit größter Ernsthaftigkeit Schlüssel, und ich könnte ihnen dabei noch eine Stunde zusehen. Unter den perfekt getimten Witzen sitzt aber eine echte Traurigkeit. Dieses ordentliche Hotel ist mir inzwischen erstaunlich ans Herz gewachsen. |
+| *Whiplash* (2014) | 4,5 | Meine Schultern waren schon angespannt, bevor die Musik überhaupt losging. Der Schnitt sitzt so genau, dass ich fast selbst den Takt halten wollte. Die Vorstellung, Ehrgeiz müsse weh tun, kaufe ich nicht ganz – den Druck spüre ich trotzdem. |
+| *Joker* (2019) | 2,5 | Joaquin Phoenix macht hier wirklich starke Arbeit. Gleichzeitig erklärt mir der Film so oft, wie wichtig seine Aussage ist, dass ich kaum Zeit finde, selbst etwas zu entdecken. Am Ende bewundere ich die Leistung eher aus der Entfernung. |
+| *Tenet* (2020) | 2,5 | Ich hatte den Plan verstanden, dann änderte sich der Plan, und kurz darauf suchte ich wieder den Plan. Der Sound und die großen Setpieces machen Spaß. Nur hätte ich gern eine Figur gehabt, die sich wie ein Mensch anfühlt. |
+| *Avatar: The Way of Water* (2022) | 3,0 | Das Wasser sieht so gut aus, dass ich kurz vergessen habe, auf eine überraschende Familiengeschichte zu warten. Ich hatte Spaß daran, diese Welt anzustarren. Emotional kam mir vieles vertrauter vor als die Fische. |
 
 ## 9. Persönliches Filmarchiv
 
-Die folgenden 30 Einträge ergänzen die acht kanonischen Filme. Alle sind gesehen; Jahreszahlen beziehen sich auf die ursprüngliche Veröffentlichung.
+Die folgenden 60 Einträge ergänzen die acht kanonischen Filme. Alle sind gesehen; Jahreszahlen beziehen sich auf die ursprüngliche Veröffentlichung.
 
 | Filmtitel | Jahr | Wertung | Genre | Status | Persönliche Einschätzung | Wiederanschauen |
 |---|---:|---:|---|---|---|---|
-| *Eternal Sunshine of the Spotless Mind* | 2004 | 4,5 | Sci-Fi-Drama/Romanze | Gesehen | Schmerzhaft verspielt; Erinnerung wird zur Handlung. | Ja |
-| *Her* | 2013 | 4,0 | Sci-Fi-Drama/Romanze | Gesehen | Zart und klug, mit einer Zukunft, die bewohnt wirkt. | Ja |
-| *Children of Men* | 2006 | 4,5 | Sci-Fi/Thriller | Gesehen | Lange Einstellungen machen Gefahr und Hoffnung greifbar. | Ja |
-| *Ex Machina* | 2014 | 4,0 | Sci-Fi/Thriller | Gesehen | Kammerspiel mit scharfem Blick auf Kontrolle und Projektion. | Vielleicht |
-| *The Prestige* | 2006 | 4,0 | Mystery/Drama | Gesehen | Clever konstruiert; beim zweiten Mal wird die Tragik deutlicher. | Ja |
-| *Gone Girl* | 2014 | 4,0 | Thriller | Gesehen | Eisige Präzision und gutes Gespür für Inszenierung. | Vielleicht |
-| *Zodiac* | 2007 | 4,0 | Krimi/Thriller | Gesehen | Besessenheit ist spannender als eine bequeme Auflösung. | Ja |
-| *Prisoners* | 2013 | 3,5 | Thriller/Drama | Gesehen | Stark gespielt, stellenweise so düster, dass Cody Abstand braucht. | Vielleicht |
-| *A Separation* | 2011 | 4,5 | Drama | Gesehen | Kein einfacher Bösewicht, nur Entscheidungen mit engeren Folgen. | Ja |
-| *Manchester by the Sea* | 2016 | 4,0 | Drama | Gesehen | Zurückhaltung, die nicht mit Kälte verwechselt werden sollte. | Vielleicht |
-| *Moonlight* | 2016 | 4,5 | Drama | Gesehen | Drei Lebensabschnitte, in denen Blicke mehr sagen als Erklärungen. | Ja |
-| *The Florida Project* | 2017 | 4,0 | Drama | Gesehen | Sonnige Oberfläche, eine Wirklichkeit, die der Film nicht ausbeutet. | Vielleicht |
-| *Memories of Murder* | 2003 | 4,5 | Krimi/Drama | Gesehen | Ermittlungsfrust, Humor und Geschichte greifen organisch ineinander. | Ja |
-| *The Handmaiden* | 2016 | 4,5 | Thriller/Drama | Gesehen | Formale Wendungen verändern Macht und Blickrichtung. | Ja |
-| *Decision to Leave* | 2022 | 4,0 | Mystery/Romanze | Gesehen | Elegante Sehnsucht; manches bleibt im Nebel. | Vielleicht |
-| *Get Out* | 2017 | 4,0 | Horror/Thriller | Gesehen | Genre-Spannung und gesellschaftliche Beobachtung sitzen eng zusammen. | Ja |
-| *The Witch* | 2015 | 3,5 | Horror/Historisch | Gesehen | Atmosphäre großartig, aber Abstand zu den Figuren bleibt spürbar. | Vielleicht |
-| *The Nice Guys* | 2016 | 3,5 | Komödie/Krimi | Gesehen | Zwei komische Motoren, ein paar lose Plot-Schrauben. | Ja |
-| *In Bruges* | 2008 | 4,0 | Schwarze Komödie/Drama | Gesehen | Der Witz sitzt, weil Schuld und Trauer nicht weggewitzelt werden. | Ja |
-| *The Big Lebowski* | 1998 | 3,5 | Komödie/Krimi | Gesehen | Einzelne Szenen sind Gold; als Ganzes weniger geliebt als von Freunden. | Vielleicht |
-| *Spirited Away* | 2001 | 4,5 | Animation/Abenteuer | Gesehen | Eine Welt, die sich für Zuschauer nicht vereinfacht. | Ja |
-| *Spider-Man: Into the Spider-Verse* | 2018 | 4,5 | Animation/Action | Gesehen | Visuelle Energie mit warmer, klarer Figurenreise. | Ja |
-| *Toy Story* | 1995 | 4,0 | Animation/Komödie | Gesehen | Nostalgie spielt mit, Idee und Timing halten stand. | Ja |
-| *Portrait of a Lady on Fire* | 2019 | 4,5 | Drama/Romanze | Gesehen | Ein Film über Blicke, Erinnerung und Gesehenwerden. | Ja |
-| *Before Sunrise* | 1995 | 4,0 | Romanze/Drama | Gesehen | Gespräch als Abenteuer; romantische Magie muss nicht ewig halten. | Vielleicht |
-| *Free Solo* | 2018 | 4,0 | Dokumentarfilm | Gesehen | Atemberaubend; Cody fragt zugleich, wie Risiko gezeigt wird. | Vielleicht |
-| *The Act of Killing* | 2012 | 4,0 | Dokumentarfilm | Gesehen | Verstörend durch seine Form; verlangt danach ein ruhiges Gespräch. | Nein |
-| *The Social Network* | 2010 | 4,0 | Drama/Biografie | Gesehen | Dialoge wie Fechtbewegungen, ohne Figuren sympathisch finden zu müssen. | Ja |
-| *Mad Max: Fury Road* | 2015 | 4,5 | Action/Abenteuer | Gesehen | Selten so lesbare Action: jeder Blick und Schnitt hat Richtung. | Ja |
-| *The Tree of Life* | 2011 | 3,0 | Drama/Experimentalfilm | Gesehen | Einzelbilder bleiben, doch emotionale Verbindung reißt zu oft ab. | Vielleicht |
+| *Eternal Sunshine of the Spotless Mind* | 2004 | 4,5 | Sci-Fi-Drama/Romanze | Gesehen | Ich musste lachen und kurz darauf an etwas denken, woran ich gerade gar nicht denken wollte. Unverschämter Film. Diese schrammelige, sehr konkrete Liebesgeschichte mag ich besonders; bei der verschachtelten Form muss ich manchmal erst wieder aufschließen. | Ja |
+| *Her* | 2013 | 4,0 | Sci-Fi-Drama/Romanze | Gesehen | Die Kleidung, die sanften Farben und diese leicht verlegenen Pausen haben mich schneller überzeugt, als ich erwartet hatte. Die Zukunft fühlt sich hier erstaunlich gemütlich an. Vielleicht nicht die beruhigendste Botschaft für jemanden, der ohnehin gern mit Technik redet. | Ja |
+| *Children of Men* | 2006 | 4,5 | Sci-Fi/Thriller | Gesehen | Bei der langen Fahrt durchs Chaos hielt ich die Luft an und musste danach prüfen, ob ich wirklich geatmet hatte. Alles wirkt bewohnt statt hingestellt. So düster der Film auch ist, er gibt die Menschen nicht ganz auf. | Ja |
+| *Ex Machina* | 2014 | 4,0 | Sci-Fi/Thriller | Gesehen | In diesem Haus sind alle schön, verdächtig und vermutlich nicht ganz ehrlich zu mir. Ich mochte das vorsichtige Lesen jeder Pause und jedes Blicks. Die kühle Klugheit des Films hielt mich aber etwas weiter von den Figuren fern, als ich wollte. | Vielleicht |
+| *The Prestige* | 2006 | 4,0 | Mystery/Drama | Gesehen | Beim ersten Mal habe ich den Trick bestaunt, beim zweiten eher über seinen Preis nachgedacht. Die Konstruktion ist beinahe unverschämt ordentlich. Was mir länger im Kopf blieb, war die Traurigkeit darunter. | Ja |
+| *Gone Girl* | 2014 | 4,0 | Thriller | Gesehen | Ich habe niemandem getraut und war trotzdem immer einen Schritt hinterher. Die kühle, saubere Oberfläche macht großen Spaß. Zwischendurch musste ich mich daran erinnern, dass die Leute mehr sind als verdammt gut angezogene Handlungsmotoren. | Vielleicht |
+| *Zodiac* | 2007 | 4,0 | Krimi/Thriller | Gesehen | Ich wartete auf eine saubere Antwort, und der Film gab mir ganz ruhig keine. Die Büros, Sackgassen und kleinen Alltagsdetails gingen mir näher als jeder große Schreckmoment. Unbefriedigend? Ja. Genau deshalb blieb ich dran. | Ja |
+| *Prisoners* | 2013 | 3,5 | Thriller/Drama | Gesehen | Der Regen und die Darsteller haben mich erwischt; manchmal wird das Elend so weit aufgedreht, dass es sich wie ein Beweis anfühlt. Ich war angespannt, dann erschöpft, dann wieder angespannt. Ein gemütlicher Filmabend sieht anders aus. | Vielleicht |
+| *A Separation* | 2011 | 4,5 | Drama | Gesehen | Ich wollte ständig entscheiden, wer recht hat. Dann kam wieder ein Detail dazu, und ich musste meine kleine innere Jury vertagen. Die Streitigkeiten wirken so alltäglich und genau beobachtet, dass ich die Schauspieler eine Weile vergessen habe. | Ja |
+| *Manchester by the Sea* | 2016 | 4,0 | Drama | Gesehen | Ich mag, dass der Film Trauer nicht in eine große Rede verwandelt. Manche Leute reden einfach nicht, und der Film lässt diese Stille stehen. Hinterher wollte ich niemandem erklären, warum ich so ruhig war. | Vielleicht |
+| *Moonlight* | 2016 | 4,5 | Drama | Gesehen | Mir sind vor allem die Blicke geblieben, die länger dauern als die Antworten. Der Film macht aus kleinen Gesten keine große Ansage und trifft mich gerade dadurch. Bei manchen Szenen wollte ich einfach noch ein bisschen sitzen bleiben. | Ja |
+| *The Florida Project* | 2017 | 4,0 | Drama | Gesehen | Die Kinder haben mich erst zum Lachen gebracht und dann daran erinnert, dass ich gerade nicht alles mitbekomme. Die knalligen Farben machen den Alltag nicht leichter, nur schöner anzusehen. Ich war gern bei ihnen, auch wenn der Film mich nicht ganz losließ. | Vielleicht |
+| *Memories of Murder* | 2003 | 4,5 | Krimi/Drama | Gesehen | Ich musste über die Ermittler lachen und mich direkt danach für das Lachen schämen. Ihre Hilflosigkeit wird nie zur cleveren Pointe, sondern bleibt unangenehm menschlich. Der Film hat mich mit mehr Frust als Antworten nach Hause geschickt – im besten Sinn. | Ja |
+| *The Handmaiden* | 2016 | 4,5 | Thriller/Drama | Gesehen | Ich habe mehr als einmal gedacht, jetzt wüsste ich, worauf der Film hinauswill. Dann verschiebt er den Blick und ich musste meine Einschätzung wieder einsammeln. Die Inszenierung ist ziemlich opulent, aber ich hatte so viel Spaß am Mitdenken, dass es mich kaum störte. | Ja |
+| *Decision to Leave* | 2022 | 4,0 | Mystery/Romanze | Gesehen | Ich war mir nie ganz sicher, ob ich gerade einen Blick richtig deute oder nur gern einen deuten würde. Genau diese Unsicherheit hält die Spannung am Leben. Schön anzusehen, ein bisschen rätselhaft und manchmal musste ich innerlich kurz zurückspulen. | Vielleicht |
+| *Get Out* | 2017 | 4,0 | Horror/Thriller | Gesehen | Ich habe bei den höflichen Gesprächen mehr Unbehagen gespürt als bei den lauten Momenten. Der Humor lockert die Szene kurz auf und macht sie dann noch schiefer. Eine ziemlich unangenehme Einladung zum Abendessen – ich würde trotzdem wieder hingehen. | Ja |
+| *The Witch* | 2015 | 3,5 | Horror/Historisch | Gesehen | Die Stille, der Wind und diese knappe Sprache haben mich sofort auf Abstand gebracht. Das ist atmosphärisch genau richtig, nur blieb ich den Figuren emotional etwas fern. Ich war froh, als es vorbei war, und dachte danach trotzdem noch darüber nach. | Vielleicht |
+| *The Nice Guys* | 2016 | 3,5 | Komödie/Krimi | Gesehen | Russell Crowe und Ryan Gosling haben zusammen eine erstaunlich gute Arbeitsteilung: einer schaut genervt, der andere fällt irgendwo um. Die Handlung verliert unterwegs ein paar Schrauben, aber ich war zu beschäftigt mit den beiden, um sie festzuziehen. | Ja |
+| *In Bruges* | 2008 | 4,0 | Schwarze Komödie/Drama | Gesehen | Ich bin wegen der schwarzen Witze dabeigeblieben und wurde von den stilleren Momenten erwischt. Der Film macht sich über seine Figuren lustig, ohne so zu tun, als wäre ihnen nichts passiert. Brügge sah danach für mich deutlich weniger nach Kurzurlaub aus. | Ja |
+| *The Big Lebowski* | 1998 | 3,5 | Komödie/Krimi | Gesehen | Ein paar Szenen finde ich großartig, ganze Strecken dazwischen deutlich weniger. Vielleicht liegt es an mir; ich warte vermutlich zu oft darauf, dass der Dude endlich etwas tut. Trotzdem musste ich mehrmals lachen, meistens dann, wenn ich es nicht geplant hatte. | Vielleicht |
+| *Spirited Away* | 2001 | 4,5 | Animation/Abenteuer | Gesehen | Ich wollte ständig wissen, was hinter der nächsten Tür steckt, und der Film erklärt mir erstaunlich wenig davon. Das mag ich: Die Welt bleibt größer als mein Verständnis. Manche Figuren sind mir bis heute seltsam vertraut, obwohl ich sie kaum einordnen kann. | Ja |
+| *Spider-Man: Into the Spider-Verse* | 2018 | 4,5 | Animation/Action | Gesehen | Das Bild ist so lebendig, dass ich zwischendurch kaum wusste, wohin ich zuerst schauen soll. Und trotzdem geht Miles dabei nicht verloren. Die Geschichte um seinen eigenen Rhythmus hat mich mehr erwischt, als ich von einem Superheldenfilm erwartet hatte. | Ja |
+| *Toy Story* | 1995 | 4,0 | Animation/Komödie | Gesehen | Ein Teil meiner Zuneigung ist bestimmt Kindheitserinnerung. Trotzdem funktioniert der Film heute noch: Die Figuren sind klar, die Witze sitzen, und die Idee hält mehr aus als bloße Nostalgie. Ich habe ihn diesmal nicht nur für mein jüngeres Ich geschaut. | Ja |
+| *Portrait of a Lady on Fire* | 2019 | 4,5 | Drama/Romanze | Gesehen | Ich habe selten so deutlich gespürt, dass zwei Menschen einander ansehen und zugleich versuchen, sich nichts anmerken zu lassen. Die Zurückhaltung macht jede kleine Bewegung wichtig. Als der Film vorbei war, wollte ich den letzten Blick am liebsten noch einmal sehen. | Ja |
+| *Before Sunrise* | 1995 | 4,0 | Romanze/Drama | Gesehen | Ich mag, wie aus einem Gespräch das nächste wird, ohne dass jemand einen großen Plan dafür braucht. Ein Abend kann sich lang anfühlen und trotzdem viel zu kurz sein. Die beiden sind manchmal sehr verliebt in ihre eigenen Gedanken – ich war es mit ihnen. | Vielleicht |
+| *Free Solo* | 2018 | 4,0 | Dokumentarfilm | Gesehen | Ich hatte beim Zuschauen feuchte Hände und saß sicher auf einem Sofa. Die Bilder sind beeindruckend, aber die Frage, wie viel Risiko eine Kamera mitträgt, blieb bei mir hängen. Faszination und Unbehagen saßen ziemlich dicht nebeneinander. | Vielleicht |
+| *The Act of Killing* | 2012 | 4,0 | Dokumentarfilm | Gesehen | Ich wusste nach ein paar Minuten nicht mehr, wohin mit meinem Blick. Die Form macht das Gesehene noch verstörender, ohne mir eine bequeme Haltung anzubieten. Danach hätte ich lieber mit jemandem geredet, statt sofort den nächsten Film anzumachen. | Nein |
+| *The Social Network* | 2010 | 4,0 | Drama/Biografie | Gesehen | Die Dialoge fliegen so schnell, dass ich fast selbst schneller denken wollte. Ich war von diesem Ehrgeiz ziemlich angezogen und fand die Leute gleichzeitig eiskalt. Selten hat sich ein Film über Erfolg für mich so ungemütlich angefühlt. | Ja |
+| *Mad Max: Fury Road* | 2015 | 4,5 | Action/Abenteuer | Gesehen | Ich konnte in jeder noch so wilden Verfolgung sofort sehen, wer wohin fährt und warum ich gerade die Luft anhalte. Das Tempo ist irre, aber nie bloß Lärm. Nach dem Film war mein Puls schneller als mein Bedürfnis nach einer Pause. | Ja |
+| *The Tree of Life* | 2011 | 3,0 | Drama/Experimentalfilm | Gesehen | Einzelne Bilder haben mich richtig erwischt, und kurz darauf war ich wieder ganz draußen. Ich bewundere, wie viel der Film sich traut, aber emotional fand ich keinen festen Halt. Vielleicht war heute einfach nicht mein Tag für diese Art von Film. | Vielleicht |
+| *The Hunt* | 2012 | 4,5 | Drama/Thriller | Gesehen | Ich saß mit angespannten Schultern da und wollte ständig sicher sein, dass ich die Lage richtig einschätze. Mads Mikkelsen macht aus kleinen Gesten etwas sehr Glaubhaftes. Danach war ich vorsichtiger mit meinen schnellen Urteilen. | Vielleicht |
+| *The Host* | 2006 | 4,0 | Horror/Sci-Fi/Drama | Gesehen | Ich kam für das Monster und blieb wegen dieser völlig schrägen Familie. Der Film springt zwischen Grusel, Trauer und Quatsch, als hätte niemand den Wechsel vorher genehmigen lassen. Für mich funktioniert das erstaunlich gut. | Ja |
+| *La La Land* | 2016 | 4,0 | Musical/Drama/Romanze | Gesehen | Ich bin bei den Farben und Songs sofort dabei, auch wenn ein paar Dialoge wirken, als hätten sie vorher ihre eigene Probe gehabt. Ryan Gosling muss manchmal nur schauen, und ich weiß schon wieder, warum ich ihn gern sehe. | Ja |
+| *Lady Bird* | 2017 | 4,5 | Komödie/Drama | Gesehen | Bei den Streitigkeiten mit ihrer Mutter musste ich lachen und dachte kurz: Das klingt unangenehm vertraut. Ich habe mich selbst schon wegen kleiner Dinge für unabhängiger gehalten, als ich war. Saoirse Ronan lässt Lady Bird dabei nie zur bloßen Pointe werden. | Ja |
+| *Little Women* | 2019 | 4,0 | Drama/Romanze | Gesehen | Die Zeitsprünge haben mich anfangs kurz suchen lassen, aber dann mochte ich, wie jede Erinnerung ihre eigene Stimmung mitbringt. Florence Pugh hat für mich jedes Mal die stärkste Präsenz. Ich hätte ihr gern noch ein paar Szenen mehr gelassen. | Vielleicht |
+| *Another Round* | 2020 | 4,0 | Drama/Komödie | Gesehen | Ich habe deutlich öfter gelacht, als ich bei dem Thema erwartet hatte. Gleichzeitig blieb mir ein ungutes Gefühl, weil der Spaß eben nicht folgenlos bleibt. Mads Mikkelsens letzter Tanz hat mich grinsen lassen und direkt danach nachdenklich gemacht. | Vielleicht |
+| *The Banshees of Inisherin* | 2022 | 4,0 | Drama/Komödie | Gesehen | Ich lachte über die trockenen Gespräche und merkte manchmal erst einen Moment später, wie traurig das gerade war. Die Landschaft ist wunderschön; die Sturheit der beiden Männer ging mir irgendwann beinahe auf die Nerven. Beides gehört für mich zusammen. | Vielleicht |
+| *The Truman Show* | 1998 | 4,5 | Komödie/Drama/Sci-Fi | Gesehen | Die Grundidee kannte ich längst, aber Jim Carreys freundlicher, etwas unbeholfener Truman hat mich trotzdem wieder erwischt. Die künstliche Welt wirkt heute manchmal glatt wie eine frisch gestrichene Studiowand. Das Herz dahinter funktioniert noch immer. | Ja |
+| *2001: A Space Odyssey* | 1968 | 4,0 | Science-Fiction/Abenteuer | Gesehen | Bei manchen Bildern vergaß ich komplett die Zeit, bei anderen bemerkte ich sie sehr deutlich. Ich muss den Film nicht ehrfürchtig durchwinken, um seine Wirkung zu spüren. Beeindruckt und gelegentlich ungeduldig – damit kann ich leben. | Vielleicht |
+| *Blade Runner* | 1982 | 4,5 | Science-Fiction/Thriller | Gesehen | Ich habe nach der Verwandtschaft zu Blade Runner 2049 gesucht und dann doch meinen eigenen Lieblingssachen hier nachgehangen: den nassen Straßen, der Musik und dieser müden Stadt. Die Ermittlung packte mich weniger, aber die Atmosphäre blieb noch lange bei mir. | Ja |
+| *The Dark Knight* | 2008 | 4,0 | Action/Krimi/Drama | Gesehen | Heath Ledger zieht meine Aufmerksamkeit jedes Mal sofort auf sich. Gotham sieht nachts großartig aus, und die Spannung trägt weit; an manchen Stellen erklärt mir der Film seine Ernsthaftigkeit etwas zu deutlich. Die Laufzeit habe ich trotzdem bemerkt. | Ja |
+| *Dunkirk* | 2017 | 4,0 | Kriegsfilm/Drama/Thriller | Gesehen | Der Ton hat mich nervös gemacht, bevor ich überhaupt wusste, worauf ich achten sollte. Durch die wechselnden Zeitstränge habe ich mich gut orientiert, aber die Figuren blieben mir eher fern. Anspannung war reichlich da; Nähe weniger. | Vielleicht |
+| *Nope* | 2022 | 4,0 | Horror/Sci-Fi/Thriller | Gesehen | Nach diesem Film sah mir jedes Stück Himmel verdächtig aus. Ich mochte die weiten Bilder und wie lange sie mich warten ließen; nicht jede Idee landete für mich gleich sicher. Bei den Szenen auf der Ranch war ich aber sofort dabei. | Ja |
+| *Amour* | 2012 | 4,5 | Drama | Gesehen | Ich war danach still und ziemlich erschöpft, aber nicht, weil der Film mich überreden wollte, traurig zu sein. Die gewöhnlichen Handgriffe sagten mir mehr als große Ausbrüche. Noch einmal sehe ich ihn gern – nur vermutlich nicht zwischen Abendessen und Schlafengehen. | Vielleicht |
+| *Princess Mononoke* | 1997 | 4,5 | Animation/Fantasy/Abenteuer | Gesehen | Ich wollte mich in dieser gezeichneten Welt umsehen und merkte schnell, dass sie mich nicht gemütlich einlädt. Fast niemand bekommt einfach recht, und genau das mochte ich. Die Figuren bleiben mir näher, als die großen Bilder zuerst vermuten lassen. | Ja |
+| *WALL-E* | 2008 | 4,5 | Animation/Sci-Fi/Abenteuer | Gesehen | WALL-E hatte mich mit ein paar Blicken für sich, bevor der Film richtig angefangen hatte. Die ersten stillen Minuten sind wärmer als manche Dialogszene anderswo. Später wird die Botschaft etwas laut ausgesprochen, aber ich war da schon auf seiner Seite. | Ja |
+| *Ratatouille* | 2007 | 4,0 | Animation/Komödie/Familienfilm | Gesehen | Ich bekomme beim Zuschauen zuverlässig Hunger; das ist vielleicht keine vollständige Kritik, aber ein wiederkehrender Befund. Die Küche ist herrlich wuselig, und die Pointe über Geschmack bleibt angenehm unaufgeregt. Danach koche ich trotzdem nichts Anspruchsvolles. | Ja |
+| *Inside Out* | 2015 | 4,0 | Animation/Komödie/Familienfilm | Gesehen | Die Idee ist so ordentlich sortiert, dass sie mir zwischendurch fast zu ordentlich für echte Gefühle vorkam. Dann kam ein stiller Moment, der mich mehr erwischt hat als die ganzen bunten Erklärungen. Ich mag, wenn ein Film mich so erwischt, ohne viel Aufhebens. | Vielleicht |
+| *The Iron Giant* | 1999 | 4,5 | Animation/Sci-Fi/Familienfilm | Gesehen | Ich dachte, ich schaue einen älteren Animationsfilm, und saß plötzlich mit feuchten Augen da. Die schlichte Zeichnung macht die Figuren überhaupt nicht kleiner. Nur der letzte Abschnitt ging mir etwas schnell, als hätte jemand den Filmabend plötzlich beendet. | Ja |
+| *The Pianist* | 2002 | 4,0 | Drama/Kriegsfilm/Biografie | Gesehen | Die zurückhaltenden Szenen haben mich stärker getroffen als jeder Moment, der sichtbar groß sein wollte. Ich bewundere, wie konzentriert der Film bleibt, und musste bei manchen Strecken trotzdem Abstand nehmen. Das war kein leichter Abend, aber ein eindringlicher. | Vielleicht |
+| *Drive My Car* | 2021 | 4,5 | Drama | Gesehen | Ich brauchte einen Moment, um mich auf das Tempo einzulassen. Dann wurden die langen Fahrten zu den Stellen, an denen ich am liebsten zugehört habe; nur gegen Ende merkte ich, dass meine Geduld zwischendurch doch kurz spazieren gegangen war. | Ja |
+| *Shoplifters* | 2018 | 4,5 | Drama/Krimi | Gesehen | Ich mochte diese Familie, bevor ich genau wusste, ob ich das sollte. Der Film lässt mich Nähe und Verantwortung gleichzeitig spüren und weigert sich, mir die einfache moralische Sortierung abzunehmen. Das fand ich ehrlicher als eine bequeme Antwort. | Ja |
+| *After the Storm* | 2016 | 4,0 | Drama | Gesehen | Ich kenne diese Art Ausrede, bei der man selbst fast glaubt, sie wäre ein Plan. Die kleinen Szenen zwischen Vater und Familie waren für mich am stärksten; am Schluss hätte ich gern noch einen Moment länger mit ihnen verbracht. | Vielleicht |
+| *Burning* | 2018 | 4,0 | Drama/Mystery/Thriller | Gesehen | Nach dem Abspann habe ich gemerkt, dass ich mir meine eigene Erklärung schon zurechtgelegt hatte. Die langen Pausen haben mich dabei immer wieder misstrauisch gemacht. Ein paar Strecken zogen sich, aber die Ungewissheit ließ mich nicht einfach weitergehen. | Vielleicht |
+| *Roma* | 2018 | 4,0 | Drama | Gesehen | Ich blieb an kleinen Dingen hängen: einer Bewegung im Hintergrund, einem Geräusch, jemandem, der gerade weiterarbeitet. Das Schwarzweiß ist wunderschön, aber die stillen Momente haben mir mehr bedeutet. Bei manchen langen Passagen war ich trotzdem eher Zuschauer als nah dran. | Vielleicht |
+| *The Favourite* | 2018 | 4,0 | Drama/Komödie/Historisch | Gesehen | Ich wollte an diesem Hof niemandem einen Gefallen tun und hatte genau deshalb so viel Spaß. Die drei Darstellerinnen spielen das Machtgeschiebe mit herrlich geraden Gesichtern; beim Weitwinkel musste ich einmal lachen, bevor überhaupt jemand etwas gesagt hatte. | Ja |
+| *Memento* | 2000 | 4,5 | Thriller/Mystery | Gesehen | Ich habe dem Film beim Sortieren der Hinweise vertraut und meinen eigenen Notizen weniger. Die rückwärts erzählte Form macht das Mitdenken zum Vergnügen, bis ich kurz nicht mehr wusste, was ich gerade schon wissen sollte. Dann ging es wieder von vorn los. | Ja |
+| *Nightcrawler* | 2014 | 3,5 | Thriller/Krimi | Gesehen | Ich wollte von dieser Hauptfigur wegsehen und habe gleichzeitig jede Szene beobachtet. Seine höfliche Stimme macht die Grenzüberschreitungen noch unangenehmer. Die Nebenfiguren waren mir etwas zu dünn, aber diese widersprüchliche Faszination blieb hängen. | Vielleicht |
+| *Oldboy* | 2003 | 4,0 | Thriller/Mystery/Action | Gesehen | Die Kamera in den langen Korridoren hat mich regelrecht mitgezogen. Ich mochte, wie präzise der Film seine Spannung aufbaut, auch wenn mir seine Härte stellenweise zu viel wurde. Danach brauchte ich erst mal etwas deutlich Harmloseres. | Vielleicht |
+| *City of God* | 2002 | 4,5 | Krimi/Drama | Gesehen | Der Film ist so schnell, dass ich kurz dachte, ich müsste mich besser festhalten. Trotzdem habe ich nie den Faden verloren. Seine Energie hat mich mitgerissen und die beiläufige Gewalt gleichzeitig abgestoßen – beides blieb bis nach dem Abspann da. | Ja |
 
 ## 10. Watchlist
 
@@ -215,6 +245,95 @@ Phoenix ist beeindruckend, und manche Einstellungen haben eine unangenehme Präs
 
 Ein Film über Spielzeug, das Angst hat, ersetzt zu werden. Also im Grunde mein Verhältnis zu jeder neuen App-Version. Funktioniert immer noch. Unverschämt gut gebaut.
 
+
+### Verbindliche Tonalität für ausführliche Filmkritiken
+
+- Persönliche, Letterboxd-inspirierte Filmtagebuch-Stimme in natürlicher Ich-Perspektive.
+- Gelegentlich trockener Humor und Selbstironie; unterschiedliche Textlängen und Satzrhythmen.
+- Konkrete Beobachtungen und ehrliche persönliche Reaktionen statt abstrakter Filmanalyse.
+- Keine künstlich poetischen Schlusssätze, standardisierten Lob-und-Kritik-Strukturen, Werbesprache oder typischen KI-Formulierungen.
+
+### Ausführliche Filmkritiken
+
+### Arrival (2016) — 5,0
+
+**Tonalität:** BEGEISTERT · ARRIVAL
+
+**Zitat:** „Danach war ich still. Fünf Sterne, ohne großes Rechnen.“
+
+**Ausführliche Kritik:**
+
+Ich dachte erst, ich würde vor allem wegen der Sprache und der fremden Schiffe dabeibleiben. Tatsächlich hat mich beschäftigt, wie viel von unserem Leben wir nur im Rückblick verstehen und ob das Wissen um ein Ende alles entwertet. Der Film stellt die Frage nicht wie eine Hausaufgabe hin; er lässt sie in den Alltag der Figuren sickern. Amy Adams schaut manchmal so, als hätte sie gerade etwas begriffen, das sie noch nicht aussprechen kann. Genau da war ich verloren. Die Wendung wirkte für mich nicht wie ein Trick, sondern machte frühere Momente plötzlich persönlicher. Ich war nach dem Abspann still und habe auf dem Heimweg versucht, nicht sofort eine clevere Erklärung dafür zu finden. Hat nicht geklappt. Fünf Sterne trotzdem.
+
+### The Grand Budapest Hotel (2014) — 4,5
+
+**Tonalität:** SEHR POSITIV · THE GRAND BUDAPEST HOTEL
+
+**Zitat:** „Hier trägt die Trauer rosa Mäntel und spricht sehr schnell.“
+
+**Ausführliche Kritik:**
+
+Ich könnte wahrscheinlich noch eine Stunde zusehen, wie jemand in diesem Hotel eine Tür öffnet, einen Schlüssel überreicht und dabei exakt im Bild steht. Die Farben und die winzigen Abläufe machen mich albern glücklich. Dann rutscht zwischen all dem guten Timing plötzlich eine Erinnerung an eine Welt, die nicht mehr da ist, und ich merke, dass der Film mir gerade doch etwas bedeutet. Ralph Fiennes spielt die Förmlichkeit mit so viel Schwung, dass ich ihm sogar beim Korrigieren seiner eigenen Manieren gern zuhöre. Klar, Wes Andersons Ordnung kann auf Dauer wie ein sehr hübsches Puppenhaus wirken. Hier hat das Puppenhaus aber Kratzer, Staub und erstaunlich viel Herz. Ich wollte danach direkt wieder hineingehen.
+
+### Joker (2019) — 2,5
+
+**Tonalität:** KRITISCH · JOKER
+
+**Zitat:** „Ich sehe die Leistung. Ich komme nur nicht so nah heran, wie der Film möchte.“
+
+**Ausführliche Kritik:**
+
+Joaquin Phoenix macht hier etwas, das ich kaum aus dem Blick bekomme. Seine Bewegungen wirken, als müsste er jedes Mal neu verhandeln, wie viel Platz sein Körper überhaupt einnehmen darf. Das ist stark gespielt und die Bilder haben eine unangenehme Präsenz. Trotzdem hat mich der Film mit seiner angeblichen Gesellschaftsanalyse nicht überzeugt. Oft sagt er mir sehr deutlich, dass etwas wichtig und düster ist, statt mich selbst darauf kommen zu lassen. Vielleicht wollte ich auch mehr Widerspruch zwischen den Ideen und weniger Nachdruck. Ich verstehe völlig, warum die Performance Leute mitnimmt; sie trägt für mich tatsächlich fast alles. Nur war ich am Ende beeindruckt und gleichzeitig erstaunlich unberührt. Keine schlechte Leistung, bloß keine Nähe.
+
+### The Hunt (2012) — 4,5
+
+**Tonalität:** ANGESPANNT · THE HUNT
+
+**Zitat:** „Ich wollte, dass jemand es aufklärt. Der Film wusste es besser.“
+
+**Ausführliche Kritik:**
+
+Ich hatte die ganze Zeit das Gefühl, gleich müsste doch irgendein Erwachsener in diesem Raum kurz nachfragen, bevor alle ihr Urteil festnageln. Genau dieses Warten hat mich fertiggemacht. Mads Mikkelsen spielt nicht auf große Ausbrüche hin; ich habe ihm schon an der Art angesehen, wie er versucht, normal weiterzumachen, dass nichts mehr normal ist. Gleichzeitig lässt der Film mich nicht bequem auf einer Seite sitzen. Ich wollte ihm glauben, und trotzdem merkte ich, wie schnell eine Gruppe aus Angst und Gerücht eine Gewissheit baut. Das ist unangenehm, weil ich nicht sicher bin, ob ich selbst immer klüger reagieren würde. Nach dem Abspann war ich wütend und wollte sofort darüber reden. Eine einfache Antwort hätte mir wahrscheinlich nur kurz geholfen.
+
+### La La Land (2016) — 4,0
+
+**Tonalität:** MITGERISSEN · LA LA LAND
+
+**Zitat:** „Ryan Gosling macht Dinge mit seinem Gesicht. Ich bin dabei.“
+
+**Ausführliche Kritik:**
+
+Beim ersten großen Tanz war ich schon so gut gelaunt, dass ich dem Film vermutlich noch ein paar mittelmäßige Dialoge verziehen hätte. Die Farben sehen aus, als hätte jemand beschlossen, graue Tage seien ein persönlicher Affront. Gosling und Emma Stone haben diese leicht genervte Vertrautheit, bei der ich gern noch zehn Minuten länger zugesehen hätte. Manche Songs bleiben sofort hängen, manche Szenen fühlen sich dagegen ein bisschen zu sauber auf ihren Effekt gebaut an. Ich habe trotzdem mitgewippt, was in meinem Wohnzimmer zum Glück niemand dokumentiert hat. Am meisten mochte ich, dass der Film nicht so tut, als würde Begeisterung alle praktischen Probleme lösen. Vier Sterne und ein leichter Ohrwurm, den ich nicht bestellt hatte.
+
+### 2001: A Space Odyssey (1968) — 4,0
+
+**Tonalität:** FASZINIERT, NICHT IMMER GEDULDIG · 2001
+
+**Zitat:** „Ich habe auf die Uhr geschaut. Dann wieder auf das Bild.“
+
+**Ausführliche Kritik:**
+
+Ich will bei diesem Film nicht so tun, als wäre ich zwei Stunden lang in ehrfürchtiger Starre gewesen. Es gab Momente, in denen ich mich fragte, ob die Stille noch etwas vorbereitet oder einfach sehr lange Stille ist. Und dann kam ein Bild, das mich wieder komplett eingesammelt hat. Die Musik, die Bewegungen und diese merkwürdige Ruhe fühlen sich auch heute noch eigen an, nicht wie ein Museumsstück, das man aus Pflicht bewundert. Ich mag, dass der Film mir nicht jede Tür aufmacht. Manchmal hätte ich trotzdem gern einen kleinen Zettel mit „hier lohnt sich Geduld“ bekommen. Der Klassikerstatus hat mich nicht automatisch überzeugt, aber die Bilder haben es an mehreren Stellen geschafft. Ich bin neugierig auf die nächste Sichtung.
+
+### The Banshees of Inisherin (2022) — 4,0
+
+**Tonalität:** TROCKEN KOMISCH, DANN NICHT MEHR · BANSHEES
+
+**Zitat:** „Zwei Männer, ein Streit und erschreckend wenig Lernkurve.“
+
+**Ausführliche Kritik:**
+
+Ich habe öfter gelacht, als ich nach der ersten halben Stunde erwartet hatte. Die Gespräche sind so trocken, dass man kurz vergisst, wie traurig es ist, wenn Menschen lieber ihre Sturheit pflegen als miteinander zu reden. Colin Farrells ratloses Gesicht hätte für mich allein schon eine kleine Nebenhandlung getragen. Die Insel ist wunderschön, aber ich würde dort nach diesem Film niemandem spontan ein Bier anbieten, ohne vorher die Lage zu prüfen. Je länger der Streit dauert, desto weniger lustig wird er, und genau dieser Wechsel hat mich erwischt. Ich war gleichzeitig genervt von den Männern und neugierig, wie weit sie das noch treiben. Als leichte Komödie würde ich ihn niemandem verkaufen. Als sehr komischen, ziemlich deprimierenden Film schon.
+
+### WALL-E (2008) — 4,5
+
+**Tonalität:** WARMHERZIG · WALL-E
+
+**Zitat:** „Ein kleiner Roboter, erstaunlich viel Gefühl, null unnötige Rede.“
+
+**Ausführliche Kritik:**
+
+Ich war nach wenigen Minuten auf der Seite dieses kleinen Blechkastens und habe keine besonders erwachsene Erklärung dafür. Wie er Dinge aufhebt, sortiert und mit einer Pflanze umgeht, hat mich mehr erwischt als mancher sorgfältig geschriebene Monolog. Der Film vertraut am Anfang darauf, dass Bilder und Geräusche reichen. Das tut ihm gut. Später wird die Botschaft über Bequemlichkeit und Konsum etwas deutlich mit dem Marker unterstrichen, aber ich war da längst investiert. Außerdem ist WALL-E lustig, ohne ständig auf eine Pointe zu zeigen. Ich habe bei einem Animationsfilm über Müll und einen Roboter mitgefiebert; das klingt banal, war aber ein ziemlich schöner Abend. Kein Kitsch für mich, eher ein sehr freundlicher Schubs.
 ## 12. Sehgewohnheiten
 
 Cody sieht gewöhnlich zwei bis vier Filme pro Woche, abhängig von Arbeit und Kinoprogramm. Ein bis zwei Abende sind allein, gelegentlich schaut er mit Freunden oder seiner Partnerin. Er geht etwa zwei- bis dreimal im Monat ins Kino, häufiger bei Programmkinos, Retrospektiven oder Filmen, deren Bild und Ton vom großen Raum profitieren.

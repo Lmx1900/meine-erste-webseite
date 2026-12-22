@@ -23,7 +23,7 @@ function readFilmSection(source, declaration, endDeclaration) {
 
 function extractFilms(source) {
     const sections = [
-        readFilmSection(source, "const films = [", "const posterIllustrations"),
+        readFilmSection(source, "const films = [", "const watchlist = ["),
         readFilmSection(source, "const watchlist = [", "const requiredElements")
     ];
     const byId = new Map();
@@ -240,7 +240,21 @@ async function loadApiKey() {
 async function main() {
     const apiKey = await loadApiKey();
     const source = await fs.readFile(sourcePath, "utf8");
-    const films = extractFilms(source);
+    const allFilms = extractFilms(source);
+    const appendMissing = process.argv.includes("--append-missing");
+    let existing = [];
+    if (appendMissing) {
+        try {
+            existing = JSON.parse(await fs.readFile(path.join(outputDirectory, "tmdb-posters.json"), "utf8"));
+        } catch (error) {
+            if (error.code !== "ENOENT") throw new Error("Die bestehende Posterzuordnung konnte nicht gelesen werden.");
+        }
+        if (!Array.isArray(existing)) throw new Error("Die bestehende Posterzuordnung hat ein ungültiges Format.");
+    }
+    const existingById = new Map(existing.filter((entry) => entry?.id).map((entry) => [entry.id, entry]));
+    const films = appendMissing
+        ? allFilms.filter((film) => !existingById.has(film.id) || existingById.get(film.id).status === "fallback: API error")
+        : allFilms;
     const results = [];
     for (const film of films) {
         try {
@@ -278,8 +292,12 @@ async function main() {
         }
     }
 
+    const resultsById = new Map(results.map((entry) => [entry.id, entry]));
+    const output = appendMissing
+        ? [...existing.map((entry) => resultsById.get(entry.id) || entry), ...results.filter((entry) => !existingById.has(entry.id))]
+        : results;
     await fs.mkdir(outputDirectory, { recursive: true });
-    await fs.writeFile(path.join(outputDirectory, "tmdb-posters.json"), `${JSON.stringify(results, null, 2)}\n`, "utf8");
+    await fs.writeFile(path.join(outputDirectory, "tmdb-posters.json"), `${JSON.stringify(output, null, 2)}\n`, "utf8");
     const counts = { selected: 0, en: 0, neutral: 0, other: 0, fallback: 0, autoResolved: 0, reviewRecommended: 0 };
     results.forEach((entry) => {
         if (entry.status === "selected") {
