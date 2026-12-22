@@ -128,7 +128,7 @@ Er trennt handwerkliches Können von persönlicher Wirkung, ohne so zu tun, als 
 
 ## 9. Persönliches Filmarchiv
 
-Die folgenden 30 Einträge ergänzen die acht kanonischen Filme. Alle sind gesehen; Jahreszahlen beziehen sich auf die ursprüngliche Veröffentlichung.
+Die folgenden 40 Einträge ergänzen die acht kanonischen Filme. Alle sind gesehen; Jahreszahlen beziehen sich auf die ursprüngliche Veröffentlichung.
 
 | Filmtitel | Jahr | Wertung | Genre | Status | Persönliche Einschätzung | Wiederanschauen |
 |---|---:|---:|---|---|---|---|
@@ -162,6 +162,16 @@ Die folgenden 30 Einträge ergänzen die acht kanonischen Filme. Alle sind geseh
 | *The Social Network* | 2010 | 4,0 | Drama/Biografie | Gesehen | Dialoge wie Fechtbewegungen, ohne Figuren sympathisch finden zu müssen. | Ja |
 | *Mad Max: Fury Road* | 2015 | 4,5 | Action/Abenteuer | Gesehen | Selten so lesbare Action: jeder Blick und Schnitt hat Richtung. | Ja |
 | *The Tree of Life* | 2011 | 3,0 | Drama/Experimentalfilm | Gesehen | Einzelbilder bleiben, doch emotionale Verbindung reißt zu oft ab. | Vielleicht |
+| *Drive My Car* | 2021 | 4,5 | Drama | Gesehen | Die langen Fahrten lassen Gesprächen Platz; die ruhige Form zog mich hinein, brauchte aber Geduld. | Ja |
+| *Shoplifters* | 2018 | 4,5 | Drama/Krimi | Gesehen | Alltagsgesten machten mir die Figuren nah, ohne die Fragen nach Verantwortung bequem aufzulösen. | Ja |
+| *After the Storm* | 2016 | 4,0 | Drama | Gesehen | Die beiläufigen Ausreden des Vaters waren komisch und traurig; der Schluss hätte für mich etwas klarer ausklingen dürfen. | Vielleicht |
+| *Burning* | 2018 | 4,0 | Drama/Mystery/Thriller | Gesehen | Pausen und Blicke ließen mich an meinen eigenen Vermutungen zweifeln; die gedehnte Mitte forderte Geduld. | Vielleicht |
+| *Roma* | 2018 | 4,0 | Drama | Gesehen | Schwarzweiß und tiefe Räume lenkten mich auf kleine Alltagsdetails; manche langen Passagen hielten mich auf Abstand. | Vielleicht |
+| *The Favourite* | 2018 | 4,0 | Drama/Komödie/Historisch | Gesehen | Weitwinkelbilder machten den Hof zugleich komisch und beklemmend; der zynische Ton wurde mir stellenweise gleichförmig. | Ja |
+| *Memento* | 2000 | 4,5 | Thriller/Mystery | Gesehen | Die rückwärts erzählte Form ließ mich meine Schlüsse prüfen; die Figuren blieben mir dabei nicht immer nah. | Ja |
+| *Nightcrawler* | 2014 | 3,5 | Thriller/Krimi | Gesehen | Gyllenhaals kontrollierte Höflichkeit machte jede Grenzüberschreitung unangenehm; Nebenfiguren wirkten mir zu oft funktional. | Vielleicht |
+| *Oldboy* | 2003 | 4,0 | Thriller/Mystery/Action | Gesehen | Die langen Korridorbilder hatten körperliche Wucht; die Härte gegen Ende war mir stellenweise zu viel. | Vielleicht |
+| *City of God* | 2002 | 4,5 | Krimi/Drama | Gesehen | Der Schnitt hielt die vielen Stimmen klar und lebendig; die Energie riss mich mit und die beiläufige Gewalt stieß mich ab. | Ja |
 
 ## 10. Watchlist
 
