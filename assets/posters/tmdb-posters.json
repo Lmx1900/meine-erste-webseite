@@ -9,8 +9,23 @@
     "image_url": "https://image.tmdb.org/t/p/w500/x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg",
     "status": "selected",
     "confidence": "review-recommended",
-    "candidate_count": 5,
-    "reason": "Matched title/year (score 201.6); language priority, then quality score 81.1."
+    "candidate_count": 22,
+    "reason": "Detailed check: Arrival (2016-11-10), original title “Arrival”; original language en; genre overlap; close same-title/year competitor remains.",
+    "match_details": {
+      "english_title": "Arrival",
+      "original_title": "Arrival",
+      "release_date": "2016-11-10",
+      "original_language": "en",
+      "genres": [
+        "Drama",
+        "Science Fiction",
+        "Mystery"
+      ],
+      "overview_excerpt": "Taking place after alien crafts land around the world, an expert linguist is recruited by the military to determine whether they come in peace or are a threat.",
+      "popularity": 28.5339,
+      "vote_count": 20428,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "blade-runner-2049",
@@ -152,8 +167,22 @@
     "image_url": "https://image.tmdb.org/t/p/w500/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg",
     "status": "selected",
     "confidence": "review-recommended",
-    "candidate_count": 1,
-    "reason": "Matched title/year (score 136.2); language priority, then quality score 77.9."
+    "candidate_count": 20,
+    "reason": "Detailed check: Ex Machina (2015-01-21), original title “Ex Machina”; original language en; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "Ex Machina",
+      "original_title": "Ex Machina",
+      "release_date": "2015-01-21",
+      "original_language": "en",
+      "genres": [
+        "Drama",
+        "Science Fiction"
+      ],
+      "overview_excerpt": "Caleb, a coder at the world's largest internet company, wins a competition to spend a week at a private mountain retreat belonging to Nathan, the reclusive CEO of the company. But when Caleb arrives at the remote location he finds that he w",
+      "popularity": 11.7087,
+      "vote_count": 14964,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "the-prestige",
@@ -216,9 +245,22 @@
     "language": "en",
     "image_url": "https://image.tmdb.org/t/p/w500/xQadpnoLokxzN3hRpCPbBGpxsiz.jpg",
     "status": "selected",
-    "confidence": "review-recommended",
-    "candidate_count": 2,
-    "reason": "Matched title/year (score 100.9); language priority, then quality score 80.7."
+    "confidence": "high",
+    "candidate_count": 38,
+    "reason": "Detailed check: A Separation (2011-02-15), original title “جدایی نادر از سیمین”; original language fa; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "A Separation",
+      "original_title": "جدایی نادر از سیمین",
+      "release_date": "2011-02-15",
+      "original_language": "fa",
+      "genres": [
+        "Drama"
+      ],
+      "overview_excerpt": "A married couple are faced with a difficult decision – to improve the life of their child by moving to another country or to stay in Iran and look after a deteriorating parent who has Alzheimer's disease.",
+      "popularity": 4.9302,
+      "vote_count": 2105,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "manchester-by-the-sea",
@@ -281,9 +323,24 @@
     "language": "en",
     "image_url": "https://image.tmdb.org/t/p/w500/ic4s9k48semzBCUrbglyCmnGaHJ.jpg",
     "status": "selected",
-    "confidence": "review-recommended",
-    "candidate_count": 1,
-    "reason": "Matched title/year (score 101.2); language priority, then quality score 81.8."
+    "confidence": "high",
+    "candidate_count": 6,
+    "reason": "Detailed check: The Handmaiden (2016-06-01), original title “아가씨”; original language ko; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "The Handmaiden",
+      "original_title": "아가씨",
+      "release_date": "2016-06-01",
+      "original_language": "ko",
+      "genres": [
+        "Thriller",
+        "Drama",
+        "Romance"
+      ],
+      "overview_excerpt": "In 1930s Korea, during the Japanese occupation, Sook-hee is hired as a handmaiden to a Japanese heiress, Hideko, who lives a secluded life on a large countryside estate with her domineering Uncle Kouzuki. But the young maid has a secret.",
+      "popularity": 19.0555,
+      "vote_count": 4671,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "decision-to-leave",
@@ -294,9 +351,24 @@
     "language": "en",
     "image_url": "https://image.tmdb.org/t/p/w500/TDaXKGBqJUSbCQ9XjkrJs8GYuU.jpg",
     "status": "selected",
-    "confidence": "review-recommended",
+    "confidence": "high",
     "candidate_count": 1,
-    "reason": "Matched title/year (score 100.9); language priority, then quality score 81.0."
+    "reason": "Detailed check: Decision to Leave (2022-06-29), original title “헤어질 결심”; original language ko; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "Decision to Leave",
+      "original_title": "헤어질 결심",
+      "release_date": "2022-06-29",
+      "original_language": "ko",
+      "genres": [
+        "Thriller",
+        "Mystery",
+        "Romance"
+      ],
+      "overview_excerpt": "From a mountain peak in South Korea, a man plummets to his death. Did he jump, or was he pushed? When detective Hae-joon arrives on the scene, he begins to suspect the dead man’s wife Seo-rae. But as he digs deeper into the investigation, h",
+      "popularity": 8.9227,
+      "vote_count": 1717,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "get-out",
@@ -313,16 +385,31 @@
   },
   {
     "id": "the-witch",
-    "tmdb_id": 334088,
+    "tmdb_id": 310131,
     "title": "The Witch",
     "year": 2015,
-    "poster_path": "/9Gja4TpJkL1rds1Jzczf6Jl2sVF.jpg",
+    "poster_path": "/o384OC1tCV8nCnozkM6y4MiSqsw.jpg",
     "language": "en",
-    "image_url": "https://image.tmdb.org/t/p/w500/9Gja4TpJkL1rds1Jzczf6Jl2sVF.jpg",
+    "image_url": "https://image.tmdb.org/t/p/w500/o384OC1tCV8nCnozkM6y4MiSqsw.jpg",
     "status": "selected",
     "confidence": "review-recommended",
-    "candidate_count": 20,
-    "reason": "Matched title/year (score 170.4); language priority, then quality score 50.0."
+    "candidate_count": 54,
+    "reason": "Detailed check: The Witch (2016-02-19), original title “The Witch”; original language en; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "The Witch",
+      "original_title": "The Witch",
+      "release_date": "2016-02-19",
+      "original_language": "en",
+      "genres": [
+        "Horror",
+        "Fantasy",
+        "Mystery"
+      ],
+      "overview_excerpt": "In 1630, a farmer relocates his family to a remote plot of land on the edge of a forest where strange, unsettling things happen. With suspicion and paranoia mounting, each family member's faith, loyalty and love are tested in shocking ways.",
+      "popularity": 11.28,
+      "vote_count": 8141,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "the-nice-guys",
@@ -372,9 +459,25 @@
     "language": "en",
     "image_url": "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
     "status": "selected",
-    "confidence": "review-recommended",
-    "candidate_count": 2,
-    "reason": "Matched title/year (score 101.9); language priority, then quality score 82.4."
+    "confidence": "high",
+    "candidate_count": 7,
+    "reason": "Detailed check: Spirited Away (2001-07-20), original title “千と千尋の神隠し”; original language ja; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "Spirited Away",
+      "original_title": "千と千尋の神隠し",
+      "release_date": "2001-07-20",
+      "original_language": "ja",
+      "genres": [
+        "Animation",
+        "Family",
+        "Fantasy",
+        "Adventure"
+      ],
+      "overview_excerpt": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family.",
+      "popularity": 46.9182,
+      "vote_count": 19455,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "spider-man-into-the-spider-verse",
@@ -411,9 +514,23 @@
     "language": "en",
     "image_url": "https://image.tmdb.org/t/p/w500/2LquGwEhbg3soxSCs9VNyh5VJd9.jpg",
     "status": "selected",
-    "confidence": "review-recommended",
-    "candidate_count": 1,
-    "reason": "Matched title/year (score 101.1); language priority, then quality score 86.8."
+    "confidence": "high",
+    "candidate_count": 2,
+    "reason": "Detailed check: Portrait of a Lady on Fire (2019-09-06), original title “Portrait de la jeune fille en feu”; original language fr; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "Portrait of a Lady on Fire",
+      "original_title": "Portrait de la jeune fille en feu",
+      "release_date": "2019-09-06",
+      "original_language": "fr",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "overview_excerpt": "On an isolated island in Brittany at the end of the eighteenth century, a female painter is obliged to paint a wedding portrait of a young woman.",
+      "popularity": 12.4661,
+      "vote_count": 3163,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "before-sunrise",
@@ -502,9 +619,22 @@
     "language": "en",
     "image_url": "https://image.tmdb.org/t/p/w500/mR8dSQZI8X6Z1NClJhFrtJp636z.jpg",
     "status": "selected",
-    "confidence": "review-recommended",
-    "candidate_count": 12,
-    "reason": "Matched title/year (score 170.8); language priority, then quality score 88.5."
+    "confidence": "high",
+    "candidate_count": 30,
+    "reason": "Detailed check: Yi Yi (2000-09-20), original title “一一”; original language zh; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "Yi Yi",
+      "original_title": "一一",
+      "release_date": "2000-09-20",
+      "original_language": "zh",
+      "genres": [
+        "Drama"
+      ],
+      "overview_excerpt": "Each member of a family in Taipei asks hard questions about life's meaning as they live through everyday quandaries. NJ is morose: his brother owes him money, his mother is in a coma, his wife suffers a spiritual crisis when she finds her l",
+      "popularity": 6.3071,
+      "vote_count": 750,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "the-zone-of-interest",
@@ -529,8 +659,21 @@
     "image_url": "https://image.tmdb.org/t/p/w500/evKz85EKouVbIr51zy5fOtpNRPg.jpg",
     "status": "selected",
     "confidence": "review-recommended",
-    "candidate_count": 2,
-    "reason": "Matched title/year (score 201.0); language priority, then quality score 80.6."
+    "candidate_count": 4,
+    "reason": "Detailed check: Aftersun (2022-10-21), original title “Aftersun”; original language en; genre overlap; close same-title/year competitor remains.",
+    "match_details": {
+      "english_title": "Aftersun",
+      "original_title": "Aftersun",
+      "release_date": "2022-10-21",
+      "original_language": "en",
+      "genres": [
+        "Drama"
+      ],
+      "overview_excerpt": "Sophie reflects on the shared joy and private melancholy of a holiday she took with her father twenty years earlier. Memories fill the gaps between camcorder footages as she tries to reconcile the father she knew with the troubled man she d",
+      "popularity": 9.6055,
+      "vote_count": 2108,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "perfect-days",
@@ -554,9 +697,24 @@
     "language": "en",
     "image_url": "https://image.tmdb.org/t/p/w500/kQs6keheMwCxJxrzV83VUwFtHkB.jpg",
     "status": "selected",
-    "confidence": "review-recommended",
+    "confidence": "high",
     "candidate_count": 1,
-    "reason": "Matched title/year (score 101.1); language priority, then quality score 80.8."
+    "reason": "Detailed check: Anatomy of a Fall (2023-08-23), original title “Anatomie d'une chute”; original language fr; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "Anatomy of a Fall",
+      "original_title": "Anatomie d'une chute",
+      "release_date": "2023-08-23",
+      "original_language": "fr",
+      "genres": [
+        "Thriller",
+        "Mystery",
+        "Crime"
+      ],
+      "overview_excerpt": "A woman is suspected of her husband's murder, and their blind son faces a moral dilemma as the sole witness.",
+      "popularity": 13.2592,
+      "vote_count": 3680,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "the-battle-of-algiers",
@@ -567,9 +725,24 @@
     "language": "en",
     "image_url": "https://image.tmdb.org/t/p/w500/8iRjHh5ZY4ZiXXNyHKnpJxqT8UH.jpg",
     "status": "selected",
-    "confidence": "review-recommended",
-    "candidate_count": 1,
-    "reason": "Matched title/year (score 100.7); language priority, then quality score 63.7."
+    "confidence": "high",
+    "candidate_count": 5,
+    "reason": "Detailed check: The Battle of Algiers (1966-09-08), original title “La battaglia di Algeri”; original language it; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "The Battle of Algiers",
+      "original_title": "La battaglia di Algeri",
+      "release_date": "1966-09-08",
+      "original_language": "it",
+      "genres": [
+        "Drama",
+        "War",
+        "History"
+      ],
+      "overview_excerpt": "Former petty criminal Ali la Pointe becomes a commander of the Algerian Front de Liberation Nationale, directing a guerilla insurgency against the colonial French occupation. Paratrooper commander Colonel Phillippe Mathieu, a veteran of Wor",
+      "popularity": 3.0416,
+      "vote_count": 972,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "the-wailing",
@@ -580,9 +753,23 @@
     "language": "en",
     "image_url": "https://image.tmdb.org/t/p/w500/lWE9ih9qgjx8HatYboP7fG0nri.jpg",
     "status": "selected",
-    "confidence": "review-recommended",
-    "candidate_count": 3,
-    "reason": "Matched title/year (score 170.9); language priority, then quality score 81.8."
+    "confidence": "high",
+    "candidate_count": 16,
+    "reason": "Detailed check: The Wailing (2016-05-12), original title “곡성”; original language ko; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "The Wailing",
+      "original_title": "곡성",
+      "release_date": "2016-05-12",
+      "original_language": "ko",
+      "genres": [
+        "Horror",
+        "Mystery"
+      ],
+      "overview_excerpt": "A stranger arrives in a little village and soon after a mysterious sickness starts spreading. A policeman is drawn into the incident and is forced to solve the mystery in order to save his daughter.",
+      "popularity": 7.1096,
+      "vote_count": 2289,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "the-red-shoes",
@@ -658,9 +845,24 @@
     "language": "en",
     "image_url": "https://image.tmdb.org/t/p/w500/iZQs2vUeCzvS1KfZJ6uYNCGJBBV.jpg",
     "status": "selected",
-    "confidence": "review-recommended",
-    "candidate_count": 1,
-    "reason": "Matched title/year (score 100.8); language priority, then quality score 82.0."
+    "confidence": "high",
+    "candidate_count": 2,
+    "reason": "Detailed check: Wings of Desire (1987-09-23), original title “Der Himmel über Berlin”; original language de; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "Wings of Desire",
+      "original_title": "Der Himmel über Berlin",
+      "release_date": "1987-09-23",
+      "original_language": "de",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Romance"
+      ],
+      "overview_excerpt": "Two angels, Damiel and Cassiel, glide through the streets of Berlin, observing the bustling population, providing invisible rays of hope to the distressed but never interacting with them. When Damiel falls in love with lonely trapeze artist",
+      "popularity": 4.9671,
+      "vote_count": 1587,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "the-lives-of-others",
@@ -671,9 +873,23 @@
     "language": "en",
     "image_url": "https://image.tmdb.org/t/p/w500/cVUDMnskSc01rdbyH0tLATTJUdP.jpg",
     "status": "selected",
-    "confidence": "review-recommended",
-    "candidate_count": 1,
-    "reason": "Matched title/year (score 101.0); language priority, then quality score 87.6."
+    "confidence": "high",
+    "candidate_count": 4,
+    "reason": "Detailed check: The Lives of Others (2006-03-23), original title “Das Leben der Anderen”; original language de; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "The Lives of Others",
+      "original_title": "Das Leben der Anderen",
+      "release_date": "2006-03-23",
+      "original_language": "de",
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "overview_excerpt": "In 1984 East Berlin, dedicated Stasi officer Gerd Wiesler begins spying on a famous playwright and his actress-lover Christa-Maria. Wiesler becomes unexpectedly sympathetic to the couple, and faces conflicting loyalties when his superior ta",
+      "popularity": 10.0297,
+      "vote_count": 4433,
+      "project_title_matches_alternative": false
+    }
   },
   {
     "id": "the-worst-person-in-the-world",
@@ -684,8 +900,23 @@
     "language": "en",
     "image_url": "https://image.tmdb.org/t/p/w500/97nC70wc5KuD0XMwmRAoIrNKhM.jpg",
     "status": "selected",
-    "confidence": "review-recommended",
-    "candidate_count": 1,
-    "reason": "Matched title/year (score 100.9); language priority, then quality score 94.9."
+    "confidence": "high",
+    "candidate_count": 3,
+    "reason": "Detailed check: The Worst Person in the World (2021-10-13), original title “Verdens verste menneske”; original language no; genre overlap; no close same-title/year competitor.",
+    "match_details": {
+      "english_title": "The Worst Person in the World",
+      "original_title": "Verdens verste menneske",
+      "release_date": "2021-10-13",
+      "original_language": "no",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Comedy"
+      ],
+      "overview_excerpt": "The chronicles of four years in the life of Julie, a young woman who navigates the troubled waters of her love life and struggles to find her career path, leading her to take a realistic look at who she really is.",
+      "popularity": 6.1869,
+      "vote_count": 2096,
+      "project_title_matches_alternative": false
+    }
   }
 ]

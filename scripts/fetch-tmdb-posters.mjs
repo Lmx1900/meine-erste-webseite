@@ -28,8 +28,12 @@ function extractFilms(source) {
     ];
     const byId = new Map();
     for (const section of sections) {
-        for (const match of section.matchAll(/\{\s*id:\s*"([^"]+)"\s*,\s*title:\s*"((?:[^"\\]|\\.)*)"\s*,\s*year:\s*(\d{4})/g)) {
-            if (!byId.has(match[1])) byId.set(match[1], { id: match[1], title: match[2], year: Number(match[3]) });
+        for (const line of section.split(/\r?\n/)) {
+            const match = line.match(/\{\s*id:\s*"([^"]+)"\s*,\s*title:\s*"((?:[^"\\]|\\.)*)"\s*,\s*year:\s*(\d{4})/);
+            if (!match || byId.has(match[1])) continue;
+            const genresMatch = line.match(/genres:\s*\[([^\]]*)\]/);
+            const genres = genresMatch ? [...genresMatch[1].matchAll(/"([^"]+)"/g)].map((genre) => genre[1]) : [];
+            byId.set(match[1], { id: match[1], title: match[2], year: Number(match[3]), genres });
         }
     }
     return [...byId.values()];
@@ -59,6 +63,160 @@ function languageRank(language) {
     return language === "en" ? 0 : language === null ? 1 : 2;
 }
 
+function exactTitleMatch(film, item, alternatives = []) {
+    const wanted = normalizeTitle(film.title);
+    const direct = [item.title, item.original_title].filter(Boolean).some((title) => normalizeTitle(title) === wanted);
+    const alternative = alternatives.some((title) => normalizeTitle(title) === wanted);
+    const distanceOne = (left, right) => {
+        if (Math.abs(left.length - right.length) > 1) return false;
+        let edits = 0;
+        let a = 0;
+        let b = 0;
+        while (a < left.length && b < right.length) {
+            if (left[a] === right[b]) { a++; b++; continue; }
+            if (++edits > 1) return false;
+            if (left.length > right.length) a++;
+            else if (right.length > left.length) b++;
+            else { a++; b++; }
+        }
+        return edits + (a < left.length || b < right.length ? 1 : 0) <= 1;
+    };
+    const wantedTokens = wanted.split(" ").filter((token) => token.length >= 4);
+    const candidates = [item.title, item.original_title, ...alternatives].filter(Boolean).map(normalizeTitle);
+    const near = !direct && !alternative && wantedTokens.length > 0 && candidates.some((candidate) => {
+        const tokens = candidate.split(" ").filter((token) => !["the", "a", "an", "of", "on"].includes(token));
+        return tokens[0] !== wantedTokens[0] && distanceOne(wantedTokens[0], tokens[0] || "")
+            && wantedTokens.every((wantedToken) => tokens.some((token) => distanceOne(wantedToken, token)));
+    });
+    return { direct, alternative, near, exact: direct || alternative };
+}
+
+function detailedFilmScore(film, item, alternatives = []) {
+    const titles = exactTitleMatch(film, item, alternatives);
+    const year = Number(item.release_date?.slice(0, 4));
+    const yearScore = year === film.year ? 140 : Math.abs(year - film.year) === 1 ? 95 : -120;
+    const titleScore = titles.direct ? 145 : titles.alternative ? 135 : titles.near ? 125 : filmScore(film, item) < 70 ? 0 : 55;
+    const localGenres = new Set((film.genres || []).map(normalizeTitle));
+    const tmdbGenres = (item.genres || []).map((genre) => normalizeTitle(genre.name));
+    const genreOverlap = tmdbGenres.some((genre) => [...localGenres].some((local) => local.includes(genre) || genre.includes(local))) ? 35 : localGenres.size ? -60 : 0;
+    return { score: titleScore + yearScore + genreOverlap + Math.min(Number(item.popularity) || 0, 100) * 0.01 + Math.log1p(Number(item.vote_count) || 0) * 0.05, titles, year, genreOverlap };
+}
+
+async function getDetailsAndAlternatives(tmdbId, apiKey) {
+    const detailsUrl = new URL(`https://api.themoviedb.org/3/movie/${tmdbId}`);
+    detailsUrl.searchParams.set("language", "en-US");
+    const alternativesUrl = new URL(`https://api.themoviedb.org/3/movie/${tmdbId}/alternative_titles`);
+    const [details, alternatives] = await Promise.all([tmdbJson(detailsUrl, apiKey), tmdbJson(alternativesUrl, apiKey)]);
+    const titles = (alternatives.titles || []).map((entry) => entry.title).filter(Boolean);
+    return { details, alternatives: titles };
+}
+
+async function getBestPoster(tmdbId, apiKey) {
+    const imagesUrl = new URL(`https://api.themoviedb.org/3/movie/${tmdbId}/images`);
+    const imageData = await tmdbJson(imagesUrl, apiKey);
+    const posters = (imageData.posters || []).sort((a, b) => languageRank(a.iso_639_1 ?? null) - languageRank(b.iso_639_1 ?? null) || posterScore(b) - posterScore(a));
+    return posters[0] || null;
+}
+
+async function reviewLowConfidence(apiKey) {
+    const dataPath = path.join(outputDirectory, "tmdb-posters.json");
+    const current = JSON.parse(await fs.readFile(dataPath, "utf8"));
+    const source = await fs.readFile(sourcePath, "utf8");
+    const filmsById = new Map(extractFilms(source).map((film) => [film.id, film]));
+    const auditIds = new Set([
+        "arrival", "ex-machina", "a-separation", "the-handmaiden", "decision-to-leave", "the-witch",
+        "spirited-away", "portrait-of-a-lady-on-fire", "yi-yi", "aftersun", "anatomy-of-a-fall",
+        "the-battle-of-algiers", "the-wailing", "wings-of-desire", "the-lives-of-others", "the-worst-person-in-the-world"
+    ]);
+    const targets = current.filter((entry) => auditIds.has(entry.id));
+    const outcomes = [];
+
+    for (const entry of targets) {
+        const film = filmsById.get(entry.id);
+        if (!film) continue;
+        const querySet = new Set([film.title, film.title.replace(/^(?:the|a|an)\s+/i, "")]);
+        if (film.id === "the-witch") querySet.add("The VVitch");
+        const pool = new Map();
+        for (const query of querySet) {
+            for (const includeYear of [true, false]) {
+                const searchUrl = new URL("https://api.themoviedb.org/3/search/movie");
+                searchUrl.searchParams.set("query", query);
+                if (includeYear) searchUrl.searchParams.set("year", String(film.year));
+                searchUrl.searchParams.set("language", "en-US");
+                const search = await tmdbJson(searchUrl, apiKey);
+                for (const item of search.results || []) pool.set(item.id, item);
+            }
+        }
+        if (entry.tmdb_id) pool.set(entry.tmdb_id, pool.get(entry.tmdb_id) || { id: entry.tmdb_id });
+        // TMDB indexes Robert Eggers's film under “The VVitch”, so include its canonical record
+        // when auditing the shorter project title “The Witch”. The detail/year/genre checks decide it.
+        if (film.id === "the-witch") pool.set(310131, pool.get(310131) || { id: 310131 });
+        const preliminary = [...pool.values()].map((item) => ({ item, score: filmScore(film, item) }))
+            .sort((a, b) => b.score - a.score);
+        const selectedIds = new Set(preliminary.map(({ item }) => item.id));
+        if (entry.tmdb_id) selectedIds.add(entry.tmdb_id);
+        const candidates = [];
+        for (const tmdbId of selectedIds) {
+            try {
+                const { details, alternatives } = await getDetailsAndAlternatives(tmdbId, apiKey);
+                const scored = detailedFilmScore(film, details, alternatives);
+                candidates.push({ details, alternatives, ...scored });
+            } catch (error) {
+                if (tmdbId === entry.tmdb_id) throw error;
+            }
+        }
+        candidates.sort((a, b) => b.score - a.score);
+        const best = candidates[0];
+        if (!best) throw new Error(`Für ${film.title} wurde kein prüfbarer TMDB-Treffer gefunden.`);
+        const exactYearRivals = candidates.filter((candidate) => candidate !== best && candidate.titles.exact && candidate.year === film.year && candidate.genreOverlap === best.genreOverlap);
+        const closeRival = exactYearRivals.some((candidate) => best.score - candidate.score < 20);
+        const confidence = (best.titles.exact || best.titles.near) && best.year === film.year && !closeRival ? "high" : "review-recommended";
+        const poster = await getBestPoster(best.details.id, apiKey);
+        const yearNote = best.year && best.year !== film.year ? `; TMDB release year differs from project year ${film.year}` : "";
+        const updated = {
+            ...entry,
+            tmdb_id: best.details.id,
+            poster_path: poster?.file_path || null,
+            language: poster?.iso_639_1 ?? null,
+            image_url: poster ? `${imageBase}${poster.file_path}` : null,
+            status: poster ? "selected" : "fallback: no poster",
+            confidence,
+            candidate_count: candidates.length,
+            reason: `Detailed check: ${best.details.title} (${best.details.release_date || "year unknown"}), original title “${best.details.original_title}”${best.titles.alternative && !best.titles.direct ? "; project title matched an alternative title" : best.titles.near ? "; title matched a one-character spelling variant" : ""}${yearNote}; original language ${best.details.original_language || "unknown"}; ${best.genreOverlap ? "genre overlap" : "genre not decisive"}; ${closeRival ? "close same-title/year competitor remains" : "no close same-title/year competitor"}.`,
+            match_details: {
+                english_title: best.details.title,
+                original_title: best.details.original_title,
+                release_date: best.details.release_date,
+                original_language: best.details.original_language,
+                genres: (best.details.genres || []).map((genre) => genre.name),
+                overview_excerpt: String(best.details.overview || "").slice(0, 240),
+                popularity: best.details.popularity,
+                vote_count: best.details.vote_count,
+                project_title_matches_alternative: best.titles.alternative && !best.titles.direct
+            }
+        };
+        const position = current.findIndex((item) => item.id === entry.id);
+        current[position] = updated;
+        outcomes.push({ title: entry.title, oldId: entry.tmdb_id, newId: updated.tmdb_id, confidence, changed: entry.tmdb_id !== updated.tmdb_id });
+    }
+
+    await fs.writeFile(dataPath, `${JSON.stringify(current, null, 2)}\n`, "utf8");
+    const corrected = outcomes.filter((entry) => entry.changed);
+    const confirmed = outcomes.filter((entry) => !entry.changed);
+    const stillLow = current.filter((entry) => entry.confidence === "review-recommended");
+    const languageCounts = { en: 0, neutral: 0, other: 0 };
+    for (const entry of current.filter((item) => item.status === "selected")) {
+        if (entry.language === "en") languageCounts.en++;
+        else if (entry.language === null) languageCounts.neutral++;
+        else languageCounts.other++;
+    }
+    console.log(`Deep check complete: ${outcomes.length} reviewed; ${confirmed.length} confirmed, ${corrected.length} corrected; still lower confidence ${stillLow.length}.`);
+    console.log(`English posters ${languageCounts.en}; neutral ${languageCounts.neutral}; other languages ${languageCounts.other}; total film records ${current.length}.`);
+    console.log(`Confirmed: ${confirmed.map((entry) => entry.title).join(", ") || "none"}`);
+    console.log(`Corrected: ${corrected.map((entry) => `${entry.title} (${entry.oldId} → ${entry.newId})`).join(", ") || "none"}`);
+    console.log(`Still lower confidence: ${stillLow.map((entry) => entry.title).join(", ") || "none"}`);
+}
+
 async function tmdbJson(url, apiKey) {
     url.searchParams.set("api_key", apiKey);
     const response = await fetch(url, { headers: { accept: "application/json" } });
@@ -66,7 +224,7 @@ async function tmdbJson(url, apiKey) {
     return response.json();
 }
 
-async function main() {
+async function loadApiKey() {
     let apiKey = process.env.TMDB_API_KEY || "";
     if (!apiKey) {
         try {
@@ -76,7 +234,11 @@ async function main() {
         }
     }
     if (!apiKey) throw new Error("TMDB_API_KEY fehlt in .env.local.");
+    return apiKey;
+}
 
+async function main() {
+    const apiKey = await loadApiKey();
     const source = await fs.readFile(sourcePath, "utf8");
     const films = extractFilms(source);
     const results = [];
@@ -141,7 +303,11 @@ async function main() {
     }
 }
 
-main().catch((error) => {
+const task = process.argv.includes("--audit-low-confidence")
+    ? loadApiKey().then(reviewLowConfidence)
+    : main();
+
+task.catch((error) => {
     console.error(`[TMDB-Posterimport] ${error.message}`);
     process.exitCode = 1;
 });
