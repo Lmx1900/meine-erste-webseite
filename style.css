@@ -593,6 +593,73 @@ a {
     font-weight: 650;
 }
 
+.watchlist-edit {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+}
+
+.watchlist-edit summary {
+    width: fit-content;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    color: var(--deep-petrol);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.watchlist-edit label {
+    display: grid;
+    gap: 5px;
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.watchlist-priority,
+.watchlist-note {
+    width: 100%;
+    color: var(--forest-ink);
+    background: var(--warm-ivory);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.watchlist-priority {
+    min-height: 40px;
+    padding: 0 10px;
+}
+
+.watchlist-note {
+    min-height: 64px;
+    padding: 8px 10px;
+    resize: vertical;
+}
+
+.watchlist-priority:focus-visible,
+.watchlist-note:focus-visible,
+.watchlist-note-clear:focus-visible {
+    outline: 2px solid var(--muted-brass);
+    outline-offset: 2px;
+}
+
+.watchlist-note-clear {
+    min-height: 36px;
+    margin-top: 6px;
+    padding: 0 10px;
+    color: var(--deep-petrol);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
 .film-grid {
     row-gap: 44px;
 }

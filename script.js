@@ -91,6 +91,36 @@
     const { archive, featured, searchInput, genreFilter, resetButton, resultsCount, noResults, watchlistGroups, dialog } = requiredElements;
     const closeButton = dialog.querySelector(".dialog-close");
     const savedScroll = { y: 0, returnFocus: null };
+    const storageKey = "cody-cineast.user-data.v1";
+    const watchlistById = new Map(watchlist.map((film) => [film.id, film]));
+    let userData = { version: 1, watchlist: {} };
+
+    try {
+        const stored = JSON.parse(window.localStorage.getItem(storageKey) || "null");
+        if (stored?.version === 1 && stored.watchlist && typeof stored.watchlist === "object" && !Array.isArray(stored.watchlist)) {
+            for (const [id, value] of Object.entries(stored.watchlist)) {
+                if (!watchlistById.has(id) || !value || typeof value !== "object") continue;
+                const clean = {};
+                if (["Hoch", "Mittel"].includes(value.priority)) clean.priority = value.priority;
+                if (typeof value.note === "string") clean.note = value.note.slice(0, 2000);
+                if (Object.keys(clean).length) userData.watchlist[id] = clean;
+            }
+        }
+    } catch (error) {
+        console.warn("[Cody Cineast] Lokale Watchlist-Daten konnten nicht geladen werden.", error);
+    }
+
+    function saveUserData() {
+        try {
+            window.localStorage.setItem(storageKey, JSON.stringify(userData));
+        } catch (error) {
+            console.warn("[Cody Cineast] Änderungen gelten nur bis zum Schließen dieser Sitzung.", error);
+        }
+    }
+
+    function watchlistValue(film, field) {
+        return userData.watchlist[film.id]?.[field] ?? film[field] ?? "";
+    }
 
     const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
@@ -138,16 +168,22 @@
     }
 
     function renderWatchlist() {
+        watchlistGroups.replaceChildren();
         ["Hoch", "Mittel"].forEach((priority) => {
-            const entries = watchlist.filter((film) => film.priority === priority);
+            const entries = watchlist.filter((film) => watchlistValue(film, "priority") === priority);
             const group = document.createElement("section");
             group.className = "watchlist-group";
             group.setAttribute("aria-labelledby", `watchlist-${priority.toLowerCase()}-title`);
             group.innerHTML = `<h3 id="watchlist-${priority.toLowerCase()}-title">${priority === "Hoch" ? "Hohe" : "Mittlere"} Priorität <span>${entries.length} Filme</span></h3>
-                <ul>${entries.map((film) => `<li class="watchlist-item">
+                <ul>${entries.map((film) => `<li class="watchlist-item" data-watchlist-id="${film.id}">
                     <div class="watchlist-film-heading"><h4>${escapeHTML(film.title)}</h4><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span></div>
                     <p><strong>Warum:</strong> ${escapeHTML(film.reason)}</p>
                     <p><strong>Erwartung:</strong> ${escapeHTML(film.expectation)}</p>
+                    <details class="watchlist-edit"><summary>Eintrag bearbeiten</summary>
+                        <label>Priorität<select class="watchlist-priority" aria-label="Priorität für ${escapeHTML(film.title)}"><option value="Hoch" ${watchlistValue(film, "priority") === "Hoch" ? "selected" : ""}>Hoch</option><option value="Mittel" ${watchlistValue(film, "priority") === "Mittel" ? "selected" : ""}>Mittel</option></select></label>
+                        <label>Persönliche Notiz<textarea class="watchlist-note" rows="2" maxlength="2000" placeholder="Notiz hinzufügen …">${escapeHTML(watchlistValue(film, "note"))}</textarea></label>
+                        <button class="watchlist-note-clear" type="button" ${watchlistValue(film, "note") ? "" : "hidden"}>Notiz löschen</button>
+                    </details>
                 </li>`).join("")}</ul>`;
             watchlistGroups.append(group);
         });
@@ -222,6 +258,41 @@
     renderArchive();
     renderWatchlist();
     bindFilmCards();
+    watchlistGroups.addEventListener("change", (event) => {
+        if (!event.target.matches(".watchlist-priority")) return;
+        const item = event.target.closest("[data-watchlist-id]");
+        const film = watchlistById.get(item?.dataset.watchlistId);
+        if (!film) return;
+        userData.watchlist[film.id] ??= {};
+        if (event.target.value === film.priority) delete userData.watchlist[film.id].priority;
+        else userData.watchlist[film.id].priority = event.target.value;
+        if (!Object.keys(userData.watchlist[film.id]).length) delete userData.watchlist[film.id];
+        saveUserData();
+        renderWatchlist();
+    });
+    watchlistGroups.addEventListener("input", (event) => {
+        if (!event.target.matches(".watchlist-note")) return;
+        const id = event.target.closest("[data-watchlist-id]")?.dataset.watchlistId;
+        if (!watchlistById.has(id)) return;
+        userData.watchlist[id] ??= {};
+        const note = event.target.value.slice(0, 2000);
+        if (note) userData.watchlist[id].note = note;
+        else delete userData.watchlist[id].note;
+        if (!Object.keys(userData.watchlist[id]).length) delete userData.watchlist[id];
+        saveUserData();
+        const clearButton = event.target.closest(".watchlist-edit")?.querySelector(".watchlist-note-clear");
+        if (clearButton) clearButton.hidden = !note;
+    });
+    watchlistGroups.addEventListener("click", (event) => {
+        if (!event.target.matches(".watchlist-note-clear")) return;
+        const item = event.target.closest("[data-watchlist-id]");
+        const field = item?.querySelector(".watchlist-note");
+        if (field) {
+            field.value = "";
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            field.focus();
+        }
+    });
     searchInput.addEventListener("input", renderArchive);
     genreFilter.addEventListener("change", renderArchive);
     resetButton.addEventListener("click", () => {
