@@ -147,7 +147,7 @@ a {
 
 .hero h1 {
     margin: 18px 0;
-    font-size: clamp(3rem, 7vw, 5.8rem);
+    font-size: clamp(2.8rem, 6.2vw, 5.1rem);
     line-height: 1;
     letter-spacing: -0.035em;
 }
@@ -209,7 +209,7 @@ a {
 
 .section-heading h2 {
     margin: 8px 0 0;
-    font-size: clamp(2.2rem, 4.5vw, 3.7rem);
+    font-size: clamp(2rem, 4vw, 3.2rem);
     line-height: 1.08;
 }
 
@@ -236,20 +236,6 @@ a {
 .poster {
     aspect-ratio: 2 / 3;
     margin: 0;
-}
-
-@media (min-width: 761px) and (max-width: 1000px) {
-    .movie-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-.movie-card {
-    overflow: hidden;
-    background: var(--soft-sage);
-    border: 1px solid var(--line);
-    color: #46524B;
-    transition: border-color 160ms ease;
 }
 
 .selected .poster-placeholder {
