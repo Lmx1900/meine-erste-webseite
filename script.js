@@ -120,9 +120,9 @@
         noResults: document.querySelector("#no-results"),
         watchlistGroups: document.querySelector("#watchlist-groups"),
         picker: document.querySelector("#film-picker-result"),
+        pickerSingleNote: document.querySelector("#pick-single-note"),
         pickerEmpty: document.querySelector("#picker-empty"),
         pickButton: document.querySelector("#pick-film"),
-        pickAgain: document.querySelector("#pick-again"),
         pickToWatchlist: document.querySelector("#pick-to-watchlist"),
         dialog: document.querySelector(".film-dialog")
     };
@@ -330,7 +330,7 @@
             group.setAttribute("aria-labelledby", `watchlist-${priority.toLowerCase()}-title`);
             const heading = priority === "Hoch" ? "Hohe" : priority === "Mittel" ? "Mittlere" : "Niedrige";
             group.innerHTML = `<h3 id="watchlist-${priority.toLowerCase()}-title">${heading} Priorität <span>${entries.length} Filme</span></h3>
-                <ul>${entries.map((film) => `<li class="watchlist-item" data-watchlist-id="${film.id}">
+                <ul>${entries.map((film) => `<li class="watchlist-item" data-watchlist-id="${film.id}" tabindex="-1">
                     ${posterMarkup(film, { compact: true })}
                     <div class="watchlist-item-copy">
                         <div class="watchlist-film-heading"><h4>${escapeHTML(film.title)}</h4><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span></div>
@@ -353,6 +353,14 @@
             recommendedId = null;
             requiredElements.picker.hidden = true;
             requiredElements.pickerEmpty.hidden = watchlist.some((film) => !userData.seen[film.id]);
+            requiredElements.pickButton.textContent = "Überrasch mich";
+            requiredElements.pickButton.disabled = false;
+            requiredElements.pickButton.hidden = false;
+            requiredElements.pickerSingleNote.hidden = true;
+        } else if (recommendedId) {
+            const hasAlternative = available.length > 1;
+            requiredElements.pickButton.hidden = !hasAlternative;
+            requiredElements.pickerSingleNote.hidden = hasAlternative;
         }
     }
 
@@ -379,6 +387,10 @@
             recommendedId = null;
             requiredElements.picker.hidden = true;
             requiredElements.pickerEmpty.hidden = false;
+            requiredElements.pickButton.textContent = "Überrasch mich";
+            requiredElements.pickButton.disabled = false;
+            requiredElements.pickButton.hidden = false;
+            requiredElements.pickerSingleNote.hidden = true;
             return;
         }
         const options = available.length > 1 ? available.filter((film) => film.id !== recommendedId) : available;
@@ -386,6 +398,10 @@
         recommendedId = film.id;
         requiredElements.picker.hidden = false;
         requiredElements.pickerEmpty.hidden = true;
+        const hasAlternative = available.length > 1;
+        requiredElements.pickButton.textContent = "Andere Empfehlung";
+        requiredElements.pickButton.hidden = !hasAlternative;
+        requiredElements.pickerSingleNote.hidden = hasAlternative;
         document.querySelector("#picked-title").textContent = film.title;
         const pickedPoster = document.querySelector("#picked-poster");
         pickedPoster.innerHTML = posterMarkup(film, { compact: true });
@@ -394,7 +410,6 @@
         document.querySelector("#picked-priority").textContent = `Priorität: ${watchlistValue(film, "priority")}`;
         document.querySelector("#picked-reason").textContent = film.reason;
         document.querySelector("#picked-expectation").textContent = film.expectation;
-        requiredElements.pickAgain.hidden = false;
         requiredElements.pickToWatchlist.hidden = false;
     }
 
@@ -478,12 +493,20 @@
     renderArchive();
     renderWatchlist();
     requiredElements.pickButton.addEventListener("click", chooseFilm);
-    requiredElements.pickAgain.addEventListener("click", chooseFilm);
     requiredElements.pickToWatchlist.addEventListener("click", () => {
         if (!recommendedId) return;
-        const target = watchlistGroups.querySelector(`[data-watchlist-id="${recommendedId}"] .watchlist-edit summary`);
-        target?.scrollIntoView({ behavior: "smooth", block: "center" });
-        target?.focus({ preventScroll: true });
+        activeWatchlistFilters = new Set(["Alle"]);
+        renderWatchlist();
+        const target = watchlistGroups.querySelector(`[data-watchlist-id="${recommendedId}"]`);
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.focus({ preventScroll: true });
+        target.style.outline = "2px solid var(--muted-brass)";
+        target.style.outlineOffset = "3px";
+        window.setTimeout(() => {
+            target.style.outline = "";
+            target.style.outlineOffset = "";
+        }, 1800);
     });
     const seenDialog = document.querySelector(".seen-dialog");
     const seenForm = seenDialog.querySelector(".seen-form");
