@@ -43,6 +43,14 @@
                 <p class="section-intro">Keine Rangliste. Nur ein paar Stationen, an denen mein Blick hängen geblieben ist.</p>
             </div>
 
+            <dl class="archive-insights" aria-label="Kennzahlen der dokumentierten Filmauswahl">
+                <div><dt>Filme im Journal</dt><dd id="stat-total">0</dd></div>
+                <div><dt>Bewertete Filme</dt><dd id="stat-rated">0</dd></div>
+                <div><dt>Durchschnitt</dt><dd id="stat-average">—</dd></div>
+                <div><dt>5,0 Sterne</dt><dd id="stat-five-star">0</dd></div>
+                <div><dt>Häufigstes Genre <span>(Auswahl)</span></dt><dd id="stat-genre">—</dd></div>
+            </dl>
+
             <div class="archive-controls" role="group" aria-label="Filmarchiv filtern">
                 <label class="search-field">
                     <span class="search-icon" aria-hidden="true"></span>
@@ -52,6 +60,16 @@
                 <label class="genre-control" for="genre-filter">Genre
                     <select id="genre-filter">
                         <option value="">Alle Genres</option>
+                    </select>
+                </label>
+                <label class="genre-control" for="archive-sort">Sortierung
+                    <select id="archive-sort">
+                        <option value="default">Standardreihenfolge</option>
+                        <option value="title">Titel: A–Z</option>
+                        <option value="newest">Erscheinungsjahr: neueste zuerst</option>
+                        <option value="oldest">Erscheinungsjahr: älteste zuerst</option>
+                        <option value="rating-high">Bewertung: höchste zuerst</option>
+                        <option value="rating-low">Bewertung: niedrigste zuerst</option>
                     </select>
                 </label>
                 <button class="filter-reset" id="reset-filters" type="button" disabled>Zurücksetzen</button>

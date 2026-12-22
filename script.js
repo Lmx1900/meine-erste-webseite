@@ -63,6 +63,14 @@
         featured: document.querySelector("#featured-films"),
         searchInput: document.querySelector("#film-search"),
         genreFilter: document.querySelector("#genre-filter"),
+        sortSelect: document.querySelector("#archive-sort"),
+        stats: {
+            total: document.querySelector("#stat-total"),
+            rated: document.querySelector("#stat-rated"),
+            average: document.querySelector("#stat-average"),
+            fiveStar: document.querySelector("#stat-five-star"),
+            genre: document.querySelector("#stat-genre")
+        },
         resetButton: document.querySelector("#reset-filters"),
         resultsCount: document.querySelector("#results-count"),
         noResults: document.querySelector("#no-results"),
@@ -82,6 +90,9 @@
             if (!requiredElements.dialog.querySelector(selector)) missingElements.push(selector);
         });
     }
+    Object.entries(requiredElements.stats || {}).forEach(([name, element]) => {
+        if (!element) missingElements.push(`stat-${name}`);
+    });
     if (missingElements.length) {
         console.error(`[Cody Cineast] Initialisierung abgebrochen. Erforderliche HTML-Elemente fehlen: ${missingElements.join(", ")}`);
         return;
@@ -163,20 +174,55 @@
         const query = normalize(searchInput.value.trim());
         const selectedGenre = genreFilter.value;
         const terms = query ? query.split(/\s+/) : [];
-        const newFilms = Object.entries(userData.seen).map(([id, seen]) => {
-            const source = watchlistById.get(id);
-            return { ...source, rating: seen.rating, shortReview: seen.note || "", rewatch: "Nicht festgelegt", isNewlySeen: true };
-        }).filter((film) => film.title);
-        const archiveFilms = [...films, ...newFilms];
-        const matches = archiveFilms.filter((film) => {
+        const archiveFilms = getArchiveFilms();
+        let matches = archiveFilms.filter((film) => {
             const searchable = normalize(`${film.title} ${film.year} ${film.genres.join(" ")} ${film.shortReview}`);
             return terms.every((term) => searchable.includes(term)) && (!selectedGenre || film.genres.includes(selectedGenre));
         });
+        updateArchiveInsights(archiveFilms, matches);
+        const originalOrder = new Map(archiveFilms.map((film, index) => [film.id, index]));
+        const compareRating = (direction) => (a, b) => {
+            const aRated = Number.isFinite(a.rating);
+            const bRated = Number.isFinite(b.rating);
+            if (aRated !== bRated) return aRated ? -1 : 1;
+            return aRated ? (a.rating - b.rating) * direction : 0;
+        };
+        const comparators = {
+            title: (a, b) => a.title.localeCompare(b.title, "de"),
+            newest: (a, b) => b.year - a.year,
+            oldest: (a, b) => a.year - b.year,
+            "rating-high": compareRating(-1),
+            "rating-low": compareRating(1)
+        };
+        const comparator = comparators[requiredElements.sortSelect.value];
+        if (comparator) matches = [...matches].sort((a, b) => comparator(a, b) || originalOrder.get(a.id) - originalOrder.get(b.id));
 
         archive.innerHTML = matches.map((film) => filmMarkup(film)).join("");
         resultsCount.textContent = `${matches.length} ${matches.length === 1 ? "Film gefunden" : "Filme gefunden"}`;
         noResults.hidden = matches.length > 0;
         resetButton.disabled = !searchInput.value && !genreFilter.value;
+    }
+
+    function getArchiveFilms() {
+        const newFilms = Object.entries(userData.seen).map(([id, seen]) => {
+            const source = watchlistById.get(id);
+            return { ...source, rating: seen.rating, shortReview: seen.note || "", rewatch: "Nicht festgelegt", isNewlySeen: true };
+        }).filter((film) => film.title);
+        return [...films, ...newFilms];
+    }
+
+    function updateArchiveInsights(archiveFilms, filteredFilms) {
+        const rated = archiveFilms.filter((film) => Number.isFinite(film.rating));
+        requiredElements.stats.total.textContent = String(archiveFilms.length);
+        requiredElements.stats.rated.textContent = String(rated.length);
+        requiredElements.stats.average.textContent = rated.length
+            ? `${(rated.reduce((total, film) => total + film.rating, 0) / rated.length).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 5`
+            : "—";
+        requiredElements.stats.fiveStar.textContent = String(rated.filter((film) => film.rating === 5).length);
+        const genreCounts = new Map();
+        filteredFilms.forEach((film) => film.genres.forEach((genre) => genreCounts.set(genre, (genreCounts.get(genre) || 0) + 1)));
+        const mostCommon = [...genreCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de"))[0]?.[0];
+        requiredElements.stats.genre.textContent = mostCommon || "—";
     }
 
     function normalize(value) {
@@ -354,6 +400,7 @@
     });
     searchInput.addEventListener("input", renderArchive);
     genreFilter.addEventListener("change", renderArchive);
+    requiredElements.sortSelect.addEventListener("change", renderArchive);
     resetButton.addEventListener("click", () => {
         searchInput.value = "";
         genreFilter.value = "";
