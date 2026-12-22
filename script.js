@@ -75,6 +75,11 @@
         resultsCount: document.querySelector("#results-count"),
         noResults: document.querySelector("#no-results"),
         watchlistGroups: document.querySelector("#watchlist-groups"),
+        picker: document.querySelector("#film-picker-result"),
+        pickerEmpty: document.querySelector("#picker-empty"),
+        pickButton: document.querySelector("#pick-film"),
+        pickAgain: document.querySelector("#pick-again"),
+        pickToWatchlist: document.querySelector("#pick-to-watchlist"),
         dialog: document.querySelector(".film-dialog")
     };
     const requiredDialogSelectors = [
@@ -106,6 +111,7 @@
     const savedScroll = { y: 0, returnFocus: null };
     const storageKey = "cody-cineast.user-data.v1";
     const watchlistById = new Map(watchlist.map((film) => [film.id, film]));
+    let recommendedId = null;
     let userData = { version: 1, watchlist: {}, seen: {} };
 
     try {
@@ -250,6 +256,33 @@
                 </li>`).join("")}</ul>`;
             watchlistGroups.append(group);
         });
+        if (recommendedId && !watchlist.some((film) => film.id === recommendedId && !userData.seen[film.id])) {
+            recommendedId = null;
+            requiredElements.picker.hidden = true;
+            requiredElements.pickerEmpty.hidden = watchlist.some((film) => !userData.seen[film.id]);
+        }
+    }
+
+    function chooseFilm() {
+        const available = watchlist.filter((film) => !userData.seen[film.id]);
+        if (!available.length) {
+            recommendedId = null;
+            requiredElements.picker.hidden = true;
+            requiredElements.pickerEmpty.hidden = false;
+            return;
+        }
+        const options = available.length > 1 ? available.filter((film) => film.id !== recommendedId) : available;
+        const film = options[Math.floor(Math.random() * options.length)];
+        recommendedId = film.id;
+        requiredElements.picker.hidden = false;
+        requiredElements.pickerEmpty.hidden = true;
+        document.querySelector("#picked-title").textContent = film.title;
+        document.querySelector("#picked-meta").textContent = `${film.year} · ${film.genres.join(" · ")}`;
+        document.querySelector("#picked-priority").textContent = `Priorität: ${watchlistValue(film, "priority")}`;
+        document.querySelector("#picked-reason").textContent = film.reason;
+        document.querySelector("#picked-expectation").textContent = film.expectation;
+        requiredElements.pickAgain.hidden = false;
+        requiredElements.pickToWatchlist.hidden = false;
     }
 
     function openDetails(card) {
@@ -328,6 +361,14 @@
     featured.innerHTML = films.filter((film) => film.favorite).map((film) => filmMarkup(film, true)).join("");
     renderArchive();
     renderWatchlist();
+    requiredElements.pickButton.addEventListener("click", chooseFilm);
+    requiredElements.pickAgain.addEventListener("click", chooseFilm);
+    requiredElements.pickToWatchlist.addEventListener("click", () => {
+        if (!recommendedId) return;
+        const target = watchlistGroups.querySelector(`[data-watchlist-id="${recommendedId}"] .watchlist-edit summary`);
+        target?.scrollIntoView({ behavior: "smooth", block: "center" });
+        target?.focus({ preventScroll: true });
+    });
     const seenDialog = document.querySelector(".seen-dialog");
     const seenForm = seenDialog.querySelector(".seen-form");
     const seenRating = seenDialog.querySelector(".seen-rating");

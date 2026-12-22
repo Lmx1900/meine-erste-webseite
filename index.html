@@ -84,6 +84,25 @@
                 <div><p class="eyebrow">NOCH UNGESEHEN</p><h2 id="watchlist-title">Noch auf meiner Liste</h2></div>
                 <p class="section-intro">Ein paar Filme, für die ich mir bewusst Zeit nehmen möchte.</p>
             </div>
+            <section class="film-picker" aria-labelledby="film-picker-title">
+                <div class="film-picker-copy">
+                    <p class="eyebrow">EINE KLEINE ENTSCHEIDUNGSHILFE</p>
+                    <h3 id="film-picker-title">Was schaue ich heute?</h3>
+                    <p>Manchmal hilft es, die Entscheidung abzugeben. Lass dich von deiner Watchlist überraschen.</p>
+                    <button class="pick-film" id="pick-film" type="button">Überrasch mich.</button>
+                </div>
+                <div class="film-picker-result" id="film-picker-result" aria-live="polite" hidden>
+                    <p class="eyebrow">HEUTE VIELLEICHT</p>
+                    <h4 id="picked-title"></h4>
+                    <p class="picked-meta" id="picked-meta"></p>
+                    <p id="picked-priority"></p>
+                    <p><strong>Warum:</strong> <span id="picked-reason"></span></p>
+                    <p><strong>Erwartung:</strong> <span id="picked-expectation"></span></p>
+                    <button id="pick-again" type="button">Noch einmal ziehen</button>
+                    <button id="pick-to-watchlist" type="button">Zur Watchlist</button>
+                </div>
+                <p class="picker-empty" id="picker-empty" hidden>Deine Watchlist ist gerade leer. Zeit für einen Film!</p>
+            </section>
             <div class="watchlist-groups" id="watchlist-groups"></div>
         </section>
 

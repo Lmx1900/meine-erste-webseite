@@ -556,6 +556,32 @@ a {
     background: var(--warm-ivory);
 }
 
+.film-picker {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 30px;
+    align-items: center;
+    margin: -4px 0 34px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.film-picker-copy h3 {
+    margin: 6px 0;
+    font: 400 clamp(1.45rem, 2.4vw, 2rem)/1.15 Georgia, "Times New Roman", serif;
+}
+
+.film-picker-copy > p:not(.eyebrow) { margin: 6px 0 12px; color: var(--text-muted); font-size: 0.9rem; }
+.pick-film, #pick-again, #pick-to-watchlist { min-height: 42px; margin: 4px 8px 0 0; padding: 0 12px; color: var(--deep-petrol); background: transparent; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 0.84rem; cursor: pointer; }
+.pick-film { color: var(--warm-ivory); background: var(--deep-petrol); }
+.film-picker-result { padding-left: 22px; border-left: 2px solid var(--muted-brass); }
+.film-picker-result h4 { margin: 4px 0; font: 400 clamp(1.4rem, 2.3vw, 1.9rem)/1.15 Georgia, "Times New Roman", serif; }
+.film-picker-result p { margin: 5px 0; color: var(--text-muted); font-size: 0.86rem; }
+.film-picker-result .picked-meta { color: var(--deep-petrol); font-size: 0.78rem; }
+.film-picker-result strong { color: var(--forest-ink); }
+.picker-empty { margin: 0; color: var(--text-muted); }
+
 .watchlist-groups {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -907,6 +933,9 @@ footer p {
         grid-template-columns: 1fr;
         gap: 36px;
     }
+
+    .film-picker { grid-template-columns: 1fr; gap: 18px; }
+    .film-picker-result { padding: 14px 0 0; border-top: 1px solid var(--line); border-left: 0; }
 
     .review-featured {
         padding-right: 0;
