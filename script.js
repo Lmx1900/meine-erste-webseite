@@ -90,7 +90,46 @@
     const filmById = new Map(films.map((film) => [film.id, film]));
     const { archive, featured, searchInput, genreFilter, resetButton, resultsCount, noResults, watchlistGroups, dialog } = requiredElements;
     const closeButton = dialog.querySelector(".dialog-close");
+    const returnButton = dialog.querySelector(".return-watchlist");
+    const returnConfirmation = dialog.querySelector(".return-confirmation");
     const savedScroll = { y: 0, returnFocus: null };
+    const storageKey = "cody-cineast.user-data.v1";
+    const watchlistById = new Map(watchlist.map((film) => [film.id, film]));
+    let userData = { version: 1, watchlist: {}, seen: {} };
+
+    try {
+        const stored = JSON.parse(window.localStorage.getItem(storageKey) || "null");
+        if (stored?.version === 1 && stored.watchlist && typeof stored.watchlist === "object" && !Array.isArray(stored.watchlist)) {
+            if (stored.seen && typeof stored.seen === "object" && !Array.isArray(stored.seen)) {
+                for (const [id, value] of Object.entries(stored.seen)) {
+                    if (watchlistById.has(id) && value && typeof value === "object") {
+                        userData.seen[id] = { rating: typeof value.rating === "number" && value.rating >= 0.5 && value.rating <= 5 && value.rating * 2 % 1 === 0 ? value.rating : null, note: typeof value.note === "string" ? value.note.slice(0, 2000) : "" };
+                    }
+                }
+            }
+            for (const [id, value] of Object.entries(stored.watchlist)) {
+                if (!watchlistById.has(id) || !value || typeof value !== "object") continue;
+                const clean = {};
+                if (["Hoch", "Mittel"].includes(value.priority)) clean.priority = value.priority;
+                if (typeof value.note === "string") clean.note = value.note.slice(0, 2000);
+                if (Object.keys(clean).length) userData.watchlist[id] = clean;
+            }
+        }
+    } catch (error) {
+        console.warn("[Cody Cineast] Lokale Watchlist-Daten konnten nicht geladen werden.", error);
+    }
+
+    function saveUserData() {
+        try {
+            window.localStorage.setItem(storageKey, JSON.stringify(userData));
+        } catch (error) {
+            console.warn("[Cody Cineast] Änderungen gelten nur bis zum Schließen dieser Sitzung.", error);
+        }
+    }
+
+    function watchlistValue(film, field) {
+        return userData.watchlist[film.id]?.[field] ?? film[field] ?? "";
+    }
 
     const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
@@ -101,19 +140,21 @@
     }
 
     function filmMarkup(film, isFavorite = false) {
-        const rating = formatRating(film.rating);
+        const hasRating = Number.isFinite(film.rating);
+        const rating = hasRating ? formatRating(film.rating) : "";
         const classes = isFavorite ? "featured-card" : "film-card";
         const tone = normalize(film.genres[0]).replace(/\s+/g, "-");
         const poster = `<div class="poster poster-placeholder" data-tone="${escapeHTML(tone)}" role="img" aria-label="Typografischer Posterplatzhalter für ${escapeHTML(film.title)}"><span class="poster-kicker" aria-hidden="true">Posterplatzhalter</span><strong aria-hidden="true">${escapeHTML(film.title)}</strong><span class="poster-caption" aria-hidden="true">${escapeHTML(film.genres[0])}</span></div>`;
-        const stars = "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating));
+        const stars = hasRating ? "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating)) : "";
+        const ratingMarkup = hasRating ? `<span class="score"><span aria-hidden="true">${stars}</span> <strong aria-label="Bewertung: ${rating} von 5">${rating}</strong></span>` : "<span class=\"unrated\">Noch nicht bewertet</span>";
 
         return `<article class="${classes}" data-film-id="${film.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Details zu ${escapeHTML(film.title)}">
             ${poster}
             <div class="film-copy">
-                <p class="film-meta"><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span><span class="score"><span aria-hidden="true">${stars}</span> <strong aria-label="Bewertung: ${rating} von 5">${rating}</strong></span></p>
+                <p class="film-meta"><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span>${ratingMarkup}</p>
                 <h3>${escapeHTML(film.title)}</h3>
                 <p class="film-impression">${escapeHTML(film.shortReview)}</p>
-                <p class="rewatch-status">Wiederanschauen: ${escapeHTML(film.rewatch)}</p>
+                ${film.isNewlySeen ? '<p class="newly-seen">Neu gesehen</p>' : `<p class="rewatch-status">Wiederanschauen: ${escapeHTML(film.rewatch)}</p>`}
             </div>
         </article>`;
     }
@@ -122,7 +163,12 @@
         const query = normalize(searchInput.value.trim());
         const selectedGenre = genreFilter.value;
         const terms = query ? query.split(/\s+/) : [];
-        const matches = films.filter((film) => {
+        const newFilms = Object.entries(userData.seen).map(([id, seen]) => {
+            const source = watchlistById.get(id);
+            return { ...source, rating: seen.rating, shortReview: seen.note || "", rewatch: "Nicht festgelegt", isNewlySeen: true };
+        }).filter((film) => film.title);
+        const archiveFilms = [...films, ...newFilms];
+        const matches = archiveFilms.filter((film) => {
             const searchable = normalize(`${film.title} ${film.year} ${film.genres.join(" ")} ${film.shortReview}`);
             return terms.every((term) => searchable.includes(term)) && (!selectedGenre || film.genres.includes(selectedGenre));
         });
@@ -138,36 +184,51 @@
     }
 
     function renderWatchlist() {
+        watchlistGroups.replaceChildren();
         ["Hoch", "Mittel"].forEach((priority) => {
-            const entries = watchlist.filter((film) => film.priority === priority);
+            const entries = watchlist.filter((film) => !userData.seen[film.id] && watchlistValue(film, "priority") === priority);
             const group = document.createElement("section");
             group.className = "watchlist-group";
             group.setAttribute("aria-labelledby", `watchlist-${priority.toLowerCase()}-title`);
             group.innerHTML = `<h3 id="watchlist-${priority.toLowerCase()}-title">${priority === "Hoch" ? "Hohe" : "Mittlere"} Priorität <span>${entries.length} Filme</span></h3>
-                <ul>${entries.map((film) => `<li class="watchlist-item">
+                <ul>${entries.map((film) => `<li class="watchlist-item" data-watchlist-id="${film.id}">
                     <div class="watchlist-film-heading"><h4>${escapeHTML(film.title)}</h4><span>${film.year} · ${film.genres.map(escapeHTML).join(" · ")}</span></div>
                     <p><strong>Warum:</strong> ${escapeHTML(film.reason)}</p>
                     <p><strong>Erwartung:</strong> ${escapeHTML(film.expectation)}</p>
+                    <details class="watchlist-edit"><summary>Eintrag bearbeiten</summary>
+                        <label>Priorität<select class="watchlist-priority" aria-label="Priorität für ${escapeHTML(film.title)}"><option value="Hoch" ${watchlistValue(film, "priority") === "Hoch" ? "selected" : ""}>Hoch</option><option value="Mittel" ${watchlistValue(film, "priority") === "Mittel" ? "selected" : ""}>Mittel</option></select></label>
+                        <label>Persönliche Notiz<textarea class="watchlist-note" rows="2" maxlength="2000" placeholder="Notiz hinzufügen …">${escapeHTML(watchlistValue(film, "note"))}</textarea></label>
+                        <button class="watchlist-note-clear" type="button" ${watchlistValue(film, "note") ? "" : "hidden"}>Notiz löschen</button>
+                    </details>
+                    <button class="mark-seen" type="button" data-seen-id="${film.id}">Als gesehen markieren</button>
                 </li>`).join("")}</ul>`;
             watchlistGroups.append(group);
         });
     }
 
     function openDetails(card) {
-        const film = filmById.get(card.dataset.filmId);
+        const id = card.dataset.filmId;
+        dialog.dataset.filmId = id;
+        const film = filmById.get(id) || (() => {
+            const source = watchlistById.get(id);
+            const seen = userData.seen[id];
+            return source && seen ? { ...source, rating: seen.rating, shortReview: seen.note || "", rewatch: "Nicht festgelegt" } : null;
+        })();
         if (!film) return;
         const review = [...document.querySelectorAll(".review-card a")]
             .find((link) => link.textContent.trim().startsWith(film.title))?.closest(".review-card");
         dialog.querySelector("#film-dialog-title").textContent = film.title;
         dialog.querySelector(".dialog-year").textContent = String(film.year);
         dialog.querySelector(".dialog-genre").textContent = film.genres.join(" · ");
-        dialog.querySelector(".dialog-stars").textContent = "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating));
-        dialog.querySelector(".dialog-rating-value").textContent = `${formatRating(film.rating)} von 5`;
+        dialog.querySelector(".dialog-stars").textContent = Number.isFinite(film.rating) ? "★".repeat(Math.floor(film.rating)) + (film.rating % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(film.rating)) : "";
+        dialog.querySelector(".dialog-rating-value").textContent = Number.isFinite(film.rating) ? `${formatRating(film.rating)} von 5` : "Noch nicht bewertet";
         dialog.querySelector(".dialog-impression").textContent = film.shortReview;
         dialog.querySelector(".dialog-rewatch-value").textContent = film.rewatch;
         dialog.querySelector(".dialog-review-wrap").hidden = !review;
         dialog.querySelector(".dialog-review").textContent = review?.querySelector("p:not(.review-label)")?.textContent.trim() || "";
         dialog.querySelector(".dialog-poster").setAttribute("aria-label", `Leerer Posterplatzhalter für ${film.title}`);
+        returnButton.hidden = !userData.seen[id];
+        returnConfirmation.hidden = true;
         savedScroll.returnFocus = card;
         savedScroll.y = window.scrollY;
         document.body.classList.add("dialog-open");
@@ -210,7 +271,7 @@
         savedScroll.returnFocus?.focus();
     }
 
-    const genres = [...new Set(films.flatMap((film) => film.genres))].sort((a, b) => a.localeCompare(b, "de"));
+    const genres = [...new Set([...films, ...watchlist].flatMap((film) => film.genres))].sort((a, b) => a.localeCompare(b, "de"));
     genres.forEach((genre) => {
         const option = document.createElement("option");
         option.value = genre;
@@ -221,7 +282,76 @@
     featured.innerHTML = films.filter((film) => film.favorite).map((film) => filmMarkup(film, true)).join("");
     renderArchive();
     renderWatchlist();
+    const seenDialog = document.querySelector(".seen-dialog");
+    const seenForm = seenDialog.querySelector(".seen-form");
+    const seenRating = seenDialog.querySelector(".seen-rating");
+    const seenNote = seenDialog.querySelector(".seen-note");
+    let pendingSeenFilm = null;
+    for (let rating = 0.5; rating <= 5; rating += 0.5) {
+        const option = document.createElement("option");
+        option.value = String(rating);
+        option.textContent = `${formatRating(rating)} Sterne`;
+        seenRating.append(option);
+    }
+    watchlistGroups.addEventListener("click", (event) => {
+        const button = event.target.closest(".mark-seen");
+        if (!button) return;
+        pendingSeenFilm = watchlistById.get(button.dataset.seenId);
+        if (!pendingSeenFilm) return;
+        seenDialog.querySelector("#seen-dialog-title").textContent = pendingSeenFilm.title;
+        seenDialog.querySelector(".seen-meta").textContent = `${pendingSeenFilm.year} · ${pendingSeenFilm.genres.join(" · ")}`;
+        seenForm.reset();
+        seenDialog.showModal();
+    });
+    seenDialog.querySelectorAll(".seen-cancel").forEach((button) => button.addEventListener("click", () => seenDialog.close()));
+    seenDialog.addEventListener("click", (event) => { if (event.target === seenDialog) seenDialog.close(); });
+    seenForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!pendingSeenFilm) return;
+        const rawRating = seenRating.value;
+        const rating = rawRating ? Number(rawRating) : null;
+        userData.seen[pendingSeenFilm.id] = { rating, note: seenNote.value.trim().slice(0, 2000) };
+        saveUserData();
+        renderWatchlist();
+        seenDialog.close();
+        pendingSeenFilm = null;
+    });
     bindFilmCards();
+    watchlistGroups.addEventListener("change", (event) => {
+        if (!event.target.matches(".watchlist-priority")) return;
+        const item = event.target.closest("[data-watchlist-id]");
+        const film = watchlistById.get(item?.dataset.watchlistId);
+        if (!film) return;
+        userData.watchlist[film.id] ??= {};
+        if (event.target.value === film.priority) delete userData.watchlist[film.id].priority;
+        else userData.watchlist[film.id].priority = event.target.value;
+        if (!Object.keys(userData.watchlist[film.id]).length) delete userData.watchlist[film.id];
+        saveUserData();
+        renderWatchlist();
+    });
+    watchlistGroups.addEventListener("input", (event) => {
+        if (!event.target.matches(".watchlist-note")) return;
+        const id = event.target.closest("[data-watchlist-id]")?.dataset.watchlistId;
+        if (!watchlistById.has(id)) return;
+        userData.watchlist[id] ??= {};
+        const note = event.target.value.slice(0, 2000);
+        if (note) userData.watchlist[id].note = note;
+        else delete userData.watchlist[id].note;
+        if (!Object.keys(userData.watchlist[id]).length) delete userData.watchlist[id];
+        saveUserData();
+        const clearButton = event.target.closest(".watchlist-edit")?.querySelector(".watchlist-note-clear");
+        if (clearButton) clearButton.hidden = !note;
+    });
+    watchlistGroups.addEventListener("click", (event) => {
+        if (!event.target.matches(".watchlist-note-clear")) return;
+        const item = event.target.closest("[data-watchlist-id]");
+        const field = item?.querySelector(".watchlist-note");
+        if (field) {
+            field.value = "";
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            field.focus();
+        }
+    });
     searchInput.addEventListener("input", renderArchive);
     genreFilter.addEventListener("change", renderArchive);
     resetButton.addEventListener("click", () => {
@@ -235,6 +365,18 @@
         if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", closeDetails);
+    returnButton.addEventListener("click", () => { returnConfirmation.hidden = false; dialog.querySelector(".return-cancel").focus(); });
+    dialog.querySelector(".return-cancel").addEventListener("click", () => { returnConfirmation.hidden = true; returnButton.focus(); });
+    dialog.querySelector(".return-confirm").addEventListener("click", () => {
+        const id = dialog.dataset.filmId;
+        if (!userData.seen[id] || !watchlistById.has(id)) return;
+        delete userData.seen[id];
+        saveUserData();
+        renderWatchlist();
+        renderArchive();
+        savedScroll.returnFocus = watchlistGroups.querySelector(`[data-watchlist-id="${id}"] .watchlist-edit summary`);
+        dialog.close();
+    });
 
     const sections = document.querySelectorAll("main section[id]");
     const navLinks = document.querySelectorAll(".nav-links a");

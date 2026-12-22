@@ -96,10 +96,27 @@
                     <p class="dialog-rating"><span class="dialog-stars" aria-hidden="true"></span> <span class="dialog-rating-value"></span></p>
                     <p class="dialog-impression"></p>
                     <p class="dialog-rewatch"><strong>Wiederanschauen:</strong> <span class="dialog-rewatch-value"></span></p>
+                    <button class="return-watchlist" type="button" hidden>Zurück in die Watchlist</button>
+                    <div class="return-confirmation" hidden>
+                        <p>Diesen Film wieder als ungesehen vormerken? Die ursprüngliche Priorität und Watchlist-Notiz bleiben erhalten.</p>
+                        <button class="return-cancel" type="button">Abbrechen</button>
+                        <button class="return-confirm" type="button">Zurücksetzen</button>
+                    </div>
                     <div class="dialog-review-wrap" hidden><h3>Aus Codys Notizen</h3><p class="dialog-review"></p></div>
                 </div>
             </div>
         </div>
+    </dialog>
+    <dialog class="seen-dialog" aria-labelledby="seen-dialog-title">
+        <form class="seen-form">
+            <div class="dialog-topbar"><span class="dialog-grip" aria-hidden="true"></span><button class="seen-cancel" type="button">Abbrechen</button></div>
+            <p class="eyebrow">FILM ABGESCHLOSSEN</p>
+            <h2 id="seen-dialog-title"></h2>
+            <p class="seen-meta"></p>
+            <label>Eigene Bewertung <select class="seen-rating"><option value="">Noch nicht bewertet</option></select></label>
+            <label>Persönliche Filmnotiz <textarea class="seen-note" rows="4" maxlength="2000" placeholder="Gedanken nach dem Abspann …"></textarea></label>
+            <div class="seen-actions"><button class="seen-cancel" type="button">Abbrechen</button><button class="seen-confirm" type="submit">Als gesehen markieren</button></div>
+        </form>
     </dialog>
     <script src="script.js" defer></script>
 </body>
