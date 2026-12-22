@@ -5,8 +5,8 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourcePath = path.join(root, "script.js");
 const envPath = path.join(root, ".env.local");
-const outputDirectory = path.join(root, ".tmdb-poster-preview");
-const imageBase = "https://image.tmdb.org/t/p/w342";
+const outputDirectory = path.join(root, "assets", "posters");
+const imageBase = "https://image.tmdb.org/t/p/w500";
 
 function parseApiKey(contents) {
     const line = contents.split(/\r?\n/).find((entry) => /^\s*TMDB_API_KEY\s*=/.test(entry));
@@ -39,11 +39,24 @@ function normalizeTitle(value) {
     return value.toLocaleLowerCase("de-DE").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
+function filmScore(film, item) {
+    const wanted = normalizeTitle(film.title);
+    const title = normalizeTitle(item.title || "");
+    const original = normalizeTitle(item.original_title || "");
+    const year = Number(item.release_date?.slice(0, 4));
+    const titleScore = title === wanted ? 100 : original === wanted ? 94 : title.includes(wanted) || wanted.includes(title) ? 70 : 0;
+    const yearScore = year === film.year ? 100 : Math.abs(year - film.year) === 1 ? 35 : 0;
+    return titleScore + yearScore + Math.min(Number(item.popularity) || 0, 100) * 0.02 + Math.log1p(Number(item.vote_count) || 0) * 0.1;
+}
+
+function posterScore(poster) {
+    const ratio = poster.aspect_ratio || (poster.width && poster.height ? poster.width / poster.height : 0);
+    const ratioScore = ratio ? Math.max(0, 40 - Math.abs(ratio - 2 / 3) * 100) : 0;
+    return Number(poster.vote_average || 0) * 4 + Math.log1p(Number(poster.vote_count) || 0) * 2 + ratioScore + Math.min(Number(poster.width) || 0, 1000) / 100;
+}
+
 function languageRank(language) {
-    if (language === "de") return 0;
-    if (language === "en") return 1;
-    if (language === null) return 2;
-    return 3;
+    return language === "en" ? 0 : language === null ? 1 : 2;
 }
 
 async function tmdbJson(url, apiKey) {
@@ -51,10 +64,6 @@ async function tmdbJson(url, apiKey) {
     const response = await fetch(url, { headers: { accept: "application/json" } });
     if (!response.ok) throw new Error(`TMDB antwortet mit HTTP ${response.status}.`);
     return response.json();
-}
-
-function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[character]);
 }
 
 async function main() {
@@ -78,38 +87,58 @@ async function main() {
             searchUrl.searchParams.set("year", String(film.year));
             searchUrl.searchParams.set("language", "de-DE");
             const search = await tmdbJson(searchUrl, apiKey);
-            const exact = (search.results || []).filter((item) => normalizeTitle(item.title || "") === normalizeTitle(film.title) && item.release_date?.slice(0, 4) === String(film.year));
-            const candidates = exact.length ? exact : (search.results || []).slice(0, 5);
-            const candidateData = [];
-            for (const item of candidates) {
-                try {
-                    const imagesUrl = new URL(`https://api.themoviedb.org/3/movie/${item.id}/images`);
-                    imagesUrl.searchParams.set("include_image_language", "de,en,null");
-                    const imageData = await tmdbJson(imagesUrl, apiKey);
-                    const posters = (imageData.posters || []).map((poster) => ({
-                        file_path: poster.file_path,
-                        language: poster.iso_639_1 ?? null,
-                        preview_url: `${imageBase}${poster.file_path}`,
-                        vote_average: poster.vote_average
-                    })).sort((a, b) => languageRank(a.language) - languageRank(b.language));
-                    candidateData.push({ tmdb_id: item.id, title: item.title, release_date: item.release_date, posters });
-                } catch (error) {
-                    candidateData.push({ tmdb_id: item.id, title: item.title, release_date: item.release_date, posters: [], error: error.message });
-                }
+            const candidates = (search.results || []).map((item) => ({ item, score: filmScore(film, item) })).sort((a, b) => b.score - a.score);
+            const chosen = candidates[0];
+            if (!chosen || chosen.score < 80) {
+                results.push({ ...film, tmdb_id: null, poster_path: null, language: null, image_url: null, status: "fallback: no confident movie match", reason: chosen ? `Best candidate score ${chosen.score.toFixed(1)} below threshold.` : "No search results." });
+                continue;
             }
-            results.push({ ...film, status: exact.length === 1 ? "exact match" : exact.length > 1 ? "ambiguous exact matches" : candidates.length ? "manual review required" : "no search results", candidates: candidateData });
+            const imagesUrl = new URL(`https://api.themoviedb.org/3/movie/${chosen.item.id}/images`);
+            const imageData = await tmdbJson(imagesUrl, apiKey);
+            const posters = (imageData.posters || []).sort((a, b) => languageRank(a.iso_639_1 ?? null) - languageRank(b.iso_639_1 ?? null) || posterScore(b) - posterScore(a));
+            const poster = posters[0];
+            const second = candidates[1];
+            const titleExact = normalizeTitle(chosen.item.title || "") === normalizeTitle(film.title)
+                || normalizeTitle(chosen.item.original_title || "") === normalizeTitle(film.title);
+            const yearExact = chosen.item.release_date?.slice(0, 4) === String(film.year);
+            const confidence = titleExact && yearExact && (!second || chosen.score - second.score >= 20) ? "high" : "review-recommended";
+            results.push({
+                id: film.id, tmdb_id: chosen.item.id, title: film.title, year: film.year,
+                poster_path: poster?.file_path || null, language: poster?.iso_639_1 ?? null,
+                image_url: poster ? `${imageBase}${poster.file_path}` : null,
+                status: poster ? "selected" : "fallback: no poster",
+                confidence,
+                candidate_count: candidates.length,
+                reason: poster ? `Matched title/year (score ${chosen.score.toFixed(1)}); language priority, then quality score ${posterScore(poster).toFixed(1)}.` : "Matched movie, but no poster was available."
+            });
         } catch (error) {
-            results.push({ ...film, status: "API error", error: error.message, candidates: [] });
+            results.push({ id: film.id, tmdb_id: null, title: film.title, year: film.year, poster_path: null, language: null, image_url: null, status: "fallback: API error", reason: `TMDB request failed (${error.message.replace(/api_key=[^&\s]+/gi, "api_key=[redacted]")}).` });
         }
-        console.log(`${film.title} (${film.year}): ${results.at(-1).status}`);
     }
 
     await fs.mkdir(outputDirectory, { recursive: true });
-    await fs.writeFile(path.join(outputDirectory, "results.json"), `${JSON.stringify(results, null, 2)}\n`, "utf8");
-    const cards = results.map((film) => `<article><h2>${escapeHtml(film.title)} <small>(${film.year})</small></h2><p>Status: ${escapeHtml(film.status)}</p>${(film.candidates || []).map((candidate) => `<section><h3>${escapeHtml(candidate.title)} (${candidate.release_date || "Jahr unbekannt"}) · TMDB ${candidate.tmdb_id}</h3>${candidate.posters.length ? candidate.posters.map((poster) => `<figure><img loading="lazy" src="${poster.preview_url}" alt="TMDB Poster (${poster.language || "sprachneutral"})"><figcaption>${poster.language || "sprachneutral"} · ${escapeHtml(poster.file_path)}</figcaption></figure>`).join("") : "<p>Keine Poster gefunden.</p>"}</section>`).join("")}</article>`).join("\n");
-    const preview = `<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Lokale TMDB-Postervorschau</title><style>body{margin:2rem auto;max-width:1100px;padding:0 1rem;font:16px/1.5 system-ui;color:#17231F;background:#F5F5EF}article{padding:1rem 0;border-bottom:1px solid #b7c2bb}section{display:inline-block;vertical-align:top;margin:.5rem}figure{display:inline-block;width:150px;vertical-align:top;margin:.5rem}img{width:150px;aspect-ratio:2/3;object-fit:cover;background:#DCE7E0}figcaption{overflow-wrap:anywhere;font-size:.75rem}</style><h1>Lokale TMDB-Postervorschau</h1><p>Nur manuelle Sichtung; es wurde keine endgültige Auswahl getroffen.</p>${cards}</html>`;
-    await fs.writeFile(path.join(outputDirectory, "index.html"), preview, "utf8");
-    console.log(`Vorschau bereit: ${path.relative(root, outputDirectory)}`);
+    await fs.writeFile(path.join(outputDirectory, "tmdb-posters.json"), `${JSON.stringify(results, null, 2)}\n`, "utf8");
+    const counts = { selected: 0, en: 0, neutral: 0, other: 0, fallback: 0, autoResolved: 0, reviewRecommended: 0 };
+    results.forEach((entry) => {
+        if (entry.status === "selected") {
+            counts.selected++;
+            if (entry.language === "en") counts.en++;
+            else if (entry.language === null) counts.neutral++;
+            else counts.other++;
+            if (entry.confidence === "review-recommended") counts.reviewRecommended++;
+        }
+        else counts.fallback++;
+        if (entry.candidate_count > 1) counts.autoResolved++;
+    });
+    console.log(`Summary: ${counts.selected} selected; en ${counts.en}, neutral ${counts.neutral}, other ${counts.other}, fallback ${counts.fallback}; multiple-result searches automatically resolved: ${counts.autoResolved}; lower-confidence selections: ${counts.reviewRecommended}.`);
+    const fallbacks = results.filter((item) => item.status !== "selected");
+    const lowerConfidence = results.filter((item) => item.confidence === "review-recommended");
+    if (fallbacks.length) console.log(`Fallbacks: ${fallbacks.map((entry) => `${entry.title} (${entry.year})`).join(", ")}`);
+    if (lowerConfidence.length) console.log(`Lower confidence (automatically selected): ${lowerConfidence.map((entry) => entry.title).join(", ")}`);
+    else console.log("Lower confidence: none.");
+    if (!fallbacks.length) {
+        console.log("Fallbacks: none.");
+    }
 }
 
 main().catch((error) => {
