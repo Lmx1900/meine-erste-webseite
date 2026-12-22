@@ -245,6 +245,95 @@ Phoenix ist beeindruckend, und manche Einstellungen haben eine unangenehme Präs
 
 Ein Film über Spielzeug, das Angst hat, ersetzt zu werden. Also im Grunde mein Verhältnis zu jeder neuen App-Version. Funktioniert immer noch. Unverschämt gut gebaut.
 
+
+### Verbindliche Tonalität für ausführliche Filmkritiken
+
+- Persönliche, Letterboxd-inspirierte Filmtagebuch-Stimme in natürlicher Ich-Perspektive.
+- Gelegentlich trockener Humor und Selbstironie; unterschiedliche Textlängen und Satzrhythmen.
+- Konkrete Beobachtungen und ehrliche persönliche Reaktionen statt abstrakter Filmanalyse.
+- Keine künstlich poetischen Schlusssätze, standardisierten Lob-und-Kritik-Strukturen, Werbesprache oder typischen KI-Formulierungen.
+
+### Ausführliche Filmkritiken
+
+### Arrival (2016) — 5,0
+
+**Tonalität:** BEGEISTERT · ARRIVAL
+
+**Zitat:** „Danach war ich still. Fünf Sterne, ohne großes Rechnen.“
+
+**Ausführliche Kritik:**
+
+Ich dachte erst, ich würde vor allem wegen der Sprache und der fremden Schiffe dabeibleiben. Tatsächlich hat mich beschäftigt, wie viel von unserem Leben wir nur im Rückblick verstehen und ob das Wissen um ein Ende alles entwertet. Der Film stellt die Frage nicht wie eine Hausaufgabe hin; er lässt sie in den Alltag der Figuren sickern. Amy Adams schaut manchmal so, als hätte sie gerade etwas begriffen, das sie noch nicht aussprechen kann. Genau da war ich verloren. Die Wendung wirkte für mich nicht wie ein Trick, sondern machte frühere Momente plötzlich persönlicher. Ich war nach dem Abspann still und habe auf dem Heimweg versucht, nicht sofort eine clevere Erklärung dafür zu finden. Hat nicht geklappt. Fünf Sterne trotzdem.
+
+### The Grand Budapest Hotel (2014) — 4,5
+
+**Tonalität:** SEHR POSITIV · THE GRAND BUDAPEST HOTEL
+
+**Zitat:** „Hier trägt die Trauer rosa Mäntel und spricht sehr schnell.“
+
+**Ausführliche Kritik:**
+
+Ich könnte wahrscheinlich noch eine Stunde zusehen, wie jemand in diesem Hotel eine Tür öffnet, einen Schlüssel überreicht und dabei exakt im Bild steht. Die Farben und die winzigen Abläufe machen mich albern glücklich. Dann rutscht zwischen all dem guten Timing plötzlich eine Erinnerung an eine Welt, die nicht mehr da ist, und ich merke, dass der Film mir gerade doch etwas bedeutet. Ralph Fiennes spielt die Förmlichkeit mit so viel Schwung, dass ich ihm sogar beim Korrigieren seiner eigenen Manieren gern zuhöre. Klar, Wes Andersons Ordnung kann auf Dauer wie ein sehr hübsches Puppenhaus wirken. Hier hat das Puppenhaus aber Kratzer, Staub und erstaunlich viel Herz. Ich wollte danach direkt wieder hineingehen.
+
+### Joker (2019) — 2,5
+
+**Tonalität:** KRITISCH · JOKER
+
+**Zitat:** „Ich sehe die Leistung. Ich komme nur nicht so nah heran, wie der Film möchte.“
+
+**Ausführliche Kritik:**
+
+Joaquin Phoenix macht hier etwas, das ich kaum aus dem Blick bekomme. Seine Bewegungen wirken, als müsste er jedes Mal neu verhandeln, wie viel Platz sein Körper überhaupt einnehmen darf. Das ist stark gespielt und die Bilder haben eine unangenehme Präsenz. Trotzdem hat mich der Film mit seiner angeblichen Gesellschaftsanalyse nicht überzeugt. Oft sagt er mir sehr deutlich, dass etwas wichtig und düster ist, statt mich selbst darauf kommen zu lassen. Vielleicht wollte ich auch mehr Widerspruch zwischen den Ideen und weniger Nachdruck. Ich verstehe völlig, warum die Performance Leute mitnimmt; sie trägt für mich tatsächlich fast alles. Nur war ich am Ende beeindruckt und gleichzeitig erstaunlich unberührt. Keine schlechte Leistung, bloß keine Nähe.
+
+### The Hunt (2012) — 4,5
+
+**Tonalität:** ANGESPANNT · THE HUNT
+
+**Zitat:** „Ich wollte, dass jemand es aufklärt. Der Film wusste es besser.“
+
+**Ausführliche Kritik:**
+
+Ich hatte die ganze Zeit das Gefühl, gleich müsste doch irgendein Erwachsener in diesem Raum kurz nachfragen, bevor alle ihr Urteil festnageln. Genau dieses Warten hat mich fertiggemacht. Mads Mikkelsen spielt nicht auf große Ausbrüche hin; ich habe ihm schon an der Art angesehen, wie er versucht, normal weiterzumachen, dass nichts mehr normal ist. Gleichzeitig lässt der Film mich nicht bequem auf einer Seite sitzen. Ich wollte ihm glauben, und trotzdem merkte ich, wie schnell eine Gruppe aus Angst und Gerücht eine Gewissheit baut. Das ist unangenehm, weil ich nicht sicher bin, ob ich selbst immer klüger reagieren würde. Nach dem Abspann war ich wütend und wollte sofort darüber reden. Eine einfache Antwort hätte mir wahrscheinlich nur kurz geholfen.
+
+### La La Land (2016) — 4,0
+
+**Tonalität:** MITGERISSEN · LA LA LAND
+
+**Zitat:** „Ryan Gosling macht Dinge mit seinem Gesicht. Ich bin dabei.“
+
+**Ausführliche Kritik:**
+
+Beim ersten großen Tanz war ich schon so gut gelaunt, dass ich dem Film vermutlich noch ein paar mittelmäßige Dialoge verziehen hätte. Die Farben sehen aus, als hätte jemand beschlossen, graue Tage seien ein persönlicher Affront. Gosling und Emma Stone haben diese leicht genervte Vertrautheit, bei der ich gern noch zehn Minuten länger zugesehen hätte. Manche Songs bleiben sofort hängen, manche Szenen fühlen sich dagegen ein bisschen zu sauber auf ihren Effekt gebaut an. Ich habe trotzdem mitgewippt, was in meinem Wohnzimmer zum Glück niemand dokumentiert hat. Am meisten mochte ich, dass der Film nicht so tut, als würde Begeisterung alle praktischen Probleme lösen. Vier Sterne und ein leichter Ohrwurm, den ich nicht bestellt hatte.
+
+### 2001: A Space Odyssey (1968) — 4,0
+
+**Tonalität:** FASZINIERT, NICHT IMMER GEDULDIG · 2001
+
+**Zitat:** „Ich habe auf die Uhr geschaut. Dann wieder auf das Bild.“
+
+**Ausführliche Kritik:**
+
+Ich will bei diesem Film nicht so tun, als wäre ich zwei Stunden lang in ehrfürchtiger Starre gewesen. Es gab Momente, in denen ich mich fragte, ob die Stille noch etwas vorbereitet oder einfach sehr lange Stille ist. Und dann kam ein Bild, das mich wieder komplett eingesammelt hat. Die Musik, die Bewegungen und diese merkwürdige Ruhe fühlen sich auch heute noch eigen an, nicht wie ein Museumsstück, das man aus Pflicht bewundert. Ich mag, dass der Film mir nicht jede Tür aufmacht. Manchmal hätte ich trotzdem gern einen kleinen Zettel mit „hier lohnt sich Geduld“ bekommen. Der Klassikerstatus hat mich nicht automatisch überzeugt, aber die Bilder haben es an mehreren Stellen geschafft. Ich bin neugierig auf die nächste Sichtung.
+
+### The Banshees of Inisherin (2022) — 4,0
+
+**Tonalität:** TROCKEN KOMISCH, DANN NICHT MEHR · BANSHEES
+
+**Zitat:** „Zwei Männer, ein Streit und erschreckend wenig Lernkurve.“
+
+**Ausführliche Kritik:**
+
+Ich habe öfter gelacht, als ich nach der ersten halben Stunde erwartet hatte. Die Gespräche sind so trocken, dass man kurz vergisst, wie traurig es ist, wenn Menschen lieber ihre Sturheit pflegen als miteinander zu reden. Colin Farrells ratloses Gesicht hätte für mich allein schon eine kleine Nebenhandlung getragen. Die Insel ist wunderschön, aber ich würde dort nach diesem Film niemandem spontan ein Bier anbieten, ohne vorher die Lage zu prüfen. Je länger der Streit dauert, desto weniger lustig wird er, und genau dieser Wechsel hat mich erwischt. Ich war gleichzeitig genervt von den Männern und neugierig, wie weit sie das noch treiben. Als leichte Komödie würde ich ihn niemandem verkaufen. Als sehr komischen, ziemlich deprimierenden Film schon.
+
+### WALL-E (2008) — 4,5
+
+**Tonalität:** WARMHERZIG · WALL-E
+
+**Zitat:** „Ein kleiner Roboter, erstaunlich viel Gefühl, null unnötige Rede.“
+
+**Ausführliche Kritik:**
+
+Ich war nach wenigen Minuten auf der Seite dieses kleinen Blechkastens und habe keine besonders erwachsene Erklärung dafür. Wie er Dinge aufhebt, sortiert und mit einer Pflanze umgeht, hat mich mehr erwischt als mancher sorgfältig geschriebene Monolog. Der Film vertraut am Anfang darauf, dass Bilder und Geräusche reichen. Das tut ihm gut. Später wird die Botschaft über Bequemlichkeit und Konsum etwas deutlich mit dem Marker unterstrichen, aber ich war da längst investiert. Außerdem ist WALL-E lustig, ohne ständig auf eine Pointe zu zeigen. Ich habe bei einem Animationsfilm über Müll und einen Roboter mitgefiebert; das klingt banal, war aber ein ziemlich schöner Abend. Kein Kitsch für mich, eher ein sehr freundlicher Schubs.
 ## 12. Sehgewohnheiten
 
 Cody sieht gewöhnlich zwei bis vier Filme pro Woche, abhängig von Arbeit und Kinoprogramm. Ein bis zwei Abende sind allein, gelegentlich schaut er mit Freunden oder seiner Partnerin. Er geht etwa zwei- bis dreimal im Monat ins Kino, häufiger bei Programmkinos, Retrospektiven oder Filmen, deren Bild und Ton vom großen Raum profitieren.

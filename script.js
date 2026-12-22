@@ -375,8 +375,8 @@
             return source && seen ? { ...source, rating: seen.rating, shortReview: seen.note || "", rewatch: "Nicht festgelegt" } : null;
         })();
         if (!film) return;
-        const review = [...document.querySelectorAll(".review-card a")]
-            .find((link) => link.textContent.trim().startsWith(film.title))?.closest(".review-card");
+        const review = [...document.querySelectorAll(".review-card[data-film-id]")]
+            .find((card) => card.dataset.filmId === film.id);
         dialog.querySelector("#film-dialog-title").textContent = film.title;
         dialog.querySelector(".dialog-year").textContent = String(film.year);
         dialog.querySelector(".dialog-genre").textContent = film.genres.join(" · ");
@@ -385,7 +385,7 @@
         dialog.querySelector(".dialog-impression").textContent = film.shortReview;
         dialog.querySelector(".dialog-rewatch-value").textContent = film.rewatch;
         dialog.querySelector(".dialog-review-wrap").hidden = !review;
-        dialog.querySelector(".dialog-review").textContent = review?.querySelector("p:not(.review-label)")?.textContent.trim() || "";
+        dialog.querySelector(".dialog-review").textContent = review?.querySelector(".review-body")?.textContent.trim() || "";
         const detailPoster = dialog.querySelector(".dialog-poster");
         detailPoster.innerHTML = posterMarkup(film);
         bindPosterFallbacks(detailPoster);
