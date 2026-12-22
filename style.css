@@ -199,7 +199,6 @@ a {
 /* Shared section rhythm */
 .section {
     padding: clamp(64px, 8vw, 112px) var(--page-gutter);
-    scroll-margin-top: calc(var(--nav-height) + 12px);
 }
 
 .favorites,
