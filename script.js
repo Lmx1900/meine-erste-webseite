@@ -149,6 +149,11 @@
 
     const filmById = new Map(films.map((film) => [film.id, film]));
     const { archive, featured, searchInput, genreFilter, resetButton, resultsCount, noResults, watchlistGroups, dialog } = requiredElements;
+    const archiveDefaults = {
+        search: searchInput.defaultValue,
+        genre: genreFilter.options[0]?.value ?? "",
+        sort: requiredElements.sortSelect.options[0]?.value ?? ""
+    };
     const closeButton = dialog.querySelector(".dialog-close");
     const returnButton = dialog.querySelector(".return-watchlist");
     const returnConfirmation = dialog.querySelector(".return-confirmation");
@@ -281,7 +286,9 @@
         bindPosterFallbacks(archive);
         resultsCount.textContent = `${matches.length} ${matches.length === 1 ? "Film gefunden" : "Filme gefunden"}`;
         noResults.hidden = matches.length > 0;
-        resetButton.disabled = !searchInput.value && !genreFilter.value;
+        resetButton.disabled = searchInput.value === archiveDefaults.search
+            && genreFilter.value === archiveDefaults.genre
+            && requiredElements.sortSelect.value === archiveDefaults.sort;
     }
 
     function getArchiveFilms() {
@@ -582,8 +589,9 @@
     genreFilter.addEventListener("change", renderArchive);
     requiredElements.sortSelect.addEventListener("change", renderArchive);
     resetButton.addEventListener("click", () => {
-        searchInput.value = "";
-        genreFilter.value = "";
+        searchInput.value = archiveDefaults.search;
+        genreFilter.value = archiveDefaults.genre;
+        requiredElements.sortSelect.value = archiveDefaults.sort;
         renderArchive();
         searchInput.focus();
     });
