@@ -117,14 +117,14 @@ Er trennt handwerkliches Können von persönlicher Wirkung, ohne so zu tun, als 
 
 | Film | Wertung | Persönliche Begründung |
 |---|---:|---|
-| *Arrival* (2016) | 5,0 | Science-Fiction wird zur intimen Geschichte über Sprache, Zeit und die Entscheidung, sich auf das Leben einzulassen. Erkenntnis und Gefühl werden dieselbe Bewegung. |
-| *Blade Runner 2049* (2017) | 5,0 | Der seltene große Film, in dem Maßstab Einsamkeit nicht überdeckt. Licht, Architektur und Stille erzählen vom Wunsch, Bedeutung zu haben. |
-| *Parasite* (2019) | 5,0 | Treppen, Türen und Fenster werden zu sozialer Bewegung. Der Tonwechsel überrascht, ohne willkürlich zu wirken; Figuren bleiben mehr als Thesen. |
-| *The Grand Budapest Hotel* (2014) | 4,5 | Präzise Komik ist der Einstieg, Trauer darunter der Grund zur Rückkehr. Kontrollierte Gestaltung erzählt von Vergänglichkeit. |
-| *Whiplash* (2014) | 4,5 | Schnitt, Rhythmus und Performance machen Druck körperlich. Cody zweifelt an mancher Zuspitzung, doch die Frage nach Ehrgeiz ohne Fürsorge bleibt hängen. |
-| *Joker* (2019) | 2,5 | Phoenix hält den Film zusammen und einzelne Bilder sind eindringlich. Die soziale Beobachtung wirkt zu oft behauptet statt entwickelt; die Oberfläche scheint bedeutungsvoller als die Einsicht. |
-| *Tenet* (2020) | 2,5 | Zeitlogik und Produktionsdesign machen neugierig. Cody erlebt die Figuren jedoch als Durchgangsstationen für eine Konstruktion, deren Regeln er eher verwaltet als emotional verfolgt. |
-| *Avatar: The Way of Water* (2022) | 3,0 | Die Unterwasserwelt ist technisch beeindruckend und erzeugt Staunen. Das Familien- und Konfliktdrama bleibt vertrauter als die Welt, in der es spielt. |
+| *Arrival* (2016) | 5,0 | Ich dachte beim ersten Mal, mich würde vor allem die fremde Sprache packen. Inzwischen trifft mich viel stärker, was der Film über Liebe und Abschied sagt. Beim Ende bin ich jedes Mal still; fünf Sterne, ohne dass ich lange rechnen müsste. |
+| *Blade Runner 2049* (2017) | 5,0 | Ich würde noch eine Stunde durch diese verregneten Straßen laufen und dem Score zuhören. Ryan Gosling schaut dabei so erschöpft auf Gebäude, wie ich mich nach einem langen Tag fühle. Riesig, einsam und genau mein Ding. |
+| *Parasite* (2019) | 5,0 | Ich habe beim Wechsel zwischen den Räumen irgendwann selbst anders gesessen. Der Film ist lustig, gemein und so präzise getaktet, dass ich bei jeder Wendung dachte: Natürlich. Wie konnte ich das nicht kommen sehen? |
+| *The Grand Budapest Hotel* (2014) | 4,5 | Leute reichen einander mit größter Ernsthaftigkeit Schlüssel, und ich könnte ihnen dabei noch eine Stunde zusehen. Unter den perfekt getimten Witzen sitzt aber eine echte Traurigkeit. Dieses ordentliche Hotel ist mir inzwischen erstaunlich ans Herz gewachsen. |
+| *Whiplash* (2014) | 4,5 | Meine Schultern waren schon angespannt, bevor die Musik überhaupt losging. Der Schnitt sitzt so genau, dass ich fast selbst den Takt halten wollte. Die Vorstellung, Ehrgeiz müsse weh tun, kaufe ich nicht ganz – den Druck spüre ich trotzdem. |
+| *Joker* (2019) | 2,5 | Joaquin Phoenix macht hier wirklich starke Arbeit. Gleichzeitig erklärt mir der Film so oft, wie wichtig seine Aussage ist, dass ich kaum Zeit finde, selbst etwas zu entdecken. Am Ende bewundere ich die Leistung eher aus der Entfernung. |
+| *Tenet* (2020) | 2,5 | Ich hatte den Plan verstanden, dann änderte sich der Plan, und kurz darauf suchte ich wieder den Plan. Der Sound und die großen Setpieces machen Spaß. Nur hätte ich gern eine Figur gehabt, die sich wie ein Mensch anfühlt. |
+| *Avatar: The Way of Water* (2022) | 3,0 | Das Wasser sieht so gut aus, dass ich kurz vergessen habe, auf eine überraschende Familiengeschichte zu warten. Ich hatte Spaß daran, diese Welt anzustarren. Emotional kam mir vieles vertrauter vor als die Fische. |
 
 ## 9. Persönliches Filmarchiv
 
@@ -132,15 +132,15 @@ Die folgenden 60 Einträge ergänzen die acht kanonischen Filme. Alle sind geseh
 
 | Filmtitel | Jahr | Wertung | Genre | Status | Persönliche Einschätzung | Wiederanschauen |
 |---|---:|---:|---|---|---|---|
-| *Eternal Sunshine of the Spotless Mind* | 2004 | 4,5 | Sci-Fi-Drama/Romanze | Gesehen | Schmerzhaft verspielt; Erinnerung wird zur Handlung. | Ja |
-| *Her* | 2013 | 4,0 | Sci-Fi-Drama/Romanze | Gesehen | Zart und klug, mit einer Zukunft, die bewohnt wirkt. | Ja |
-| *Children of Men* | 2006 | 4,5 | Sci-Fi/Thriller | Gesehen | Lange Einstellungen machen Gefahr und Hoffnung greifbar. | Ja |
-| *Ex Machina* | 2014 | 4,0 | Sci-Fi/Thriller | Gesehen | Kammerspiel mit scharfem Blick auf Kontrolle und Projektion. | Vielleicht |
-| *The Prestige* | 2006 | 4,0 | Mystery/Drama | Gesehen | Clever konstruiert; beim zweiten Mal wird die Tragik deutlicher. | Ja |
-| *Gone Girl* | 2014 | 4,0 | Thriller | Gesehen | Eisige Präzision und gutes Gespür für Inszenierung. | Vielleicht |
-| *Zodiac* | 2007 | 4,0 | Krimi/Thriller | Gesehen | Besessenheit ist spannender als eine bequeme Auflösung. | Ja |
-| *Prisoners* | 2013 | 3,5 | Thriller/Drama | Gesehen | Stark gespielt, stellenweise so düster, dass Cody Abstand braucht. | Vielleicht |
-| *A Separation* | 2011 | 4,5 | Drama | Gesehen | Kein einfacher Bösewicht, nur Entscheidungen mit engeren Folgen. | Ja |
+| *Eternal Sunshine of the Spotless Mind* | 2004 | 4,5 | Sci-Fi-Drama/Romanze | Gesehen | Ich musste lachen und kurz darauf an etwas denken, woran ich gerade gar nicht denken wollte. Unverschämter Film. Diese schrammelige, sehr konkrete Liebesgeschichte mag ich besonders; bei der verschachtelten Form muss ich manchmal erst wieder aufschließen. | Ja |
+| *Her* | 2013 | 4,0 | Sci-Fi-Drama/Romanze | Gesehen | Die Kleidung, die sanften Farben und diese leicht verlegenen Pausen haben mich schneller überzeugt, als ich erwartet hatte. Die Zukunft fühlt sich hier erstaunlich gemütlich an. Vielleicht nicht die beruhigendste Botschaft für jemanden, der ohnehin gern mit Technik redet. | Ja |
+| *Children of Men* | 2006 | 4,5 | Sci-Fi/Thriller | Gesehen | Bei der langen Fahrt durchs Chaos hielt ich die Luft an und musste danach prüfen, ob ich wirklich geatmet hatte. Alles wirkt bewohnt statt hingestellt. So düster der Film auch ist, er gibt die Menschen nicht ganz auf. | Ja |
+| *Ex Machina* | 2014 | 4,0 | Sci-Fi/Thriller | Gesehen | In diesem Haus sind alle schön, verdächtig und vermutlich nicht ganz ehrlich zu mir. Ich mochte das vorsichtige Lesen jeder Pause und jedes Blicks. Die kühle Klugheit des Films hielt mich aber etwas weiter von den Figuren fern, als ich wollte. | Vielleicht |
+| *The Prestige* | 2006 | 4,0 | Mystery/Drama | Gesehen | Beim ersten Mal habe ich den Trick bestaunt, beim zweiten eher über seinen Preis nachgedacht. Die Konstruktion ist beinahe unverschämt ordentlich. Was mir länger im Kopf blieb, war die Traurigkeit darunter. | Ja |
+| *Gone Girl* | 2014 | 4,0 | Thriller | Gesehen | Ich habe niemandem getraut und war trotzdem immer einen Schritt hinterher. Die kühle, saubere Oberfläche macht großen Spaß. Zwischendurch musste ich mich daran erinnern, dass die Leute mehr sind als verdammt gut angezogene Handlungsmotoren. | Vielleicht |
+| *Zodiac* | 2007 | 4,0 | Krimi/Thriller | Gesehen | Ich wartete auf eine saubere Antwort, und der Film gab mir ganz ruhig keine. Die Büros, Sackgassen und kleinen Alltagsdetails gingen mir näher als jeder große Schreckmoment. Unbefriedigend? Ja. Genau deshalb blieb ich dran. | Ja |
+| *Prisoners* | 2013 | 3,5 | Thriller/Drama | Gesehen | Der Regen und die Darsteller haben mich erwischt; manchmal wird das Elend so weit aufgedreht, dass es sich wie ein Beweis anfühlt. Ich war angespannt, dann erschöpft, dann wieder angespannt. Ein gemütlicher Filmabend sieht anders aus. | Vielleicht |
+| *A Separation* | 2011 | 4,5 | Drama | Gesehen | Ich wollte ständig entscheiden, wer recht hat. Dann kam wieder ein Detail dazu, und ich musste meine kleine innere Jury vertagen. Die Streitigkeiten wirken so alltäglich und genau beobachtet, dass ich die Schauspieler eine Weile vergessen habe. | Ja |
 | *Manchester by the Sea* | 2016 | 4,0 | Drama | Gesehen | Zurückhaltung, die nicht mit Kälte verwechselt werden sollte. | Vielleicht |
 | *Moonlight* | 2016 | 4,5 | Drama | Gesehen | Drei Lebensabschnitte, in denen Blicke mehr sagen als Erklärungen. | Ja |
 | *The Florida Project* | 2017 | 4,0 | Drama | Gesehen | Sonnige Oberfläche, eine Wirklichkeit, die der Film nicht ausbeutet. | Vielleicht |
