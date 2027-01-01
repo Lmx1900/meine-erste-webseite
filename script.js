@@ -508,7 +508,7 @@
         if (!target) return;
         target.scrollIntoView({ behavior: "smooth", block: "center" });
         target.focus({ preventScroll: true });
-        target.style.outline = "2px solid var(--muted-brass)";
+        target.style.outline = "2px solid var(--accent)";
         target.style.outlineOffset = "3px";
         window.setTimeout(() => {
             target.style.outline = "";
